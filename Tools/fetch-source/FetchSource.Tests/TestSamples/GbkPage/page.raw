@@ -1,0 +1,301 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN">
+<head>
+<title>人民网</title>
+<meta http-equiv="content-type" content="text/html;charset=GB2312" />
+<meta http-equiv="content-language" content="gb2312" />
+<meta name="robots" content="all" />
+<meta name="description" content="人民网，是世界十大报纸之一《人民日报》建设的以新闻为主的大型网上信息发布平台，也是互联网上最大的中文和多语种新闻网站之一。作为国家重点新闻网站，人民网以新闻报道的权威性、及时性、多样性和评论性为特色，在网民中树立起了“权威媒体、大众网站”的形象。" />
+<meta name="keywords" content="人民网,人民日报,中国共产党新闻,新闻中心,时政,社会,地方,地方领导,经济,能源环保,跨国公司,新农村,教育,科技,文化,饮食,娱乐,旅游,游戏,短信,彩信,资料,人民电视图片,直播,访谈,观点,理论,传媒,国际军事,台湾,港澳,汽车,房产,IT,家电,开发区,百强县,体育,奥运,彩票, 健康,男士,生活,天气,光盘,数据" />
+<link href="/img/20070618people/index.css" rel="stylesheet" type="text/css" />
+<link href="/img/20070618people/index2.css" rel="stylesheet" type="text/css" />
+<link href="/img/20070618people/index3.css" rel="stylesheet" type="text/css" />
+</head>
+<script src="/css/search.js"></script>
+<style>
+/* CSS Document */
+body{ font-family:"宋体""Arial"; font-size:12px; color:#036; margin:5px 0 0 1px}
+td{font-size:12px; color:#000}
+a:link,a:visited{color:#000; text-decoration:none}
+a:hover,a:active{color:#06c; text-decoration:underline}
+.imghui{border:#D1D1CF 1px solid}
+.lh140{line-height:140%}
+.lh160{line-height:160%}
+.lh170{line-height:170%}
+.lh180{line-height:180%}
+/*登陆+banner区*/
+a.atop01:link,a.atop01:visited,a.atop01:hover{color:#777777; padding:0 4px}
+a.atop02:link,a.atop02:visited,a.atop02:hover{color:#B4070D; padding:0 4px}
+.tblueTop01,a.ablueTop01:link,a.ablueTop01:visited,a.ablueTop01:hover{color:#36c}
+.input01{height:16px;font-size:12px;border:#CCC 1px solid}
+.tableTop{ border:#E7E7E7 1px solid; height:27px}
+.tableLogo{ border:#e7e7e7 1px solid; border-bottom:none}
+.tableLogo2{ border:#e7e7e7 1px solid; border-top:none}
+a.aAd01:link,a.aAd01:visited,a.aAd01:hover{color:#369; line-height:140%;}
+.tddl{ border:#E6E6E6 1px solid}
+a.sogo:link,a.sogo:visited,a.sogo:hover{color:#06c}
+.tsogo{color:#2867B7}
+/*导航区*/
+.tablemenu td{color:#FFF}
+.tablemenu a:link,.tablemenu a:visited{display:block;float:left;color:#FFF; padding:4px 0px 4px 8px;}
+.tablemenu a:hover,.tablemenu a:active{color:#ffff99; padding:4px 0px 4px 8px;}
+a.amenu2:link,a.amenu2:visited,a.amenu2:hover{color:#B10908; padding:4px}
+a.amenu3:link,a.amenu3:visited,a.amenu3:hover{color:#110768; padding:4px 3px}
+/*第一屏*/
+.tableNewsPic{border:#BCD1E2 1px solid}
+a.aLiftBlue:link,a.aLiftBlue:visited,a.aLiftBlue:hover{color:#448DD2;}
+.input0326{ height:16px;font-size:12px}
+.olympiad01{ background:url(/img/20070618people/images/070326/01.gif) center repeat-x; height:6px}
+
+.tLiftBlue{color:#104E7F}
+.tableCenBor{ border:#D0D0CE 1px solid; border-bottom:none}
+.tableCenNew td{ background-image:url(/img/20070618people/images/p1/p1_c_02bg.gif); height:24px; color:#2B8EE3; font-weight:bold; text-align:center; }
+.tableCenNew a:link,.tableCenNew a:visited,.tableCenNew a:hover{color:#2B8EE3; font-weight:bold;padding:2px}
+a.aCenBlu1:link,a.aCenBlu1:visited,a.aCenBlu1:hover{color:#659DD6; font-weight:bold; text-decoration:none}
+a.aCenWt1:link,a.aCenWt1:visited,a.aCenWt1:hover{ color:#FFF; font-weight:bold;text-decoration:none}
+a.aNewList:link,a.aNewList:visited{color:#006; font-size:14px; line-height:170%}
+a.aNewList:hover{color:#c00; font-size:14px; line-height:170%}
+a.aNewList:active{color:#333; font-size:14px; line-height:170%}
+a.aNewList2:link,a.aNewList2:visited,a.aNewList2:hover{color:#000; line-height:170%;}
+a.aNewList2:active{color:#333;line-height:170%;}
+.tcpc1{ color:#c00}
+a.acpc1:link,a.acpc1:visited,a.acpc1:hover{color:#c00; line-height:170%}
+a.acpc2:link,a.acpc2:visited,a.acpc2:hover{color:#600; line-height:170%}
+a.acpc3:link,a.acpc3:visited,a.acpc3:hover{color:#c00; line-height:170%}
+.tdcpcBor1{border:#D6C6AD 1px solid; border-top:none; background-color:#FDFAF5}
+.tablecpcBor1{border:#B5B5B5 1px solid; border-bottom:none; background-image:url(/img/20070618people/images/p1/p1_r_02.gif); height:20px}
+.tablecpcBor2{border:#E5E5E3 1px solid}
+.tP1Wt1,a.aP1Wt1:link,a.aP1Wt1:visited,a.aP1Wt1:hover,a.aP3Wt1:link,a.aP3Wt1:visited,a.aP3Wt1:hover,.tP3Wt1{color:#fff;}
+a.aP1Red1:link,a.aP1Red1:visited,a.aP1Red1:hover{color:#D30507}
+/*第二屏*/
+.tableP2Bor1{border:#B7B7B9 1px solid; border-bottom:none}
+.tdP2Pad{padding:7px 12px; color:#4273AE; line-height:160%}
+.tdP2Pad2{padding:7px 12px; color:#0F4865; line-height:160%}
+.tdP2Pad3{padding:7px 6px; color:#0F4865; line-height:160%; background-image:url(/img/20070618people/images/p2/p2_rt_07.gif); background-repeat:repeat-y; background-position:left}
+.tdP2Pad4{padding:7px 8px; border:#D8E8F5 1px solid; border-top:none; border-bottom:none}
+.tableP2New141 a:link,.tableP2New141 a:visited{ color:#036; line-height:23px;_line-height:160%;font-size:14px}
+.tableP2New141 a:hover,.tableP2New141 a:active{color:#069; line-height:23px;_line-height:160%;font-size:14px}
+a.aP2title14:link,a.aP2title14:visited,a.aP2title14:hover{color:#0362B6;font-size:14px;font-weight:bold}
+.tdP2dot1,.tdCjDot1,.tdEngDot{background-image:url(/img/20070618people/images/p2/p2_ct_01.gif); background-repeat:repeat-x; background-position:center}
+.tP2Rtblue1{color:#06c; line-height:160%}
+.tP2Blue2,a.aP2Blue2:link,a.aP2Blue2:visited,a.aP2Blue2:hover{color:#06c; font-weight:bold}
+.tP2Blue3,a.aP2Blue3:link,a.aP2Blue3:visited,a.aP2Blue3:hover{color:#0465B6; font-weight:bold}
+.tP2Red1,a.aP2Red1:link,a.aP2Red1:visited,a.aP2Red1:hover{color:#c00; font-weight:bold}
+a.aP2Red2:link,a.aP2Red2:visited,a.aP2Red2:hover{color:#BE0A0D}
+/*第三屏-报网互动-强国*/
+.tdP3Bor1{border:#CECECE 1px solid; border-top:none}
+.tableP3Bor2 td{border:#E7E7E7 1px solid; height:18px; text-align:center}
+.tdP3Dot1{background-image:url(/img/20070618people/images/p3/bao_lt_05.gif); background-repeat:repeat-y; background-position:left; padding:8px 4px 6px 18px}
+.tdP3Dot2{background-image:url(/img/20070618people/images/p3/bao_rt_01.gif);background-repeat:repeat-x; background-position:bottom;padding:7px 14px;color:#06c;}
+a.aP3Blue1:link,a.aP3Blue1:visited,a.aP3Blue1:hover{color:#000; line-height:180%}
+a.aP3Blue2:link,a.aP3Blue2:visited,a.aP3Blue2:hover{color:#06c; line-height:180%}
+.tP3Blue3,a.aP3Blue3:link,a.aP3Blue3:visited,a.aP3Blue3:hover{color:#06c; line-height:160%}
+.tP3Blue4,a.aP3Blue4:link,a.aP3Blue4:visited,a.aP3Blue4:hover,a.aCjBlue2:link,a.aCjBlue2:visited,a.aCjBlue2:hover{color:#06c; font-size:13px}
+a.aCjBlue2B:link,a.aCjBlue2B:visited,a.aCjBlue2B:hover{color:#06c; font-size:13px;font-weight:bold}
+a.aP3Org1:link,a.aP3Org1:visited,a.aP3Org1:hover{color:#ED7B25; line-height:180%}
+.tdP3let{color:#06c; letter-spacing:0.2em; line-height:180%}
+/*第四屏-财经-地方-文体-娱乐-金报-视频*/
+.tdCjBor1{border:#D6DDFA 1px solid; border-top:none;}
+.tdCjBor2{border:#B6E1EA 1px solid; border-top:none;}
+.tableCjBor3 td{ padding:8px 12px;}
+a.aCjBlue1:link,a.aCjBlue1:visited,a.aCjBlue1:hover,
+a.aDfBlue1:link,a.aDfBlue1:visited,a.aDfBlue1:hover{color:#06c}
+.ttWt12,a.aaWt12:link,a.aaWt12:visited,a.aaWt12:hover{color:#FFF;}
+.ttWt14,a.aaWt14:link,a.aaWt14:visited,a.aaWt14:hover{color:#fff; font-size:14px; font-weight:bold}
+.tableDfBor1{border:#BFD0FB 2px solid;}
+.tableDfBor1 td{border:#D1E2EC 1px solid; background-color:#E9F8F5; height:18px; text-align:center}
+.tdWtBor1{border-right:#D8DFF2 1px solid; text-align:center; padding:12px 6px}
+.tdYlBor1{border-left:#D8DFF2 1px solid; text-align:center; padding:12px 6px}
+.tdWxBor1{border-bottom:#C8DAF2 1px solid}
+.tdWxBor2{border-top:#fff 1px solid}
+.tdJbBor1{border:#B7E2E9 1px solid; border-top:none; background-color:#F6F5FB; text-align:center}
+.tdJbBor2{border:#DCDCDC 1px solid}
+.tdSpBor1{ border:#B4B4B4 1px solid}
+h1{font-size:16px;line-height:120%;margin:1px 0 5px 0;}
+/*第五屏-外文-网站动态*/
+.tdP5{padding:6px; color:#000; background-color:#fff; line-height:160%}
+.tableP5{border:#B3D2E7 1px solid}
+.tdP51{border-bottom:#56A0C7 1px solid; background-color:#F0F3F8; height:23px; color:#06c; font-weight:bold}
+.tdP52{background-image:url(/img/20070618people/images/p5/yqlj_bg.gif); padding:12px 5px 6px 8px; line-height:160%}
+.tableP5Pic{border:#CACACA 1px solid; background-color:#F2F2F2; height:125px; text-align:center}
+.tdP5Pic{background-image:url(/img/20070618people/images/p5/tt_bg01.gif); background-position:right; background-repeat:repeat-y}
+.tdP5Pic2{border:#D1D0CB 1px solid; background-color:#FFF; padding:6px 0px 4px 0px; text-align:center; line-height:160%}
+.tdEngBor1{border:#D9DFF5 1px solid; border-top:none; padding:6px 4px}
+.tdEngBor2{border-right:#D9DFF5 1px solid; border-bottom:#D9DFF5 1px solid; padding:6px 4px}
+a.aEng1:link,a.aEng1:visited{color:#034081; text-decoration:underline; line-height:140%;font-weight:bold}
+a.aEng1:hover{color:#000; text-decoration:none; line-height:140%;font-weight:bold}
+.tEngRed{color:#D10005; font-size:14px; font-weight:bold}
+.tEngBlue{color:#303382; font-size:13px; font-weight:bold}
+a.aEngOrg:link,a.aEngOrg:visited,a.aEngOrg:hover{color:#FC8108; font-weight:bold}
+.tdEngimg{background-image:url(/img/20070618people/images/p5/mroe02.gif); background-repeat:repeat-x; background-position:center}
+.tableEngCpc td{border:#D5CAAC 1px solid; background-color:#FEFCEF; color:#9E0112; padding:6px 8px}
+.tableEngCpc a:link,.tableEngCpc a:visited,.tableEngCpc a:hover{color:#9E0112; line-height:140%}
+a.aEngblue2:link,a.aEngblue2:visited{color:#026899; text-decoration:underline; line-height:140%}
+a.aEngblue2:hover{color:#026899; text-decoration:none; line-height:140%}
+
+/*调用图片背景*/
+.tdone{background:url(/img/20070618people/images/p2/p2_rt_06.gif);}
+.tdtwo{background:url(/img/20070618people/images/p2/p2_rt_06_t.gif);}
+.tdthree{background:url(/img/20070618people/images/p4/p4_lt1_07.gif);}
+.tdfour{background:url(/img/20070618people/images/p4/p4_lt1_08.gif);}
+.tdfive{background:url(/img/20070618people/images/p2/icon_bg_01.gif);}
+.tdsex{background:url(/img/20070618people/images/p2/icon_bg_02.gif);}
+/* 07年5月8日修改第一屏新增样式 */
+.marquee_01{background:#EBFAFF; height:22px; padding:0 15px; text-align:left; line-height:22px;color:#730101;}
+.marquee_01 a:link,.marquee_01 a:visited,.marquee_01 a:hover{color:#730101;}
+a.weather_wt:link,a.weather_wt:visited,a.weather_wt:hover{ color:#fff }
+/*党网下方广告区*/
+.ad_0509{border:#D9C9B2 1px solid; 
+         border-top:none;
+		 background-image:url(/img/20070618people/images/070508/p1_09.gif);
+		 background-position:bottom;
+		 background-repeat:repeat-x;
+		 }
+.ad_wd_0509{width:97%;
+			height:67px
+			}
+.ad_wd_0509 td{color:#963;
+			vertical-align:top;
+			text-align:left;
+			padding:6px 0;
+			}
+.ad_wd_0509 a:link,.ad_wd_0509 a:visited,.ad_wd_0509 a:hover{color:#963;line-height:180%;}
+/*新闻区*/
+.news_left_0509{border:#B2D4DD 1px solid;
+                border-bottom:none;
+				border-left:none;
+				vertical-align:top
+				}
+.news_focus_0509{ border-left:#B2D4DD 1px solid}
+/*关键字*/
+.guanjianzi_0509{border:#B2D3DA 1px solid;
+                 background-image:url(/img/20070618people/images/070508/p1_02.gif);
+				 background-repeat:repeat-x;
+				 height:20px;
+				 padding:2px 5px;
+				 width:97%;
+				 }
+.guanjianzi_0509 td{color:#0066cc}
+.guanjianzi_0509 a:link,.guanjianzi_0509 a:visited,.guanjianzi_0509 a:hover{padding:0 2px; color:#0066cc}
+/*新闻列表*/
+.aNewList_0509,.aNewList_0509_a{width:98%;
+               color:#000;
+			   font-size:14px;
+			   padding-top:6px}
+.aNewList_0509 a:link,.aNewList_0509 a:visited{color:#000;
+                                               font-size:14px;
+											   line-height:180%;
+											   }
+.aNewList_0509 a:hover{color:#c00; font-size:14px; line-height:180%}
+.aNewList_0509 a:action{color:#666; font-size:14px; line-height:180%}
+
+/*
+a.new_0518:link,a.new_0518:visited{ color:#2A3270; font-size:14px; font-weight:bold;line-height:25px;}
+a.new_0518:hover{color:#c00; font-size:14px; font-weight:bold;line-height:25px;}
+a.new_0518:action{color:#666;font-size:14px; font-weight:bold;line-height:25px;}
+
+
+.aNewList_0509_a{ padding-bottom:6px}
+.aNewList_0509_a a:link,.aNewList_0509_a a:visited{color:#2A3270;
+                                               font-size:14px;
+											   line-height:25px;
+											   }
+.aNewList_0509_a a:hover{color:#c00; font-size:14px; line-height:25px}
+.aNewList_0509_a a:action{color:#666; font-size:14px; line-height:25px}*/
+
+
+/*奥运文字*/
+.Olympic_0509{color:#06c;
+              padding:4px 2px;
+			  text-align:left;
+			  }
+.Olympic_0509 a:link,.Olympic_0509 a:visited,.Olympic_0509 a:hover{color:#06c;}
+/*第一个通栏广告下方*/
+.news_0509_lt_01{border-right:#B2D4DD 1px solid;
+                 border-bottom:#B2D4DD 1px solid;
+				 vertical-align:top;
+				 }
+/*人民宽频*/				 
+.rmtv_0509{border:#CCDDE5 1px solid;
+           background-image:url(/img/20070618people/images/070508/p1_11.gif);
+		   background-position:bottom;
+		   background-repeat:repeat-x;
+		   padding:3px;
+		   width:97%
+		   }
+/*精品栏目*/
+.jingpin_0509{ border:#D0DDE5 1px solid;
+               background:url(/img/20070618people/images/070508/p1_12.gif) bottom repeat-x;
+			   padding:5px 8px;
+			   text-align:center
+               }
+
+.jingpin_0509_02{color:#06c; 
+                 line-height:180%; 
+				 text-align:left;
+                 padding:4px 4px 0px 4px
+				 }
+.jingpin_0509_02 a:link,.jingpin_0509_02 a:visited{color:#000; 
+                 line-height:180%; 
+				 font-size:14px;
+                 padding-left:4px
+				 }
+.jingpin_0509_02 a:hover{color:#06c; font-size:14px; 
+                 line-height:180%;
+				 padding-left:4px
+				 }
+a.jingpin_0516:link,a.jingpin_0516:visited,a.jingpin_0516:hover{color:#06c; font-size:12px}
+
+/*白字标题*/
+.wt_0509_01{color:#fff; font-weight:bold}
+.wt_0509_02{color:#fff; line-height:18px; padding:0 4px}
+.wt_0509_02 a:link,.wt_0509_02 a:visited,.wt_0509_02 a:hover{color:#fff; line-height:18px; padding:0 4px}
+
+.wt_0509_03{color:#fff; line-height:21px; padding:0 4px; font-weight:bold; height:21px}
+.wt_0509_03 a:link,.wt_0509_03 a:visited,.wt_0509_03 a:hover{color:#fff; line-height:20px; padding:0 4px; font-weight:normal}
+/*兰字连接*/
+.blue_0517_01{color:#06c}
+a.blue_0517:link,a.blue_0517:visited,a.blue_0517:hover{color:#06c; line-height:180%}
+/*人民时评*/
+.rmsp_0509{ padding:8px 12px; color:#06c; line-height:21px;_line-height:180%;}
+.rmsp_0509 a:link,.rmsp_0509 a:visited{ color:#000;}
+.rmsp_0509 a:hover{ color:#06c}
+a.rmsp_0516:link,a.rmsp_0516:visited,a.rmsp_0516:hover{color:#06c}
+a.rmsp_0516_1:link,a.rmsp_0516_1:visited,a.rmsp_0516_1:hover{color:#c00}
+/*调查*/
+.diaocha{background-color:#FFFBF2;
+          background-image:url(/img/20070618people/images/070508/dot_01.gif);
+		  background-position:bottom;
+		  background-repeat:repeat-x;
+		  color:#E22819;
+		  height:30px;
+		  line-height:28px;
+		  padding:0 12px;}
+.diaocha_02{padding:6px;
+            color:#000;
+			line-height:180%;
+			}
+.diaocha_02 input{ vertical-align:middle }
+/*分类新闻*/
+.flxw_0509{color:#06c; text-align:center;  background:#ECFBFF}
+.flxw_0509 a:link,.flxw_0509 a:visited,.flxw_0509 a:hover{color:#06c; }
+/*人民热线*/
+.rmrx_0509{border:#C2D8E3 1px solid}
+.rmrx_0509_2,.rmrx_0509_3,.rmrx_0509_4{ padding:0 15px; line-height:180%; text-align:left
+              }
+.rmrx_0509_2 a:link,.rmrx_0509_2 a:visited,.rmrx_0509_2 a:hover{color:#000000}
+.rmrx_0509_3,.rmrx_0509_3 a:link,.rmrx_0509_3 a:visited,.rmrx_0509_3 a:hover{color:#06c}
+.rmrx_0509_4,.rmrx_0509_4 a:link,.rmrx_0509_4 a:visited,.rmrx_0509_4 a:hover{color:#060}
+.rmrx_0509_dot{background-image:url(/img/20070618people/images/070508/dot_01.gif);
+               background-position:center;
+			   background-repeat:repeat-x
+			   }
+/*热点专题*/
+.rdzt_0509{border:#B3DFEA 1px solid; border-top:none}
+.td01_0509{background:url(/img/20070618people/images/070508/p1_16.gif) repeat-x top;
+           text-align:center;
+		   padding:6px 0}
+
+/* 测试*/
+
+.aNewList_0509_c{ pa

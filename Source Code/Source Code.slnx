@@ -1,0 +1,4 @@
+<Solution>
+  <!-- Главный solution проекта. Пока проектов нет — это нормально.
+       Добавьте проект: dotnet sln "Source Code.slnx" add "Source Code/<Проект>/<Проект>.csproj" -->
+</Solution>

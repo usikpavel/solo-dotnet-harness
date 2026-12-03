@@ -1,0 +1,5 @@
+root = true
+
+# Переводы строк — CRLF (Visual Studio 2026, задача #092); политика git — в .gitattributes.
+[*]
+end_of_line = crlf

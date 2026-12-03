@@ -1,0 +1,11 @@
+<Solution>
+  <Configurations>
+    <Platform Name="saas" />
+  </Configurations>
+  <Project Path="Worktree.Tests/Worktree.Tests.csproj">
+    <Platform Project="Any CPU" />
+  </Project>
+  <Project Path="Worktree/Worktree.csproj">
+    <Platform Project="Any CPU" />
+  </Project>
+</Solution>

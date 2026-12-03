@@ -1,0 +1,11 @@
+<Solution>
+  <Configurations>
+    <Platform Name="saas" />
+  </Configurations>
+  <Project Path="ExportGithub.Tests/ExportGithub.Tests.csproj">
+    <Platform Project="Any CPU" />
+  </Project>
+  <Project Path="ExportGithub/ExportGithub.csproj">
+    <Platform Project="Any CPU" />
+  </Project>
+</Solution>

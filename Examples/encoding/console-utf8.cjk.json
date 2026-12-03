@@ -1,0 +1,5 @@
+{
+  "name": "cjk",
+  "encoding": "utf8",
+  "ranges": ["U+3000-U+303F", "U+3040-U+30FF", "U+3400-U+4DBF", "U+4E00-U+9FFF", "U+AC00-U+D7AF", "U+F900-U+FAFF", "U+FF00-U+FFEF"]
+}

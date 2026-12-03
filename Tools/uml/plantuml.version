@@ -1,0 +1,6 @@
+# Закреплённая сборка PlantUML (native image, без JVM).
+# Источник: https://github.com/plantuml/plantuml/releases
+# Версию и SHA-256 меняем вместе: ensure не распакует архив с другим хешем.
+version=1.2026.10
+url=https://github.com/plantuml/plantuml/releases/download/v1.2026.10/native-plantuml-windows-amd64-1.2026.10.zip
+sha256=15cbbed35cbc7a35a22090168b0b346ee3babd290dc23b6e51b291cc9554d709

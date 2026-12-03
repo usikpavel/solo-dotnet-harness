@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Issues</title>
+  <link rel="stylesheet" href="bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="highlight/github-dark.min.css">
+</head>
+<body>
+<header class="appbar">
+  <div class="appbar-row">
+    <span id="brand" class="brand">Issues</span>
+    <span id="counter" class="badge text-bg-secondary" title="Счётчик номеров задач">—</span>
+    <div class="search-wrap">
+      <input id="search" class="form-control form-control-sm" type="search" autocomplete="off"
+             placeholder="Номер или часть названия  (клавиша /)" aria-label="Поиск по номеру или названию">
+    </div>
+    <div id="statuses" class="statuses" role="group" aria-label="Очереди (статусы)"></div>
+    <div class="btn-group btn-group-sm" role="group" aria-label="Срезы задач">
+      <button id="presetsBtn" class="btn btn-outline-primary dropdown-toggle" type="button"
+              data-bs-toggle="dropdown">срезы</button>
+      <ul id="presetsMenu" class="dropdown-menu"></ul>
+    </div>
+    <div id="categories" class="statuses categories" role="group" aria-label="Категории задач"></div>
+    <div class="btn-group btn-group-sm" role="group" aria-label="Фильтр по деревьям">
+      <button id="treesBtn" class="btn btn-outline-info dropdown-toggle" type="button"
+              data-bs-toggle="dropdown" data-bs-auto-close="outside">деревья</button>
+      <div id="treesMenu" class="dropdown-menu p-2 filter-menu"></div>
+    </div>
+    <div class="btn-group btn-group-sm" role="group" aria-label="Фильтр по веткам">
+      <button id="branchesBtn" class="btn btn-outline-info dropdown-toggle" type="button"
+              data-bs-toggle="dropdown" data-bs-auto-close="outside">ветки</button>
+      <div id="branchesMenu" class="dropdown-menu p-2 filter-menu"></div>
+    </div>
+    <button id="activeTree" class="btn btn-sm btn-outline-danger" type="button" aria-pressed="false"
+            title="Только задачи, для которых создан свой worktree">своё дерево</button>
+    <div id="warningsWrap" class="dropdown" hidden>
+      <button id="warningsBtn" class="btn btn-sm btn-outline-warning dropdown-toggle" type="button"
+              data-bs-toggle="dropdown">предупреждения <span id="warningsCount" class="badge text-bg-warning">0</span></button>
+      <div id="warningsMenu" class="dropdown-menu dropdown-menu-end p-2 warnings-menu"></div>
+    </div>
+  </div>
+  <div class="appbar-row chips-row">
+    <div id="chips" class="chips"></div>
+    <span class="spacer"></span>
+    <span id="summary" class="summary">Загрузка…</span>
+  </div>
+</header>
+
+<div id="workspace" class="workspace">
+  <aside class="listpane">
+    <div class="list-head">
+      <div class="btn-group btn-group-sm" role="group" aria-label="Сортировка задач">
+        <button id="sortBtn" class="btn btn-outline-primary dropdown-toggle" type="button"
+                data-bs-toggle="dropdown">по номеру ↑</button>
+        <ul id="sortMenu" class="dropdown-menu dropdown-menu-end"></ul>
+      </div>
+      <div class="btn-group btn-group-sm" role="group" aria-label="Вид списка">
+        <button id="viewBtn" class="btn btn-outline-primary dropdown-toggle" type="button"
+                data-bs-toggle="dropdown" data-bs-auto-close="outside"
+                title="Группировка списка задач" aria-label="Группировка задач">группы</button>
+        <div id="viewMenu" class="dropdown-menu dropdown-menu-end p-2"></div>
+      </div>
+      <button id="density" class="btn btn-sm btn-outline-secondary" type="button" aria-pressed="true"
+              title="Плотность строк: плотно / обычно">плотно</button>
+    </div>
+    <div id="tree" class="tree" role="tree" aria-label="Задачи" tabindex="0">
+      <div class="empty">Загрузка…</div>
+    </div>
+  </aside>
+  <div id="splitter" class="splitter" role="separator" aria-orientation="vertical" tabindex="0"
+       title="Потяните мышью, чтобы изменить ширину; двойной клик — сброс"></div>
+  <section class="reader">
+    <div class="reader-head">
+      <div class="reader-info">
+        <div id="crumbs" class="crumbs">Выберите задачу слева.</div>
+        <div id="meta" class="meta"></div>
+      </div>
+      <div class="reader-actions">
+        <button id="copyPath" class="btn btn-sm btn-outline-secondary" type="button" disabled
+                title="Скопировать путь файла">путь</button>
+        <button id="openEditor" class="btn btn-sm btn-primary" type="button" disabled
+                title="Открыть в редакторе (Ctrl+Enter)">открыть в редакторе</button>
+      </div>
+    </div>
+    <article id="content" class="content markup"></article>
+  </section>
+</div>
+
+<div id="toasts" class="toasts" aria-live="polite" aria-atomic="true"></div>
+<script src="bootstrap/bootstrap.bundle.min.js"></script>
+<script src="highlight/highlight.min.js"></script>
+<script src="view-model.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

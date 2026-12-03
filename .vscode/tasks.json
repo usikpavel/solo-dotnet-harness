@@ -1,0 +1,70 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Serena MCP (9181)",
+      "type": "shell",
+      "command": "${workspaceFolder}\\Tools\\serena-proxy\\run.cmd",
+      "args": [
+        "--transport",
+        "http",
+        "--port",
+        "9181",
+        "--first-port",
+        "9182",
+        "--root",
+        "${workspaceFolder}"
+      ],
+      "options": {
+        "env": {
+          "SERENA_PROXY_LOG": "${workspaceFolder}\\Tools\\serena-proxy\\.out\\serena-proxy.log"
+        }
+      },
+      "isBackground": true,
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": true,
+        "showReuseMessage": false
+      },
+      "runOptions": {
+        "runOn": "folderOpen"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Просмотр задач (9180)",
+      "type": "shell",
+      "command": "${workspaceFolder}\\Tools\\issues\\run.cmd",
+      "args": [
+        "ui",
+        "--port",
+        "9180"
+      ],
+      "isBackground": true,
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": true,
+        "showReuseMessage": false
+      },
+      "runOptions": {
+        "runOn": "folderOpen"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Проверки",
+      "type": "shell",
+      "command": "${workspaceFolder}\\Tools\\check\\run.cmd",
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": true,
+        "showReuseMessage": false
+      },
+      "problemMatcher": []
+    }
+  ]
+}

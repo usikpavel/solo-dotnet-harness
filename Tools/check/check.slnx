@@ -1,0 +1,11 @@
+<Solution>
+  <Configurations>
+    <Platform Name="saas" />
+  </Configurations>
+  <Project Path="Check.Tests/Check.Tests.csproj">
+    <Platform Project="Any CPU" />
+  </Project>
+  <Project Path="Check/Check.csproj">
+    <Platform Project="Any CPU" />
+  </Project>
+</Solution>

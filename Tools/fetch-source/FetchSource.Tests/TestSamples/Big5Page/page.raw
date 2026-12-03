@@ -1,0 +1,287 @@
+<html>
+<head> 
+<meta http-equiv="Content-Type" content="text/html; charset=big5">
+<meta http-equiv="Pragma" content="no-cache">
+<title>PChome Online</title>
+<link href="template/pchome.css" rel="stylesheet" type="text/css">
+<script language="JavaScript" src="js/FirstPage.js"></script>
+<STYLE>
+@media all {
+   IE\:HOMEPAGE {behavior:url(#default#homepage)}
+}
+</STYLE>
+</head>
+
+
+<BODY BGCOLOR=#FFFFFF link="#1735D0" vlink="#1735D0" leftmargin="0" topmargin="0" marginwidth="0" marginheight="0"><div align="center"> 
+<!-- PChome title 開始 -->
+
+<table width="760" border="0" cellpadding="0" cellspacing="0">
+  <tr> 
+    <td width="170"><img src="http://w6.pchome.com.tw/template/image/pchome_logo.gif"></td>  
+    <td width="65" valign="bottom" class="t1218"><script language="Javascript">WriteDoc1();</script></td> 
+    <td align="center"><br>
+      <table border="0" cellspacing="0" cellpadding="0">
+        <tr>
+          <td width="37"><img src="http://w6.pchome.com.tw/template/image/hot_icon.gif" width="37" height="16"></td>
+          <td class="t13">
+<!--tag21b HOT 廣告tag -->
+	     <a href="http://adh.adver.com.tw/adver/Rnams/K~/123/new_pchome_h_edit50657~http://news.pchome.com.tw/feature/lucky950415/" target="_blank"><font color=red>開運鑑定團／測驗最近性生活的美滿指數？</font></a>
+          </td>
+        </tr>
+      </table>
+
+      
+    </td>
+    <td width="190" align="right" valign="bottom" class="t12"> 
+      <table border="0" cellspacing="0" cellpadding="0">
+        <tr> 
+          <td valign="bottom"><a href="http://adresult.pchome.com.tw/counter.php?sid=9534"><img src="http://w6.pchome.com.tw/image/20041214133429.gif" width="76" height="22" border="0"></a></td>
+          <td width="5"></td>
+          <td><a href="http://adresult.pchome.com.tw/counter.php?sid=25858"><img src="http://w6.pchome.com.tw/image/20050401104405.gif" width="44" height="22" border="0"></a></td>
+          <td width="5"></td>
+          <td valign="bottom"><a href="http://adresult.pchome.com.tw/counter.php?sid=3"><img src="http://w6.pchome.com.tw/image/myemail.gif" width="44" height="22" border="0"></a></td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+<!--PChome title 結束 -->
+
+<!--AD+搜尋bar_開始 -->  
+<table width="760" border="0" cellpadding="0" cellspacing="0" background="http://w6.pchome.com.tw/image/tagbg.gif">
+<form name=search method=get action="http://google.pchome.com.tw/search_aux.jsp">
+  <tr> 
+    <td width="212" height="20" align="right" valign="bottom" style="font-size:12px;color:959595">請選擇搜尋項目<img src="http://w6.pchome.com.tw/image/searcharrow.gif" width="4" height="7" hspace="3" align="absmiddle"></td>
+    <td width="336" height="60" rowspan="2" align="center" valign="top"> 
+      <div id=sht0 class=sh-on0><a id=sha0 href="javascript:callSubmit('0');chtag('sh',0,4,'#136FBF');" onMouseOver="this.className='';" onMouseOut="this.className='';">網頁</a></div>
+      <div id=sht1 class=sh-on1><a id=sha1 href="javascript:callSubmit('1');chtag('sh',1,4,'#136FBF');" onMouseOver="this.className='';" onMouseOut="this.className='';">圖片</a></div>
+      <div id=sht2 class=sh-on2><a id=sha2 href="javascript:callSubmit('2');chtag('sh',2,4,'#136FBF');" onMouseOver="this.className='';" onMouseOut="this.className='';">新聞</a></div>
+      <div id=sht3 class=sh-on3><a id=sha3 href="javascript:callSubmit('3');chtag('sh',3,4,'#136FBF');" onMouseOver="this.className='';" onMouseOut="this.className='';">網站目錄</a></div>
+			<div  id=shx>
+<script language="javascript" type="text/javascript">
+<!-- 
+key = '';
+kinput = '<input type=text id=k name=q value="'+key+'" style="width:200px">';
+kinputl = '<input type=text id=k name=q value="'+key+'" style="width:200px">';
+
+
+var sh0 = '<div class=shon0>'+
+'<div><img width="1" height="9"><br>'+kinput+
+'<img width="4" height="1"><input type=hidden name=s id=t value=0>'+
+'<input name="search32" type="image" id="search" value="" src="http://w6.pchome.com.tw/image/searchplus.gif" width="118" height="24" border="0"  align="absmiddle"></div>'+
+'</div>';
+
+var sh1 = '<div class=shon1>'+
+'<div><img width="1" height="9"><br>'+kinput+
+'<input type=hidden name=s id=t value=1><img width="4" height="1">'+
+'<input name="search32" type="image" id="search" value="" src="http://w6.pchome.com.tw/image/searchplus.gif" width="118" height="24" border="0"  align="absmiddle"></div>'+
+'</div>';
+
+var sh2 = '<div class=shon2>'+
+'<div><img width="1" height="9"><br>'+kinput+
+'<input type=hidden name=s id=t value=2><img width="4" height="1">'+
+'<input name="search32" type="image" id="search" value="" src="http://w6.pchome.com.tw/image/searchplus.gif" width="118" height="24" border="0"  align="absmiddle"></div>'+
+'</div>';
+
+var sh3 = '<div class=shon3>'+
+'<div><img width="1" height="9"><br>'+kinputl+
+'<input type=hidden name=s id=t value=3><img width="4" height="1">'+
+'<input type=submit value=找網站目錄 ></div>'+
+'</div>';
+
+RandomTag ("sh",4,0);
+ -->
+</script>
+
+
+        <noscript>
+          <div class=shon0> 
+            <div>
+              <input type=text maxlength=30 name=search3 style="width:188px">
+              <img width="4" height="1"> 
+              <input name="search32" type="image" id="search" value="" src="http://w6.pchome.com.tw/image/searchplus.gif" width="118" height="24" border="0"  align="absmiddle">
+          </div>
+          </div>
+          </noscript>
+        </div>
+      </td>
+    <td width="212" height="20" ><img width="6" height="1"><a href="http://adresult.pchome.com.tw/counter.php?sid=29834"  style="font-size:12px;color:959595"><font face="Arial">PChome-Google</font>搜尋</a></td>
+  </tr>
+  <tr> 
+    <td height="40" align="center"> 
+				<!--22 左黃金，廣告 -->
+				<!-- new_pchome_h-0_begin -->
+        <a href="http://adh.adver.com.tw/adver/Rnams/K~/123/new_pchome_h49900~http://ad.mangayao.net/event/kust/report/redirect.asp?ID=10" target="_blank">面對未來,你準備好了嗎</a>
+				<!-- new_pchome_h-0_end -->
+    </td>
+    <td width="212" height="40" align="center"> 
+				<!--23 右黃金，廣告 -->
+				<!-- new_pchome_h-1_begin -->
+    		<a href="http://adh.adver.com.tw/adver/Rnams/K~/123/new_pchome_h50852~http://mx1.hotrank.com.tw/edm/1830/pchome-nad/30" target="_blank">「Xuite」數位生活新樂園</a>
+				<!-- new_pchome_h-1_end -->
+    </td>
+  </tr></form>
+</table>
+<!--AD+搜尋bar_結束 -->
+
+<!--AD_三頭條開始 -->
+<table width="760" border="0" cellpadding="10" cellspacing="0">
+  <tr align="center"> 
+    <td>
+<!--1 左頭條，廣告 -->
+    <a href="http://adh.adver.com.tw/adver/Rnams/K~/123/new_pchome_h_project50792~http://ec2.pchome.com.tw/case/000179/00017928.htm" target="_blank">享受親密性愛高潮，3冊$267</a>
+    </td>
+    <td>
+<!--2 中頭條，上稿 -->
+	<a href="http://adresult.pchome.com.tw/counter.php?sid=38772">新制今上路：ATM、機票、電費</a>
+    </td>
+    <td>
+<!--3 右頭條，上稿 -->
+	<a href="http://adresult.pchome.com.tw/counter.php?sid=38662">我要工作！新職人發出怒吼！</a> 
+    </td>
+  </tr>
+</table>
+<!--AD_三頭條結束 --> 
+<!--內容開始 -->
+
+<table width="760" border="0" cellspacing="0" cellpadding="0">
+  <tr>
+    <td width="450" align="right" valign="top">
+      <!--頻道連結開始 -->
+      <table width="446" border="0" cellspacing="0" cellpadding="0">
+        <tr>
+          <td valign="top">
+<!-- Skype 左上廣告	  -->
+	<!-- error_08 -->
+
+
+          </td>
+        </tr>
+        <tr> 
+          <td height="28"> <p><a href="http://adresult.pchome.com.tw/counter.php?sid=6778"><font color="red">購物</font></a><font color="red"> - </font> 
+              <a href="http://adresult.pchome.com.tw/counter.php?sid=6780" style="color:575757">3C</a> 
+              <a href="http://adresult.pchome.com.tw/counter.php?sid=6781" style="color:575757">相機</a> 
+              <a href="http://adresult.pchome.com.tw/counter.php?sid=6782" style="color:575757">MP3</a> 
+              <a href="http://adresult.pchome.com.tw/counter.php?sid=6783" style="color:575757">衣服</a> 
+              <a href="http://adresult.pchome.com.tw/counter.php?sid=6784" style="color:575757">傢飾</a> 
+              <a href="http://adresult.pchome.com.tw/counter.php?sid=19069" style="color:575757">購物2</a> 
+              <a href="http://adresult.pchome.com.tw/counter.php?sid=19070" style="color:575757">軟體</a> 
+              <a href="http://adresult.pchome.com.tw/counter.php?sid=19071" style="color:575757"><font color="red">書店</font></a> 
+<!--
+              <a href="http://adresult.pchome.com.tw/counter.php?sid=4" style="color:575757"><font color="red">女性購物</font></a> 
+              <a href="http://adresult.pchome.com.tw/counter.php?sid=6785" style="color:575757">美容</a>
+-->
+          <a href="http://adresult.pchome.com.tw/counter.php?sid=31788"><img src="http://w6.pchome.com.tw/image/20050503091351.gif" width="122" height="16" border="0" align="absmiddle"></a>
+
+           </p></td>
+        </tr>
+        <tr> 
+          <td height="28"> <p><span class="t12c">會員 - </span> <a href="http://adresult.pchome.com.tw/counter.php?sid=7244" style="color:575757">會員中心</a>
+              <a href="1.html" style="color:575757"></a><a href="http://adresult.pchome.com.tw/counter.php?sid=7245" style="color:575757"><font color="red">免費撥接</font></a> 
+              <a href="http://adresult.pchome.com.tw/counter.php?sid=7246" style="color:575757">ADSL</a> 
+              <a href="http://adresult.pchome.com.tw/counter.php?sid=7247" style="color:575757">硬碟</a>
+              <a href="http://adresult.pchome.com.tw/counter.php?sid=7248" style="color:575757">語音交友</a> 
+              <a href="http://adresult.pchome.com.tw/counter.php?sid=7249" style="color:575757">遊戲</a> 
+              <a href="http://adresult.pchome.com.tw/counter.php?sid=7250" style="color:575757">網址</a> 
+              <a href="http://adresult.pchome.com.tw/counter.php?sid=7251" style="color:575757">學習</a></p></td>
+        </tr>
+        <tr> 
+          <td>
+            <!--頻道連結開始1 -->
+            <table width="100%" border="0" cellspacing="0" cellpadding="0">
+              <tr>
+                <td height="28"><span class="t12c">通訊 - </span>
+                  <a href="http://adresult.pchome.com.tw/counter.php?sid=7252">信箱</a> <a href="http://adresult.pchome.com.tw/counter.php?sid=7253" >Skype</a>
+<!--
+                  <a href="http://sms.pchome.com.tw/front_end/sms"><img src="http://w6.pchome.com.tw/image/ad931018.gif" border="0" align="absmiddle"></a></td>
+-->
+<!--
+                  <a href="http://adresult.pchome.com.tw/counter.php?sid=9758">1元簡訊</a>
+                  <a href="http://adresult.pchome.com.tw/counter.php?sid=9759">手機</a>
+-->
+                  <a href="http://adresult.pchome.com.tw/counter.php?sid=10671" style="color:red">SkypeOut</a>
+                  <a href="http://adresult.pchome.com.tw/counter.php?sid=10672">簡訊</a>
+
+                  </td>
+                <td><span class="t12c">個人 - </span><a href="http://adresult.pchome.com.tw/counter.php?sid=7256" style="color:red">相簿100MB</a>
+                  <a href="http://adresult.pchome.com.tw/counter.php?sid=7264">網站</a> 
+                  <a href="http://adresult.pchome.com.tw/counter.php?sid=7266">新聞台</a></td>
+              </tr>
+              <tr>
+                <td width="50%" height="28"><span class="t12c">每日 - </span>
+									<a href="http://adresult.pchome.com.tw/counter.php?sid=24042" style="color:red">拍賣</a>
+                  <a href="http://adresult.pchome.com.tw/counter.php?sid=7268">新聞</a> 
+                  <a href="http://adresult.pchome.com.tw/counter.php?sid=27673">氣象</a>
+                  <a href="http://adresult.pchome.com.tw/counter.php?sid=19921">手機拍賣</a>
+<!--
+                  <a href="http://adresult.pchome.com.tw/counter.php?sid=7270">星座</a>
+                  <a href="http://adresult.pchome.com.tw/counter.php?sid=12720"><img src="http://w6.pchome.com.tw/image/20050104092606.gif" border="0" align="absmiddle"></a>
+-->
+                </td>
+                <td width="50%"><span class="t12c">訂報 - </span>
+                  <a href="http://adresult.pchome.com.tw/counter.php?sid=10639">電子報</a> <a href="http://adresult.pchome.com.tw/counter.php?sid=7265">個人報</a>
+                  <a href="http://adresult.pchome.com.tw/counter.php?sid=7275">財經</a> <a href="http://adresult.pchome.com.tw/counter.php?sid=7277">時尚</a></td>
+              </tr>
+              <tr>
+                <td height="28"><p><span class="t12c">服務 - </span>
+									<a href="http://adresult.pchome.com.tw/counter.php?sid=27645">網路ATM</a>                	
+									<a href="http://adresult.pchome.com.tw/counter.php?sid=7295" style="color:red">旅遊</a>
+									<a href="http://adresult.pchome.com.tw/counter.php?sid=29833">Google</a>
+<!--									
+									<a href="http://adresult.pchome.com.tw/counter.php?sid=7296">搜尋</a>
+									<a href="http://adresult.pchome.com.tw/counter.php?sid=23041">名片</a>
+									<a href="http://adresult.pchome.com.tw/counter.php?sid=7299">休閒</a>
+-->									
+								</p></td>
+								
+                <td><span class="t12c">娛樂 - </span>
+                	<a href="http://adresult.pchome.com.tw/counter.php?sid=7300">貼圖</a>
+                  <a href="http://adresult.pchome.com.tw/counter.php?sid=7301" style="color:red">爆笑</a>
+									<a href="http://adresult.pchome.com.tw/counter.php?sid=7298">下載</a>
+           				<a href="http://adresult.pchome.com.tw/counter.php?sid=7270">星座</a>
+                  <a href="http://adresult.pchome.com.tw/counter.php?sid=7299">休閒</a>
+<!--           					
+           				<a href="http://adresult.pchome.com.tw/counter.php?sid=7302">自拍</font></a>
+           				<a href="http://adresult.pchome.com.tw/counter.php?sid=7303">運動</font></a>
+                  <a href="http://adresult.pchome.com.tw/counter.php?sid=7304">影視</a>
+-->                  
+                </td>
+              </tr>
+              <tr>
+                <td height="28"><span class="t12c">理財 - </span>
+                  <a href="http://adresult.pchome.com.tw/counter.php?sid=7305" style="color:red">股市</a> 
+                  <a href="http://adresult.pchome.com.tw/counter.php?sid=7306">下單</a>
+                  <a href="http://adresult.pchome.com.tw/counter.php?sid=7307">理財</a> 
+                  <a href="http://adresult.pchome.com.tw/counter.php?sid=26816">卡費</a>
+                  <a href="http://adresult.pchome.com.tw/counter.php?sid=30181">報稅</a>
+<!--
+                  <a href="http://adresult.pchome.com.tw/counter.php?sid=7308">徵信</a>
+                  <a href="http://adresult.pchome.com.tw/counter.php?sid=7308">信用查詢</a>
+-->
+                </td>
+                <td><span class="t12c">社群 - </span><a href="http://adresult.pchome.com.tw/counter.php?sid=7309">家族</a>
+                  <a href="http://adresult.pchome.com.tw/counter.php?sid=7310">討論</a> <a href="http://adresult.pchome.com.tw/counter.php?sid=7311">聊天</a>
+                  <a href="http://adresult.pchome.com.tw/counter.php?sid=7312" style="color:red">交友</a> <a href="http://adresult.pchome.com.tw/counter.php?sid=7313">姊妹</a></td>
+              </tr>
+            </table>
+            <!--頻道連結1結束 -->
+          </td>
+        </tr>
+        <tr>
+          <td height="28" >
+        <!--頻道連結 開始 -->
+        <table width="446" border="0" cellspacing="0" cellpadding="0">
+          <tr> 
+            <td height="28"><span class="t12"><font color="999999">頻道 - </font></span> 
+		
+	<a href="http://adresult.pchome.com.tw/counter.php?sid=16939"  style="color:575757">eBay拍賣</a>
+      <a href="http://adresult.pchome.com.tw/counter.php?sid=8907"  style="color:575757">貸款</a>
+      <a href="http://adresult.pchome.com.tw/counter.php?sid=31627"  style="color:575757"><font color = red>30成家</font></a>
+      <a href="http://adresult.pchome.com.tw/counter.php?sid=28809"  style="color:575757">開運</a>
+      <a href="http://adresult.pchome.com.tw/counter.php?sid=38164"  style="color:575757">雜誌</a>
+      <a href="http://adresult.pchome.com.tw/counter.php?sid=29444"  style="color:575757"><font color = red>房屋</font></a>
+      <a href="http://adresult.pchome.com.tw/counter.php?sid=38643"  style="color:575757">找工作</a>
+            </td>
+
+            <td align="right"><span class="t13"><font color="999999">【</font><a href="http://adresult.pchome.com.tw/counter.php?sid=29646" style="font-size:12px">服務總覽</a><font color="999999">】</font><

@@ -1,0 +1,13 @@
+{
+  "excludeDirectoryNames": ["bin", "obj", ".vs", ".serena", "RnD", "Temp", "TestResults"],
+  "excludeFilePatterns": ["appsettings.*Local.json", ".env"],
+  "excludePaths": [
+    "Docs/Публикация и релизы.md",
+    "Docs/Ценность и отличия.md"
+  ],
+  "issueQueues": ["Immediately", "Backlog", "In Progress", "Review", "Delayed", "Declined", "Done"],
+  "indexFiles": ["Docs/README.md", "MEMORY.md"],
+  "indexLineMarkers": ["Публикация и релизы", "Ценность и отличия"],
+  "stoplistExcludePaths": ["Tools/serena-dotnet/upstream"],
+  "requiredFiles": ["AGENTS.md", "LICENSE", "onboarding.md"]
+}

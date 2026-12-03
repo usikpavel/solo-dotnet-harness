@@ -1,0 +1,11 @@
+<Solution>
+  <Configurations>
+    <Platform Name="saas" />
+  </Configurations>
+  <Project Path="FetchSource.Tests/FetchSource.Tests.csproj">
+    <Platform Project="Any CPU" />
+  </Project>
+  <Project Path="FetchSource/FetchSource.csproj">
+    <Platform Project="Any CPU" />
+  </Project>
+</Solution>

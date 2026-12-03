@@ -1,0 +1,624 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<HTML>
+
+<HEAD>
+
+<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=Shift_JIS">
+
+<TITLE>首相官邸ホームページ</TITLE>
+
+<LINK REL="stylesheet" HREF="top.css" TYPE="text/css">
+
+</HEAD>
+
+<BODY BGCOLOR="#FFFFFF" TEXT="#000000" LINK="#003C9A" VLINK="#9900CC" ALINK="#FF0000" LEFTMARGIN="0" TOPMARGIN="0" MARGINWIDTH="0" MARGINHEIGHT="0">
+
+<DIV ALIGN="center">
+
+<FORM NAME="SEEK" METHOD="GET" ACTION="http://search.kantei.go.jp/query.html">
+
+
+
+<!---------------------------ヘッダー------------------------------->
+
+<TABLE WIDTH="760" BORDER="0" CELLSPACING="0" CELLPADDING="0">
+
+<TR>
+
+<TD WIDTH="760"><IMG SRC="top-images2003/header1.gif" WIDTH="131" HEIGHT="42" ALT="首相官邸"><IMG SRC="top-images2003/header2.gif" WIDTH="86" HEIGHT="42" ALT=""><IMG SRC="top-images2003/header3.gif" WIDTH="221" HEIGHT="42" ALT="Prime Minister of Japan and His Cabinet"><IMG SRC="top-images2003/header4.gif" WIDTH="156" HEIGHT="42" ALT=""><A HREF="foreign/index-e.html"><IMG SRC="top-images2003/eng.gif" WIDTH="82" HEIGHT="42" BORDER="0" ALT="English"></A><A HREF="k/index.html"><IMG SRC="top-images2003/keitai.gif" WIDTH="84" HEIGHT="42" BORDER="0" ALT="携帯版"></A></TD>
+
+</TR>
+
+</TABLE>
+
+<TABLE WIDTH="760" BORDER="0" CELLSPACING="0" CELLPADDING="0">
+
+<TR>
+
+<TD><IMG SRC="top-images2003/header5_may.jpg" WIDTH="200" HEIGHT="98" ALT=""><IMG SRC="top-images2003/header6_may.gif" WIDTH="132" HEIGHT="98" ALT="ようこそ首相官邸へ"><IMG SRC="top-images2003/header7_may.jpg" WIDTH="194" HEIGHT="98" ALT=""><IMG SRC="top-images2003/header8_may.jpg" WIDTH="234" HEIGHT="98" ALT=""></TD>
+
+</TR>
+
+</TABLE>
+
+<TABLE WIDTH="760" BORDER="0" CELLSPACING="0" CELLPADDING="0">
+
+<TR>
+
+<TD WIDTH="79" VALIGN="middle" BGCOLOR="#010066"><IMG SRC="top-images2003/search.gif" WIDTH="79" HEIGHT="27" ALT="サイト検索"></TD>
+
+<TD WIDTH="520" VALIGN="middle" BGCOLOR="#010066"><INPUT TYPE="hidden" NAME="col" VALUE="kantei"><INPUT TYPE="text" NAME="qt" SIZE="18" VALUE="" MAXLENGTH="2047"><IMG SRC="top-images2003/spacer.gif" WIDTH="5" HEIGHT="1" ALT=""><INPUT TYPE="submit" NAME="submit" VALUE="検索"></TD>
+
+<TD WIDTH="161" BGCOLOR="#010066" ALIGN="right" VALIGN="middle" NOWRAP><A HREF="index-j2.html"><IMG SRC="top-images2003/news.gif" WIDTH="63" HEIGHT="27" BORDER="0" ALT="新着情報"></A><IMG SRC="top-images2003/spacer.gif" WIDTH="15" HEIGHT="8" ALT=""><A HREF="index-j3.html"><IMG SRC="top-images2003/sitemap.gif" WIDTH="78" HEIGHT="27" BORDER="0" ALT="サイトマップ"></A><IMG SRC="top-images2003/spacer.gif" WIDTH="5" HEIGHT="27" ALT=""></TD>
+
+</TR>
+
+<TR>
+
+<TD COLSPAN="3" WIDTH="760"><IMG SRC="top-images2003/line_01-2.gif" WIDTH="760" HEIGHT="19" ALT=""></TD>
+
+</TR>
+
+</TABLE>
+
+<!---------------------------ヘッダー終了------------------------------->
+
+
+
+<!-----------------------------広告バナー------------------------------->
+
+<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="0" WIDTH="760">
+
+<TR>
+
+<TD><A HREF="http://www.mmz.kantei.go.jp/add_ya.html"><IMG SRC="top-images2003/mm_banner.gif" WIDTH="760" HEIGHT="67" ALT="小泉内閣メールマガジン広告バナー" BORDER="0"></A></TD>
+
+</TR>
+
+<TR>
+
+<TD><IMG SRC="top-images2003/spacer.gif" WIDTH="760" HEIGHT="13" ALT=""></TD>
+
+</TR>
+
+</TABLE>
+
+<!-----------------------------広告バナー終了--------------------------->
+
+
+
+
+
+<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="0" WIDTH="760">
+
+<TR>
+
+
+
+<!--------------------------------左列---------------------------------->
+
+<TD WIDTH="140" VALIGN="top">
+
+<TABLE BORDER="0" CELLSPACING="0" WIDTH="100%" BGCOLOR="#EBF1F9" CELLPADDING="0">
+
+<TR>
+
+<TD><IMG SRC="top-images2003/menu_souri.gif" WIDTH="140" HEIGHT="19" ALT="小泉総理大臣"></TD>
+
+</TR>
+
+<TR>
+
+<TD HEIGHT="20" CLASS="hidari"><A HREF="jp/koizumiprofile/index.html" CLASS="hidari-link"><FONT COLOR="#001C48">プロフィール</FONT></A></TD>
+
+</TR>
+
+<TR>
+
+<TD HEIGHT="1" BGCOLOR="#C2C2C2"><IMG SRC="top-images2003/spacer.gif" WIDTH="1" HEIGHT="1" ALT=""></TD>
+
+</TR>
+
+<TR>
+
+<TD HEIGHT="20" CLASS="hidari"><A HREF="jp/koizumiyotei/kousikiyotei.html" CLASS="hidari-link"><FONT COLOR="#001C48">小泉総理の予定</FONT></A></TD>
+
+</TR>
+
+<TR>
+
+<TD><IMG SRC="top-images2003/menu_jyouhou.gif" WIDTH="140" HEIGHT="19" ALT="内閣情報等"></TD>
+
+</TR>
+
+<TR>
+
+<TD HEIGHT="20" CLASS="hidari"><A HREF="jp/meibotou.html" CLASS="hidari-link"><FONT COLOR="#001C48">小泉内閣閣僚等名簿</FONT></A></TD>
+
+</TR>
+
+<TR>
+
+<TD BGCOLOR="#C2C2C2"><IMG SRC="top-images2003/spacer.gif" WIDTH="1" HEIGHT="1" ALT=""></TD>
+
+</TR>
+
+<TR>
+
+<TD HEIGHT="20" CLASS="hidari"><A HREF="jp/kakugi/index.html" CLASS="hidari-link"><FONT COLOR="#001C48">閣議案件</FONT></A></TD>
+
+</TR>
+
+<TR>
+
+<TD BGCOLOR="#C2C2C2"><IMG SRC="top-images2003/spacer.gif" WIDTH="1" HEIGHT="1" ALT=""></TD>
+
+</TR>
+
+<TR>
+
+<TD HEIGHT="20" CLASS="hidari"><A HREF="jp/kanteinougoki/index.html" CLASS="hidari-link"><FONT COLOR="#001C48">官邸の会議予定</FONT></A></TD>
+
+</TR>
+
+<TR>
+
+<TD><IMG SRC="top-images2003/menu_seido.gif" WIDTH="140" HEIGHT="19" ALT="内閣制度と歴代内閣"></TD>
+
+</TR>
+
+<TR>
+
+<TD HEIGHT="20" CLASS="hidari"><A HREF="jp/rekidai/index.html" CLASS="hidari-link"><FONT COLOR="#001C48">内閣制度と歴代内閣</FONT></A></TD>
+
+</TR>
+
+<TR>
+
+<TD BGCOLOR="#C2C2C2"><IMG SRC="top-images2003/spacer.gif" WIDTH="1" HEIGHT="1" ALT=""></TD>
+
+</TR>
+
+<TR>
+
+<TD HEIGHT="20" CLASS="hidari"><A HREF="jp/rekidaisouri-index.html" CLASS="hidari-link"><FONT COLOR="#001C48">歴代内閣HP</FONT></A></TD>
+
+</TR>
+
+<TR>
+
+<TD><IMG SRC="top-images2003/menu_hakusho.gif" WIDTH="140" HEIGHT="19" ALT="官報・白書"></TD>
+
+</TR>
+
+<TR>
+
+<TD HEIGHT="20" CLASS="hidari"><A HREF="jp/kanpo/digest.html" CLASS="hidari-link"><FONT COLOR="#001C48">官報(ダイジェスト)</FONT></A></TD>
+
+</TR>
+
+<TR>
+
+<TD BGCOLOR="#C2C2C2"><IMG SRC="top-images2003/spacer.gif" WIDTH="1" HEIGHT="1" ALT=""></TD>
+
+</TR>
+
+<TR>
+
+<TD HEIGHT="20" CLASS="hidari"><A HREF="jp/kanpo-shiryo/index.html" CLASS="hidari-link"><FONT COLOR="#001C48">官報資料版</FONT></A></TD>
+
+</TR>
+
+<TR>
+
+<TD BGCOLOR="#C2C2C2"><IMG SRC="top-images2003/spacer.gif" WIDTH="1" HEIGHT="1" ALT=""></TD>
+
+</TR>
+
+<TR>
+
+<TD HEIGHT="20" CLASS="hidari"><A HREF="jp/hakusyo/index.html" CLASS="hidari-link"><FONT COLOR="#001C48">白書(年次報告書)</FONT></A></TD>
+
+</TR>
+
+<TR>
+
+<TD><IMG SRC="top-images2003/menu_link.gif" WIDTH="140" HEIGHT="19" ALT="リンク集"></TD>
+
+</TR>
+
+<TR>
+
+<TD HEIGHT="20" CLASS="hidari"><A HREF="http://www.cas.go.jp/index.html" CLASS="hidari-link"><FONT COLOR="#001C48">内閣官房</FONT></A></TD>
+
+</TR>
+
+<TR>
+
+<TD BGCOLOR="#C2C2C2"><IMG SRC="top-images2003/spacer.gif" WIDTH="1" HEIGHT="1" ALT=""></TD>
+
+</TR>
+
+<TR>
+
+<TD HEIGHT="20" CLASS="hidari"><A HREF="jp/link/server_j.html" CLASS="hidari-link"><FONT COLOR="#001C48">官公庁</FONT></A></TD>
+
+</TR>
+
+<TR>
+
+<TD BGCOLOR="#C2C2C2"><IMG SRC="top-images2003/spacer.gif" WIDTH="1" HEIGHT="1" ALT=""></TD>
+
+</TR>
+
+<TR>
+
+<TD HEIGHT="20" CLASS="hidari"><A HREF="http://portal.stat.go.jp/" CLASS="hidari-link"><FONT COLOR="#001C48">政府統計の総合窓口</FONT></A></TD>
+
+</TR>
+
+<TR>
+
+<TD BGCOLOR="#C2C2C2"><IMG SRC="top-images2003/spacer.gif" WIDTH="1" HEIGHT="1" ALT=""></TD>
+
+</TR>
+
+<TR>
+
+<TD HEIGHT="20" CLASS="hidari"><A HREF="http://www8.cao.go.jp/survey/index.html" CLASS="hidari-link"><FONT COLOR="#001C48">世論調査</FONT></A></TD>
+
+</TR>
+
+<TR>
+
+<TD BGCOLOR="#C2C2C2"><IMG SRC="top-images2003/spacer.gif" WIDTH="1" HEIGHT="1" ALT=""></TD>
+
+</TR>
+
+<TR>
+
+<TD HEIGHT="20" CLASS="hidari"><A HREF="jp/jiji/jiji_j.html" CLASS="hidari-link"><FONT COLOR="#001C48">報道機関</FONT></A></TD>
+
+</TR>
+
+<TR>
+
+<TD BGCOLOR="#C2C2C2"><IMG SRC="top-images2003/spacer.gif" WIDTH="1" HEIGHT="1" ALT=""></TD>
+
+</TR>
+
+</TABLE>
+
+
+
+
+
+<p>
+
+<!--官邸バーチャルツアー-->
+
+<TABLE BORDER="0" CELLSPACING="0" WIDTH="100%" BGCOLOR="#EBF1F9" CELLPADDING="0">
+
+
+
+<TR>
+
+<TD VALIGN="top" COLSPAN="2"><IMG SRC="top-images2003/t-vrnew.gif" WIDTH="140" HEIGHT="20" ALT="官邸バーチャルツアー"><BR>
+
+<IMG SRC="top-images2003/spacer.gif" WIDTH="1" HEIGHT="6" ALT=""></TD>
+
+</TR>
+
+<TR>
+
+<TD VALIGN="top" WIDTH="12" CLASS="text1"><IMG SRC="top-images2003/tr.gif" WIDTH="10" HEIGHT="9" HSPACE="1" VSPACE="2" ALT=""></TD><TD CLASS="text1"><A HREF="jp/vt/index.html" CLASS="migi-link">官邸バーチャルツアー</A></TD>
+
+</TR>
+
+<TR>
+
+<TD VALIGN="top" WIDTH="12" CLASS="text1"><IMG SRC="top-images2003/tr.gif" WIDTH="10" HEIGHT="9" HSPACE="1" VSPACE="2" ALT=""></TD><TD CLASS="text1"><A HREF="jp/vt2/index.html" CLASS="migi-link">旧官邸バーチャルツアー</A></TD>
+
+</TR>
+
+<TR>
+
+<TD COLSPAN="2" NOWRAP ALIGN="center"><A HREF="jp/vt/index.html"><IMG SRC="top-images2003/p-nk.jpg" WIDTH="66" HEIGHT="36" HSPACE="1" VSPACE="4" BORDER="0" ALT="新官邸"></A><A HREF="jp/vt2/index.html"><IMG SRC="top-images2003/p-ok.jpg" WIDTH="66" HEIGHT="36" HSPACE="1" VSPACE="4" BORDER="0" ALT="旧官邸"></A></TD>
+
+</TR>
+
+<TR>
+
+<TD COLSPAN="2"><IMG SRC="top-images2003/spacer.gif" WIDTH="1" HEIGHT="4" ALT=""></TD>
+
+</TR>
+
+<TR>
+
+<TD BGCOLOR="#FFFFFF" VALIGN="top" COLSPAN="2"><IMG SRC="top-images2003/spacer.gif" WIDTH="1" HEIGHT="10" ALT=""></TD>
+
+</TR>
+
+</table>
+
+
+
+
+
+
+
+<!--各府省紹介-->
+
+<TABLE BORDER="0" CELLSPACING="0" WIDTH="100%" BGCOLOR="#EBF1F9" CELLPADDING="0">
+
+
+
+<TR>
+
+<TD VALIGN="top" COLSPAN="2"><IMG SRC="top-images2003/t-scnew.gif" WIDTH="140" HEIGHT="20" ALT="各府省紹介"><BR>
+
+<IMG SRC="top-images2003/spacer.gif" WIDTH="1" HEIGHT="6" ALT=""></TD>
+
+</TR>
+
+<TR>
+
+
+
+<TD VALIGN="top" WIDTH="12"><IMG SRC="top-images2003/tr.gif" WIDTH="12" HEIGHT="11" HSPACE="1" VSPACE="2" ALT=""></TD>
+
+<TD CLASS="text1"><A HREF="jp/syoukai/index.html" CLASS="migi-link">各府省紹介はこちら</A></TD>
+
+
+
+</TR>
+
+<TR>
+
+<TD COLSPAN="2">
+
+
+
+<TABLE CELLPADDING="0" CELLSPACING="0" BORDER="0" WIDTH="100%">
+
+<TR><TD VALIGN="top" align="center"><A HREF="jp/syoukai/index.html">
+
+<IMG SRC="top-images2003/p-sc.gif" VSPACE="7" border="0" WIDTH="90" HEIGHT="51" ALT="イメージ"></a></TD></TR>
+
+</TABLE>
+
+<p>
+
+</TD>
+
+</TR>
+
+</table>
+
+
+
+
+
+
+
+
+
+
+
+<!--バナー-->
+
+<IMG SRC="top-images2003/spacer.gif" WIDTH="140" HEIGHT="15" ALT=""><BR>
+
+<A HREF="http://www8.cao.go.jp/town/"><IMG SRC="top-images2003/b-t.gif" WIDTH="140" HEIGHT="33" BORDER="0" ALT="タウンミーティング"></A><BR>
+
+<A HREF="http://www.gov-online.go.jp/index.html"><IMG SRC="top-images2003/b-s.gif" WIDTH="140" HEIGHT="33" VSPACE="5" BORDER="0" ALT="政府広報オンライン"></A><BR>
+
+<A HREF="http://www.e-gov.go.jp/"><IMG SRC="top-images2003/b-eg.gif" WIDTH="140" HEIGHT="33" VSPACE="5" BORDER="0" ALT="電子政府の総合窓口"></A><BR>
+
+<A HREF="http://www.team-6.jp/"><IMG SRC="top-images2003/b-env.gif" WIDTH="139" HEIGHT="33" BORDER="0" ALT="地球温暖化防止「国民運動」"></A>
+
+</TD>
+
+<!---------------------------左列終了------------------------------->
+
+
+
+<TD WIDTH="15" VALIGN="top"><IMG SRC="top-images2003/spacer.gif" WIDTH="15" HEIGHT="1" ALT=""></TD>
+
+
+
+<!--------------------------------中列---------------------------------->
+
+<TD WIDTH="416" VALIGN="top">
+
+<TABLE WIDTH="100%" BORDER="0" CELLSPACING="0" CELLPADDING="0">
+
+<TR VALIGN="top">
+
+<!--お知らせ-->
+
+<TD VALIGN="top" WIDTH="416"><IMG SRC="top-images2003/t-news.gif" WIDTH="416" HEIGHT="26" ALT="お知らせ"><BR>
+
+
+
+■<A HREF="jp/koizumispeech/2005/04/28danwa.html" CLASS="link">内閣総理大臣の談話（京都議定書目標達成計画の閣議決定について）(H17.4.28)</A><BR>
+
+
+
+■<A HREF="jp/kouzoukaikaku/flash/" CLASS="link">構造改革FLASHを新設(H17.4.1)</A><BR>
+
+
+
+■<A HREF="jp/kikikanri/jisin/sumatora/index.html" CLASS="link">スマトラ沖大地震及びインド洋津波被害関連情報</A><BR>
+
+
+
+
+
+<IMG SRC="top-images2003/spacer.gif" WIDTH="1" HEIGHT="20" ALT=""><BR>
+
+
+
+<!--小泉総理の動き-->
+
+<IMG SRC="top-images2003/t-ug.gif" WIDTH="416" HEIGHT="26" ALT="小泉総理の動き"><BR>
+
+<IMG SRC="top-images2003/spacer.gif" WIDTH="1" HEIGHT="6" ALT=""><BR>
+
+<DIV ALIGN="center">
+
+
+
+<!--写真-->
+
+<TABLE WIDTH="315" BORDER="0" CELLSPACING="0" CELLPADDING="3">
+
+<TR>
+
+<TD>
+
+<a HREF="jp/koizumiphoto/2005/05/31madagascar.html"><img SRC="jp/koizumiphoto/2005/05/images/31madagascar1_m.jpg" WIDTH="315" HEIGHT="266" BORDER="0" VSPACE="4" ALT="小泉総理の動き最新写真"></a><br>
+
+<!-- 写真の大きさは、出来るだけ横320ﾋﾟｸｾﾙ、縦210ﾋﾟｸｾﾙになるように加工してください。 -->
+
+</TD>
+
+</TR>
+
+
+
+</TABLE>
+
+<!--説明-->
+
+<TABLE WIDTH="315" BORDER="0" CELLSPACING="0" CELLPADDING="3" CLASS="shashin">
+
+
+
+<TR>
+
+<td BGCOLOR="#EEEEEE" CLASS="text1">[5月31日]小泉総理は総理大臣官邸で、マダガスカル共和国のマーク・ラヴァルマナナ大統領と首脳会談を行いました。
+<BR>
+
+</td>
+
+
+
+</TR>
+
+<!--写真提供-->
+
+<!--
+
+<TR>
+
+<TD BGCOLOR="#EEEEEE" CLASS="text1" ALIGN="right">[写真提供：共同通信社]</TD>
+
+</TR>
+
+-->
+
+</TABLE>
+
+</DIV>
+
+<IMG SRC="top-images2003/spacer.gif" WIDTH="1" HEIGHT="6" ALT=""><BR>
+
+
+
+<!--写真で見る総理・ビデオで見る総理 横レイアウト-->
+
+<TABLE WIDTH="416" BORDER="0" CELLSPACING="0" CELLPADDING="0">
+
+<TR>
+
+<TD WIDTH="326" VALIGN="top"><IMG SRC="top-images2003/t-ph1.gif" WIDTH="204" HEIGHT="28" ALT="写真で見る総理"><BR>
+
+<IMG SRC="top-images2003/line_02.gif" WIDTH="203" HEIGHT="1" ALT=""><BR>
+
+■<a HREF="jp/koizumiphoto/2005/05/31madagascar.html" CLASS="link">日本・マダガスカル首脳会談(H17.5.31)</a><br>
+
+■<a HREF="jp/koizumiphoto/2005/05/30it.html" CLASS="link">ＩＴ戦略本部(第30回)(H17.5.30)</a><br>
+
+■<a HREF="jp/koizumiphoto/2005/05/28yokosuka.html" CLASS="link">横須賀市内視察(H17.5.28)</a><br>
+
+
+
+</TD>
+
+<TD WIDTH="8"><IMG SRC="top-images2003/spacer.gif" WIDTH="8" HEIGHT="1" ALT=""></TD>
+
+<TD WIDTH="204" VALIGN="top"><IMG SRC="top-images2003/t-vi1.gif" WIDTH="204" HEIGHT="28" ALT="ビデオで見る総理"><BR>
+
+<IMG SRC="top-images2003/line_02.gif" WIDTH="204" HEIGHT="1" ALT=""><BR>
+
+■<a HREF="jp/koizumivideo/2005/05/28yokosuka.html" CLASS="link">横須賀市内視察(H17.5.28)</a><br>
+
+■<a HREF="jp/koizumivideo/2005/05/19sinjuku.html" CLASS="link">新宿・歌舞伎町の治安状況等視察(H17.5.19)</a><br>
+
+■<a HREF="jp/koizumivideo/2005/05/16palestine.html" CLASS="link">日本・パレスチナ首脳会談(H17.5.16)</a><br>
+
+</TD>
+
+</TR>
+
+<TR>
+
+<TD ALIGN="right"><A HREF="jp/koizumiphoto/index.html"><IMG SRC="top-images2003/bns.gif" BORDER="0" WIDTH="67" HEIGHT="8" VSPACE="4" ALT="バックナンバー"></A></TD>
+
+<TD WIDTH="8"><IMG SRC="top-images2003/spacer.gif" WIDTH="8" HEIGHT="1" ALT=""></TD>
+
+<TD ALIGN="right"><A HREF="jp/koizumiphoto/index.html"><IMG SRC="top-images2003/bns.gif" BORDER="0" WIDTH="67" HEIGHT="8" VSPACE="4" ALT="バックナンバー"></A></TD>
+
+</TR>
+
+<TR>
+
+<TD COLSPAN="3"><IMG SRC="top-images2003/spacer.gif" WIDTH="1" HEIGHT="12" ALT=""></TD>
+
+</TR>
+
+</TABLE>
+
+
+
+<!--写真で見る総理・ビデオで見る総理 縦レイアウト
+
+<IMG SRC="top-images2003/t-ph1.gif" WIDTH="204" HEIGHT="28" ALT="写真で見る総理"><IMG SRC="top-images2003/spacer.gif" WIDTH="125" HEIGHT="1" ALT=""><A HREF="jp/koizumiphoto/index.html" CLASS="link"><IMG SRC="top-images2003/bn_03.gif" WIDTH="87" HEIGHT="16" BORDER="0" ALT="バックナンバー"></A><BR>
+
+<IMG SRC="top-images2003/line_02.gif" WIDTH="416" HEIGHT="1" ALT=""><BR>
+
+■<a HREF="jp/koizumiphoto/2004/11/21apec.html" CLASS="link">ＡＰＥＣ首脳会議（第２日）(H16.11.21)</a><br>
+
+■<a HREF="jp/koizumiphoto/2004/11/20apec.html" CLASS="link">ＡＰＥＣ首脳会議（第１日）(H16.11.20)</a><br>
+
+■<a HREF="jp/koizumiphoto/2004/11/14forum.html" CLASS="link">科学技術と人類の未来に関する国際フォーラム(H16.11.14)</a><br>
+
+<IMG SRC="top-images2003/spacer.gif" WIDTH="1" HEIGHT="4" ALT=""><BR>
+
+<IMG SRC="top-images2003/t-vi1.gif" WIDTH="204" HEIGHT="28" ALT="ビデオで見る総理"><IMG SRC="top-images2003/spacer.gif" WIDTH="125" HEIGHT="1" ALT=""><A HREF="jp/koizumiphoto/index.html" CLASS="link"><IMG SRC="top-images2003/bn_03.gif" WIDTH="87" HEIGHT="16" BORDER="0" ALT="バックナンバー"></A><BR>
+
+<IMG SRC="top-images2003/line_02.gif" WIDTH="416" HEIGHT="1" ALT=""><BR>
+
+■<a HREF="jp/koizumivideo/2005/02/18olympics.html" CLASS="link">スペシャルオリンピックス冬季世界大会聖火隊表敬(H17.2.18)</a><br>
+
+■<a HREF="jp/koizumivideo/2005/01/07kameyama.html" CLASS="link">三重県亀山市等訪問(H17.1.7)</a><br>
+
+■<a HREF="jp/koizumivideo/2005/01/06sien.html" CLASS="link">ＡＳＥＡＮ主催緊急首脳会議(H17.1.6)</a><br>
+
+<IMG SRC="top-images2003/spacer.gif" WIDTH="1" HEIGHT="12" ALT=""><BR>-->
+
+
+
+<!--施政方針/所信表明演説-->
+
+<IMG SRC="top-images2003/line_02.gif" WIDTH="416" HEIGHT="1" ALT=""><BR>
+
+<IMG SRC="top-images2003/t-si.gif" WIDTH="138" HEIGHT="16" ALT="施政方針/所信表明演説"><BR>
+
+<IMG SRC="top-images2003/line_02.gif" WIDTH="416" HEIGHT="1" ALT=""><BR>
+
+■<A HREF="jp/koizumispeech/2005/01/21sisei.html" CLASS="link">第162回国会における小泉内閣総理大臣施政方針演説(H17.1.21)</A><BR>
+
+<IMG SRC="top-images2003

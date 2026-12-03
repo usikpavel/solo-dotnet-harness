@@ -1,0 +1,11 @@
+<Solution>
+  <Configurations>
+    <Platform Name="saas" />
+  </Configurations>
+  <Project Path="DotnetBuild.Tests/DotnetBuild.Tests.csproj">
+    <Platform Project="Any CPU" />
+  </Project>
+  <Project Path="DotnetBuild/DotnetBuild.csproj">
+    <Platform Project="Any CPU" />
+  </Project>
+</Solution>

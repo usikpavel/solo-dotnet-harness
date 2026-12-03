@@ -1,0 +1,115 @@
+using System.Text.Json;
+using Tools.Common.Repo;
+using TUnit.Assertions;
+using TUnit.Core;
+
+namespace Tools.Common.Tests;
+
+[NotInParallel]
+public sealed class HarnessSettingsTests
+{
+    [Test]
+    public async Task Missing_File_Uses_Canonical_Default()
+    {
+        using var temp = new TempDirectory();
+
+        var path = HarnessSettings.SolutionPath(temp.Path);
+
+        await Assert.That(path)
+            .IsEqualTo(Path.Combine(temp.Path, "Source Code", "Source Code.slnx"));
+        await Assert.That(HarnessSettings.SourceRootPath(temp.Path))
+            .IsEqualTo(Path.Combine(temp.Path, "Source Code"));
+    }
+
+    [Test]
+    public async Task Relative_Path_Resolved_From_Root()
+    {
+        using var temp = new TempDirectory();
+        File.WriteAllText(
+            Path.Combine(temp.Path, HarnessSettings.FileName),
+            """{ "solution": "src/Product.slnx" }""");
+
+        var path = HarnessSettings.SolutionPath(temp.Path);
+
+        await Assert.That(path).IsEqualTo(Path.Combine(temp.Path, "src", "Product.slnx"));
+        await Assert.That(HarnessSettings.SourceRootPath(temp.Path))
+            .IsEqualTo(Path.Combine(temp.Path, "src"));
+    }
+
+    [Test]
+    public async Task Absolute_Path_Kept()
+    {
+        using var temp = new TempDirectory();
+        var absolute = Path.Combine(temp.Path, "elsewhere", "Product.slnx");
+        File.WriteAllText(
+            Path.Combine(temp.Path, HarnessSettings.FileName),
+            JsonSerializer.Serialize(new { solution = absolute }));
+
+        var path = HarnessSettings.SolutionPath(temp.Path);
+
+        await Assert.That(path).IsEqualTo(Path.GetFullPath(absolute));
+    }
+
+    [Test]
+    public async Task Empty_Solution_Throws()
+    {
+        using var temp = new TempDirectory();
+        File.WriteAllText(Path.Combine(temp.Path, HarnessSettings.FileName), "{}");
+
+        var thrown = false;
+        try
+        {
+            HarnessSettings.SolutionPath(temp.Path);
+        }
+        catch (InvalidOperationException)
+        {
+            thrown = true;
+        }
+
+        await Assert.That(thrown).IsTrue();
+    }
+
+    [Test]
+    public async Task Broken_Json_Throws()
+    {
+        using var temp = new TempDirectory();
+        File.WriteAllText(Path.Combine(temp.Path, HarnessSettings.FileName), "{");
+
+        var thrown = false;
+        try
+        {
+            HarnessSettings.SolutionPath(temp.Path);
+        }
+        catch (InvalidOperationException)
+        {
+            thrown = true;
+        }
+
+        await Assert.That(thrown).IsTrue();
+    }
+
+    [Test]
+    public async Task Outside_Repo_Throws()
+    {
+        using var temp = new TempDirectory();
+        var outside = Path.Combine(
+            Path.GetTempPath(),
+            "harness-outside-" + Guid.NewGuid().ToString("N"),
+            "Product.slnx");
+        File.WriteAllText(
+            Path.Combine(temp.Path, HarnessSettings.FileName),
+            JsonSerializer.Serialize(new { solution = outside }));
+
+        var thrown = false;
+        try
+        {
+            HarnessSettings.SolutionPath(temp.Path);
+        }
+        catch (InvalidOperationException)
+        {
+            thrown = true;
+        }
+
+        await Assert.That(thrown).IsTrue();
+    }
+}

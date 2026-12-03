@@ -1,0 +1,11 @@
+<Solution>
+  <Configurations>
+    <Platform Name="saas" />
+  </Configurations>
+  <Project Path="TextEol.Tests/TextEol.Tests.csproj">
+    <Platform Project="Any CPU" />
+  </Project>
+  <Project Path="TextEol/TextEol.csproj">
+    <Platform Project="Any CPU" />
+  </Project>
+</Solution>

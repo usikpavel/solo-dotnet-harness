@@ -1,0 +1,15 @@
+---
+description: Поиск и правки кода — сначала Serena MCP; `Issues/**` — `Tools\issues\run.cmd`, не Serena; встроенный поиск только при её отказе
+globs:
+alwaysApply: true
+---
+
+# Сначала Serena (ОБЯЗАТЕЛЬНО)
+
+- Любой поиск и правки **по коду** (каталог, файл, символ, ссылка, строковый литерал) — сначала Serena.
+- **`Issues/**` — не код и не Serena:** номер задачи (`186`, `186.3.8.2`) — сразу
+  `Tools\issues\run.cmd show <NNN>` (`--path-only` — абсолютный путь). `Glob`, `dir`, `Get-ChildItem` и
+  Serena для задач запрещены; `Read` — только один, по пути из `--path-only`, как предусловие
+  `Edit`/`Write` существующего файла, не вместо `show`. Подробности — `Skills/issues/SKILL.md`.
+- Встроенные `Grep`, `glob`, `dir`, `findstr`, `git grep` по коду — только если Serena ошиблась или вернула пусто.
+- git и запуск команд — своим инструментом, не `execute_shell_command`.

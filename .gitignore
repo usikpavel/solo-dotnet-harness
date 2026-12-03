@@ -1,0 +1,48 @@
+Source Code/*/obj/*
+Source Code/*/bin/*
+Source Code/*/*/obj/*
+Source Code/*/*/bin/*
+Source Code/*/*/*/obj/*
+Source Code/*/*/*/bin/*
+Source Code/*/*/*/*/obj/*
+Source Code/*/*/*/*/bin/*
+Source Code/*/*/*/*/*/obj/*
+Source Code/*/*/*/*/*/bin/*
+Source Code/*/*/*/*/*/*/obj/*
+Source Code/*/*/*/*/*/*/bin/*
+Source Code/.vs/*
+Tools/*/obj/*
+Tools/*/bin/*
+Tools/*/*/obj/*
+Tools/*/*/bin/*
+# Рабочие каталоги инструментов (Tools/): дампы, логи, .out
+Tools/*/.out/*
+Tools/*/*/.out/*
+TestResults/
+Temp/*
+
+# Конфиг Serena-клона (Tools/serena-dotnet): scope решения пишется в .serena/project.yml
+.serena/
+!Temp/.gitignore
+Source Code/*/uploads/*
+Source Code/*/logs/*
+Source Code/*/Downloads/*
+Source Code/*/wwwroot/Downloads/*
+# Локальные секреты и настройки
+Tools/**/appsettings.Local.json
+Tools/**/appsettings.*.Local.json
+Source Code/*/appsettings.Local.json
+Source Code/*/appsettings.*.Local.json
+.env
+*.env
+.vs/*
+Bin/*
+Publish/*
+*.orig
+*.suo
+*.log
+~$*.*
+~*.tmp
+RnD/.*.png
+__pycache__/
+*.pyc

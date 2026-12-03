@@ -1,0 +1,308 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<!-- TemplateBeginEditable name="doctitle" -->
+<title>동아닷컴 :: dongA.com</title>
+<!-- TemplateEndEditable -->
+<meta http-equiv="Content-Type" content="text/html; charset=euc-kr">
+<!-- TemplateBeginEditable name="head" -->
+<!-- TemplateEndEditable -->
+<link href="http://image.donga.com/css/donga.css" rel="stylesheet" type="text/css">
+<link href="http://image.donga.com/css/home.css" rel="stylesheet" type="text/css">
+<script language="JavaScript" type="text/JavaScript">
+<!--
+function MM_swapImgRestore() { //v3.0
+  var i,x,a=document.MM_sr; for(i=0;a&&i<a.length&&(x=a[i])&&x.oSrc;i++) x.src=x.oSrc;
+}
+
+function MM_preloadImages() { //v3.0
+  var d=document; if(d.images){ if(!d.MM_p) d.MM_p=new Array();
+    var i,j=d.MM_p.length,a=MM_preloadImages.arguments; for(i=0; i<a.length; i++)
+    if (a[i].indexOf("#")!=0){ d.MM_p[j]=new Image; d.MM_p[j++].src=a[i];}}
+}
+
+function MM_findObj(n, d) { //v4.01
+  var p,i,x;  if(!d) d=document; if((p=n.indexOf("?"))>0&&parent.frames.length) {
+    d=parent.frames[n.substring(p+1)].document; n=n.substring(0,p);}
+  if(!(x=d[n])&&d.all) x=d.all[n]; for (i=0;!x&&i<d.forms.length;i++) x=d.forms[i][n];
+  for(i=0;!x&&d.layers&&i<d.layers.length;i++) x=MM_findObj(n,d.layers[i].document);
+  if(!x && d.getElementById) x=d.getElementById(n); return x;
+}
+
+function MM_swapImage() { //v3.0
+  var i,j=0,x,a=MM_swapImage.arguments; document.MM_sr=new Array; for(i=0;i<(a.length-2);i+=3)
+   if ((x=MM_findObj(a[i]))!=null){document.MM_sr[j++]=x; if(!x.oSrc) x.oSrc=x.src; x.src=a[i+2];}
+}
+//-->
+</script>
+<!-- 로그분석 스크립트 시작 -->
+<script language='javascript' src='http://www.donga.com/acecounter/acecounter_kisa_code.js'></script>
+<!-- 로그분석 스크립트 끝 -->
+
+<!---------상단의 검색--------->
+<script language='javascript'>
+<!--//
+var search_url = new Array(
+	'http://www.donga.com/search/', 'http://www.donga.com/search/donga_search.php?tabname=1&query=',
+	'http://www.donga.com/search/', 'http://www.donga.com/search/donga_search.php?tabname=2&query=',
+	'http://www.donga.com/search/', 'http://www.donga.com/search/donga_search.php?tabname=4&query=',
+	'http://www.donga.com/search/', 'http://www.donga.com/search/donga_search.php?tabname=14&query=',
+	'http://www.donga.com/search/', 'http://www.donga.com/search/donga_search.php?tabname=5&query=',
+	'http://www.donga.com/search/', 'http://www.donga.com/search/donga_search.php?tabname=6&query=',
+	'http://www.donga.com/search/', 'http://www.donga.com/search/donga_search.php?tabname=7&query=',
+	'http://www.donga.com/search/', 'http://www.donga.com/search/donga_search.php?tabname=8&query=',
+	'http://www.donga.com/search/', 'http://www.donga.com/search/donga_search.php?tabname=9&query=',
+	'http://www.donga.com/search/', 'http://www.donga.com/search/donga_search.php?tabname=10&query=',
+	'http://www.donga.com/search/', 'http://www.donga.com/search/donga_search.php?tabname=11&query=',
+	'http://www.donga.com/search/', 'http://www.donga.com/search/donga_search.php?tabname=12&query=',
+	'http://www.donga.com/search/', 'http://www.donga.com/search/donga_search.php?tabname=13&query=',
+	'http://www.donga.com/search/', 'http://www.donga.com/search/donga_search.php?tabname=15&query='
+);
+
+function search_go(sel, query) {
+	var n, istr;
+	n = sel.options.selectedIndex;
+	istr = query.value;
+
+	if (istr == '') document.location = search_url[(n)*2];
+	else document.location = search_url[(n)*2 + 1] + unescape(istr);
+
+	return false;
+}
+
+//-->
+</script>
+<!--로그인-->
+<script language = javascript>
+function Check_login(name)
+{
+    var cname = name + '=';
+    var dc = document.cookie;
+    var val = '';
+
+    if (dc.length > 0) {
+        begin = dc.indexOf(cname);
+        if (begin != -1) {
+            begin += cname.length;
+            end = dc.indexOf(';', begin);
+            if (end == -1) end = dc.length;
+            val += unescape(dc.substring(begin, end));
+        }
+    }
+    return val;
+}
+function loginarea(){
+	loginhtml = "";
+	loginhtml +=" <a href='http://www.donga.com/members/login.php?gourl=http://www.donga.com/'>　로그인</a> <font color='#BCBCBC'>|</font>";
+	loginhtml +=" <a href='http://www.donga.com/members/mregist.php?gourl=http://www.donga.com/'> 회원가입</a> <font color='#BCBCBC'>|</font> ";
+	loginhtml +=" <a href='http://faq.donga.com/'> 고객센터</a><font color='#BCBCBC'>|</font> ";
+	loginhtml +=" <a href='http://nuri.donga.com/mypage/'> 마이페이지</a>";
+
+	logouthtml = "";
+	logouthtml +=" <a href='http://www.donga.com/members/logout.php?gourl=http://www.donga.com/'>　로그아웃</a> <font color='#BCBCBC'>|</font>";
+	logouthtml +=" <a href='http://www.donga.com/members/mupdate.php'> 회원정보수정</a> <font color='#BCBCBC'>|</font> ";
+	logouthtml +=" <a href='http://faq.donga.com/'> 고객센터</a><font color='#BCBCBC'>|</font> ";
+	logouthtml +=" <a href='http://nuri.donga.com/mypage/'> 마이페이지</a>";
+
+	if(Check_login('dongauserid')){
+		document.write(logouthtml);
+	}
+	else{
+		document.write(loginhtml);
+	}
+}
+</script>
+<!--로그인 -->
+<!-- 동아닷컴용 -->
+
+<!-- 동일보홈 -->
+<!-- 어린이날 팝업 -->
+<script>
+	function GetCookie(name)
+	{
+	    var cname = name + "=";
+	    var dc = document.cookie;
+	    var val = "";
+
+	    if (dc.length > 0) {
+	        begin = dc.indexOf(cname);
+	        if (begin != -1) {
+	            begin += cname.length;
+	            end = dc.indexOf(";", begin);
+	            if (end == -1) end = dc.length;
+	            val += unescape(dc.substring(begin, end));
+	        }
+	    }
+
+	    return val;
+	}
+
+//	if (GetCookie("newyear2008_donga") != "checked") window.open("http://www.donga.com/news/inc/Top2007/2008newyear/newyear2008.html","main_pop_donga",'left=0,top=0,toolbar=0,location=0,directories=0,status=0,menubar=0,scrollbars=no,resizable=yes,copyhistory=0,width=1024,height=768');
+
+</script>
+</head>
+<body topmargin="0" marginheight="0" onLoad="MM_preloadImages('http://image.donga.com/home/img/bar_manu1_on.gif','http://image.donga.com/home/img/bar_manu2_on.gif','http://image.donga.com/home/img/bar_manu3_on.gif','http://image.donga.com/home/img/bar_manu4_on.gif','http://image.donga.com/home/img/bar_manu5_on.gif','http://image.donga.com/home/img/bar_manu6_on.gif','http://image.donga.com/home/img/bar_manu7_on.gif','http://image.donga.com/home/img/subject01_on.gif','http://image.donga.com/home/img/subject02_on.gif')">
+<table width='930' height='75' border='0' align='center' cellpadding='0' cellspacing='0'>
+  <tr>
+    <td width='300' valign='bottom'>
+<!-- 기사 탑팩광고 "왼쪽" 시작 -->
+<IFRAME WIDTH=280 HEIGHT=75 NORESIZE SCROLLING=No FRAMEBORDER=0 MARGINHEIGHT=0 MARGINWIDTH=0 SRC="http://ar.donga.com/RealMedia/ads/adstream_sx.ads/2007.donga.com/sub@TopLeft"><!-- -->
+<A HREF="http://ar.donga.com/RealMedia/ads/click_nx.ads/2007.donga.com/sub@TopLeft">
+<IMG SRC="http://ar.donga.com/RealMedia/ads/adstream_nx.ads/2007.donga.com/sub@TopLeft"></a>
+</IFRAME>
+<!-- 기사 탑팩광고 "왼쪽" 끝 -->
+    </td>
+    <td width='330' align='center' valign='top'>
+      <script language="javascript" src="http://img.donga.com/js/marathon_embed.js"></script>
+	   <a href="http://www.donga.com"><img src='http://image.donga.com/home/img/dongalogo.gif' width='320' height='75' vspace='2' border='0'></a></td>
+    <td width='300' align='right' valign='bottom'>
+<!-- 기사 탑팩광고 "오른쪽" 시작 -->
+<IFRAME WIDTH=280 HEIGHT=75 NORESIZE SCROLLING=No FRAMEBORDER=0 MARGINHEIGHT=0 MARGINWIDTH=0 SRC="http://ar.donga.com/RealMedia/ads/adstream_sx.ads/2007.donga.com/sub@TopRight"><!-- -->
+<A HREF="http://ar.donga.com/RealMedia/ads/click_nx.ads/2007.donga.com/sub@TopRight">
+<IMG SRC="http://ar.donga.com/RealMedia/ads/adstream_nx.ads/2007.donga.com/sub@TopRight"></a>
+</IFRAME>
+<!-- 기사 탑팩광고 "오른쪽" 끝 -->
+</td>
+  </tr>
+</table>
+<table width="944" height="73" border="0" align="center" cellpadding="0" cellspacing="0" background="http://image.donga.com/home/img/bar_bg2.gif" class="D11h16gray-gray">
+  <tr>
+    <td width="13" rowspan="2"><img src="http://image.donga.com/home/img/bar_bg.gif" width="13" height="73"></td>
+    <td width="294" height="30" valign="bottom"><script>loginarea();</script></td>
+    <td width="130" valign="bottom"><div align="right">
+
+<SCRIPT language=javascript >
+<!--
+	var scrollerwidthtc_news=110
+	var scrollerheighttc_news=20
+	var scrollerbgcolortc_news=''
+	var scrollerbackgroundtc_news=''
+	var numtc_news=2
+	var scrollspeedtc_news=2300
+	var waitingtimetc_news=30
+
+	var messagestc_news=new Array()
+
+	function move1tc_news(whichlayer){
+		tlayertc_news=eval(whichlayer)
+		if (tlayertc_news.top>0&&tlayertc_news.top<=numtc_news){
+			tlayertc_news.top=0
+			setTimeout("move1tc_news(tlayertc_news)",scrollspeedtc_news)
+			setTimeout("move2tc_news(document.main.document.secondtc_news)",scrollspeedtc_news)
+			return
+		}
+		if (tlayertc_news.top>=tlayertc_news.document.height*-1){
+			tlayertc_news.top-=numtc_news
+			setTimeout("move1tc_news(tlayertc_news)",waitingtimetc_news)
+		} else{
+			tlayertc_news.top=scrollerheighttc_news
+			tlayertc_news.document.write(messagestc_news[itc_news])
+			tlayertc_news.document.close()
+			if (i==messagestc_news.length-1)
+				itc_news=0
+			else
+				itc_news++
+		}
+	}
+
+	function move2tc_news(whichlayer){
+		tlayer2tc_news=eval(whichlayer)
+		if (tlayer2tc_news.top>0&&tlayer2tc_news.top<=numtc_news){
+			tlayer2tc_news.top=0
+			setTimeout("move2tc_news(tlayer2tc_news)",scrollspeedtc_news)
+			setTimeout("move1tc_news(document.main.document.firsttc_news)",scrollspeedtc_news)
+			return
+		}
+		if (tlayer2tc_news.top>=tlayer2tc_news.document.height*-1){
+			tlayer2tc_news.top-=numtc_news
+			setTimeout("move2tc_news(tlayer2tc_news)",waitingtimetc_news)
+		} else{
+			tlayer2tc_news.top=scrollerheighttc_news
+			tlayer2tc_news.document.write(messagestc_news[itc_news])
+			tlayer2tc_news.document.close()
+			if (itc_news==messagestc_news.length-1)
+				itc_news=0
+			else
+				itc_news++
+		}
+	}
+
+	function move3tc_news(whichdiv){
+		tdivtc_news=eval(whichdiv)
+		if (tdivtc_news.style.pixelTop>0&&tdivtc_news.style.pixelTop<=numtc_news){
+			tdivtc_news.style.pixelTop=0
+			setTimeout("move3tc_news(tdivtc_news)",scrollspeedtc_news)
+			setTimeout("move4tc_news(secondtc_news2)",scrollspeedtc_news)
+			return
+		}
+		if (tdivtc_news.style.pixelTop>=tdivtc_news.offsetHeight*-1){
+			tdivtc_news.style.pixelTop-=numtc_news
+			setTimeout("move3tc_news(tdivtc_news)",waitingtimetc_news)
+		} else{
+			tdivtc_news.style.pixelTop=scrollerheighttc_news
+			tdivtc_news.innerHTML=messagestc_news[itc_news]
+			if (itc_news==messagestc_news.length-1)
+				itc_news=0
+			else
+				itc_news++
+		}
+	}
+
+	function move4tc_news(whichdiv){
+		tdiv2tc_news=eval(whichdiv)
+		if (tdiv2tc_news.style.pixelTop>0&&tdiv2tc_news.style.pixelTop<=numtc_news){
+			tdiv2tc_news.style.pixelTop=0
+			setTimeout("move4tc_news(tdiv2tc_news)",scrollspeedtc_news)
+			setTimeout("move3tc_news(firsttc_news2)",scrollspeedtc_news)
+			return
+		}
+		if (tdiv2tc_news.style.pixelTop>=tdiv2tc_news.offsetHeight*-1){
+			tdiv2tc_news.style.pixelTop-=numtc_news
+			setTimeout("move4tc_news(secondtc_news2)",waitingtimetc_news)
+		} else{
+			tdiv2tc_news.style.pixelTop=scrollerheighttc_news
+			tdiv2tc_news.innerHTML=messagestc_news[itc_news]
+			if (itc_news==messagestc_news.length-1)
+				itc_news=0
+			else
+				itc_news++
+		}
+	}
+
+	function onmouse_eventtc_news(){
+		numtc_news=0
+	}
+
+	function mouseout_eventtc_news(){
+		numtc_news=1
+	}
+
+	function startscrolltc_news(){
+		if (document.all){
+			move3tc_news(firsttc_news2)
+			secondtc_news2.style.top=scrollerheighttc_news
+			secondtc_news2.style.visibility='visible'
+		} else if (document.layers){
+			document.main.visibility='show'
+			move1tc_news(document.main.document.firsttc_news)
+			document.main.document.secondtc_news.top=scrollerheighttc_news+numtc_news
+			document.main.document.secondtc_news.visibility='show'
+		}
+	}
+//-->
+
+
+</script>
+
+<!-- 메인이미지 롤링 Start -->
+<SCRIPT language=javascript>
+		messagestc_news[0] =('  <table width=110 border=0 cellpadding=0 cellspacing=0 align=center class=G12><tr ><td width=110 height=20 valign=bottom><a href="http://www.donga.com/news/weatheri/"><img src="http://www.donga.com/news/weatheri/images/00_s.gif" width="24" border=0 align="absmiddle"> 춘천 <font color=#9C0000>23.5℃</font></td></tr></table>');messagestc_news[1] =('  <table width=110 border=0 cellpadding=0 cellspacing=0 align=center class=G12><tr ><td width=110 height=20 valign=bottom><a href="http://www.donga.com/news/weatheri/"><img src="http://www.donga.com/news/weatheri/images/00_s.gif" width="24" border=0 align="absmiddle"> 강릉 <font color=#9C0000>29.0℃</font></td></tr></table>');messagestc_news[2] =('  <table width=110 border=0 cellpadding=0 cellspacing=0 align=center class=G12><tr ><td width=110 height=20 valign=bottom><a href="http://www.donga.com/news/weatheri/"><img src="http://www.donga.com/news/weatheri/images/00_s.gif" width="24" border=0 align="absmiddle"> 서울 <font color=#9C0000>26.9℃</font></td></tr></table>');messagestc_news[3] =('  <table width=110 border=0 cellpadding=0 cellspacing=0 align=center class=G12><tr ><td width=110 height=20 valign=bottom><a href="http://www.donga.com/news/weatheri/"><img src="http://www.donga.com/news/weatheri/images/00_s.gif" width="24" border=0 align="absmiddle"> 인천 <font color=#9C0000>22.8℃</font></td></tr></table>');messagestc_news[4] =('  <table width=110 border=0 cellpadding=0 cellspacing=0 align=center class=G12><tr ><td width=110 height=20 valign=bottom><a href="http://www.donga.com/news/weatheri/"><img src="http://www.donga.com/news/weatheri/images/00_s.gif" width="24" border=0 align="absmiddle"> 충주 <font color=#9C0000>24.4℃</font></td></tr></table>');messagestc_news[5] =('  <table width=110 border=0 cellpadding=0 cellspacing=0 align=center class=G12><tr ><td width=110 height=20 valign=bottom><a href="http://www.donga.com/news/weatheri/"><img src="http://www.donga.com/news/weatheri/images/00_s.gif" width="24" border=0 align="absmiddle"> 대전 <font color=#9C0000>24.5℃</font></td></tr></table>');messagestc_news[6] =('  <table width=110 border=0 cellpadding=0 cellspacing=0 align=center class=G12><tr ><td width=110 height=20 valign=bottom><a href="http://www.donga.com/news/weatheri/"><img src="http://www.donga.com/news/weatheri/images/00_s.gif" width="24" border=0 align="absmiddle"> 대구 <font color=#9C0000>24.2℃</font></td></tr></table>');messagestc_news[7] =('  <table width=110 border=0 cellpadding=0 cellspacing=0 align=center class=G12><tr ><td width=110 height=20 valign=bottom><a href="http://www.donga.com/news/weatheri/"><img src="http://www.donga.com/news/weatheri/images/00_s.gif" width="24" border=0 align="absmiddle"> 전주 <font color=#9C0000>26.0℃</font></td></tr></table>');messagestc_news[8] =('  <table width=110 border=0 cellpadding=0 cellspacing=0 align=center class=G12><tr ><td width=110 height=20 valign=bottom><a href="http://www.donga.com/news/weatheri/"><img src="http://www.donga.com/news/weatheri/images/00_s.gif" width="24" border=0 align="absmiddle"> 울산 <font color=#9C0000>25.1℃</font></td></tr></table>');messagestc_news[9] =('  <table width=110 border=0 cellpadding=0 cellspacing=0 align=center class=G12><tr ><td width=110 height=20 valign=bottom><a href="http://www.donga.com/news/weatheri/"><img src="http://www.donga.com/news/weatheri/images/00_s.gif" width="24" border=0 align="absmiddle"> 광주 <font color=#9C0000>26.8℃</font></td></tr></table>');messagestc_news[10] =('  <table width=110 border=0 cellpadding=0 cellspacing=0 align=center class=G12><tr ><td width=110 height=20 valign=bottom><a href="http://www.donga.com/news/weatheri/"><img src="http://www.donga.com/news/weatheri/images/00_s.gif" width="24" border=0 align="absmiddle"> 부산 <font color=#9C0000>24.0℃</font></td></tr></table>');messagestc_news[11] =('  <table width=110 border=0 cellpadding=0 cellspacing=0 align=center class=G12><tr ><td width=110 height=20 valign=bottom><a href="http://www.donga.com/news/weatheri/"><img src="http://www.donga.com/news/weatheri/images/00_s.gif" width="24" border=0 align="absmiddle"> 제주 <font color=#9C0000>22.4℃</font></td></tr></table>');	             </SCRIPT>          
+<SCRIPT language=javascript >
+<!--
+if (messagestc_news.length>2) itc_news=2
+else itc_news=0
+
+if (messagestc_news.length == 1) messagestc_news[1] = messagestc_news[0];
+
+if (document.all){
+	document.writeln('<span id="main2tc_news" style="position:relative;width:'+scroll
