@@ -2,140 +2,215 @@
 
 [Русский](README.md) | [English](README.en.md)
 
-**A solo-first .NET harness for AI coding agents.**
+**A workplace for an AI coding agent, built for a solo .NET developer.**
 
-Solo .NET Harness turns a repository into a workplace for an AI coding agent: the rules it must follow, the
-skills it loads on demand, the C# tools it runs, the task queue it works through, and the checks that
-tell both of you whether the work is done.
+Solo .NET Harness is a package of rules, skills, C# tools and a git workflow that turns a repository
+into a predictable agent workplace. It is not a prompt collection: a task has a number and a branch,
+a branch has its own worktree, "done" has a green check, and a release has a tag and a clean export.
 
-Most agent setups are prompt collections. This one is executable: every rule has a command behind it,
-and every tool rebuilds itself from source before it runs. The harness was extracted from a private
-.NET project and generalized for solo use.
+## Why this package
 
-## Three properties
+An agent writes code confidently, but the process around the code usually runs on trust. It forgets
+which task is in progress, edits the wrong branch, runs a stale binary, silently corrupts non-ASCII
+text in the console, and breaks relative links in documentation. The more of these small failures,
+the less you trust the result and the more time you spend checking.
 
-| Property | What it means | Where it lives |
-|----------|---------------|----------------|
-| **Declarative** | rules, skills and process are plain files the agent reads and edits | `AGENTS.md`, `.comate/rules/*.mdr`, `Skills/*/SKILL.md` |
-| **Self-building** | a C# tool is rebuilt on demand when its sources are newer than its binary — a stale binary is impossible | `Tools/tool-run` |
-| **Self-checking** | one command runs every repository check, one reports state, one meters the agent's permanent context | `Tools/check`, `Tools/status`, `Tools/ctx` |
+Solo .NET Harness covers exactly that layer:
 
-## Solo-first, not solo-only
+- **A task is a file, not a chat message.** Number, queue, acceptance criteria, subtasks, review gate.
+- **One task — one branch and one worktree.** Parallel work does not interfere; "wrong branch" becomes
+  a tool error, not a surprise.
+- **"Done" is a command.** `Tools\check` runs the repository checks, `Tools\status` reports state,
+  `Tools\ctx` meters the cost of the rules in the agent's context.
+- **Tools cannot go stale.** Every C# tool rebuilds when its sources are newer than its binary.
+- **Text does not get corrupted silently.** Cyrillic, CJK and pages in national encodings go through
+  tools that make the encoding visible.
+- **Documentation does not drift.** Relative links, `%20` in paths, line endings and diagrams are
+  checked by commands.
 
-The harness assumes one owner and one active agent loop. That is a deliberate default:
-no server, no shared database, no per-task assignments. Tasks, worktrees, the counter
-and the review gate live in git.
+The harness assumes one owner and one active agent loop. That is a deliberate default: tasks,
+branches, worktrees and the counter live in git, with no server and no shared database. Other
+developers can join individual tasks on their own branches; the owner remains the integrator.
 
-Other developers can join as contributors on separate task branches: pick a task, create
-a worktree, implement, run `Tools\check`, move the task to Review and push the branch.
-The owner remains the integrator.
+## Workflow: task → branch → worktree → review → dev
 
-It is not a team-ready issue tracker yet. If you need one, these are the extension points:
+### Tasks: `Issues/` and `Tools/issues`
 
-| Solo limitation | Extension point |
+A task is a markdown file `Issues/<queue>/NNN. <Category> - <name>.md`. Queues: `Immediately`,
+`Backlog`, `In Progress`, `Review`, `Delayed`, `Declined`, `Done`. Subtasks are `NNN.M` with their own
+subdirectory. Only `issues counter reserve` issues a number: the counter is shared by all worktrees,
+`COUNTER.md` is written by the tool and committed to `dev`.
+
+`Tools/issues` can:
+
+- `show <NNN>` / `find <NNN>` — read a task or locate it across all worktrees, without manual search
+  through directories with non-ASCII names;
+- `resume <NNN>` — a task passport: worktree, branch, ahead/behind, commits, subtasks, file;
+- `move` / `review` — move the file to another queue or submit it to `Review` in one command, with a
+  hash check;
+- `status --strict` — the review gate: a ready file cannot stay in `In Progress`;
+- `ui` — a local read-only viewer of all tasks and worktrees at `http://127.0.0.1:9180`;
+- `mcp` — a stdio MCP server `project` with `issues_*` and `project_*` tools.
+
+Why it helps: work state is visible in git history instead of agent memory; a task is found by number
+from any worktree; submitting for review is a command with an exit code, not an agreement.
+
+### Branches and worktrees: `Tools/worktree`
+
+Branches: `main` is the stable line and only receives `dev`; `dev` is development; a task is a branch
+`issue/{NNN}-{slug}` from `dev`. Every task gets its own worktree **outside the repository**, in
+`<repo> worktrees` (the root is configurable). One task — one worktree and one branch.
+
+```cmd
+Tools\worktree\run.cmd start 38 --slug readme-value   :: branch + worktree + task file in In Progress
+Tools\worktree\run.cmd sync 38                        :: merge fresh dev into the task branch
+Tools\worktree\run.cmd status                         :: worktrees, branches, ahead/behind, Serena
+Tools\worktree\run.cmd accept 38 --done               :: after review: merge --no-ff, remove worktree, file to Done
+Tools\worktree\run.cmd close 38                       :: remove the worktree and branch without merging
+```
+
+The tool checks preconditions itself: dirty worktree, another task's branch in the worktree, a branch
+behind `dev`, non-empty `Temp/`, an unfinished merge. Failures are stable exit codes, not text to
+parse. Before removing a worktree it stops that root's Serena instance.
+
+The cycle:
+
+```mermaid
+flowchart LR
+    A[Task: file in Issues/] --> B[worktree start NNN]
+    B --> C[branch issue/NNN-slug<br/>worktree NNN-slug]
+    C --> D[work + Tools/check]
+    D --> E[issues review NNN]
+    E --> F[author review]
+    F --> G[worktree accept NNN --done]
+    G --> H[merge --no-ff into dev<br/>file to Issues/Done]
+```
+
+## Checks, state and context
+
+| Tool | What it gives you |
 |---|---|
-| No task owner | `Owner` field in the task file + `issues claim` |
-| In Progress/Review are branch-local | push the task branch at start, or index `origin/issue/*` |
-| Counter is local | `CounterReserver` push-and-retry, or hosted issue numbers |
-| Review is one integrator | reviewer/approval in `IssueReviewer` + CODEOWNERS/PR review |
-| No CI | `.github` + `Tools\check` and `issues status --strict` on PRs |
+| `Tools/check` | All repository checks in one command: diff whitespace, relative links and `%20`, EOL, license notices, tool freshness, banned scripts. Exit code `1` means findings. |
+| `Tools/status` | State in one command: issue queues and counter, worktrees and branches, Serena instances, warnings (stale worktree, oversized `Temp`, task without commits). |
+| `Tools/ctx` | Meters the agent's permanent context: bytes and ~tokens of `AGENTS.md`, `.comate/rules/*.mdr`, `Skills/*/SKILL.md`, `MEMORY.md`; finds duplicate lines. `--check --budget N` sets a byte budget. |
+| `Tools/tool-run` | Launcher and builder: checks freshness via `mtime`, `ProjectReference`, `Content` and `<ToolDependency>`, builds when behind. The check is ~0.07–0.09 s versus a 3–4.5 s build; a stale binary is impossible. |
+| `Tools/dotnet-build` | Solution build and tests: `build`, `test`, `all`; cost order, long and legacy parameter names. It refuses `Tools/` projects with code `2` — those need the tool's `run.cmd`. |
+| `Tools/play-done` | A completion sound: you do not have to watch the agent to know it finished. |
 
-Pick one path: extend the Git-native model or move the queue to a hosted tracker. Do not run both.
+The `build` skill describes what to build first, which tests to run and in what scope.
 
-## What is inside
+## Documentation without drift
 
-| Component | What it does |
-|-----------|--------------|
-| `AGENTS.md` + `.comate/rules/` | the single authority on how the agent behaves; always-on extracts for things that must fire without reading the full file |
-| `Skills/` | procedures (`issues`, `worktree`, `build`, `code-navigation`, `subagent-review-loop`, `analysis-diagnostics`, `analysis-presentation`, `ux-best-practices`); only the description sits in context, the body loads on trigger |
-| `Tools/` | 20+ C# tools behind a single launcher; `tool-run` checks freshness and builds when needed |
-| `Issues/` | tasks as markdown files: queues, a counter, subtasks, a Review gate enforced by `issues status --strict` |
-| `Tools/worktree` | one branch and one git worktree per task: `start`, `sync`, `merge`, `accept`, `close` |
-| `Docs/` | standards: code style, task and doc style, tool development, testing, architecture tests, Serena practice |
-| `Tools/serena-proxy` | an MCP proxy that keeps one Serena instance per repository root, with warm-up and health checks |
+| Tool | What it gives you |
+|---|---|
+| `Tools/md` | `links check` finds broken relative links to `.md` and `%20` in paths; `links fix` repairs them. Documentation links are live symbols, not URL encoding. |
+| `Tools/uml` | PlantUML: `ensure` downloads a pinned native build and verifies SHA-256, `render` turns `.puml` into `.svg`/`.png`, `check` validates syntax. Mermaid is for tasks and notes; PlantUML is for architecture. |
+| `Tools/text-eol` | Normalizes line endings: working copy CRLF, repository LF; encoding and BOM are untouched. Removes "file changed although the content is the same". |
+| `Tools/text` | One entry point for text tools: `eol`, `bom`, `decode`, `suspect` — no choosing between three utilities. |
+| `Tools/ps-utf8-bom` | Rewrites a `.ps1` file as UTF-8 with BOM: otherwise PowerShell 5.1 reads it as ANSI and corrupts Cyrillic. |
 
-## Safe for non-ASCII languages
+Link rules live in `AGENTS.md`: relative links from the file itself, a single index at
+`Docs/README.md`, `%20` in a path is an error. `Tools/check` includes link validation, so drift is
+caught before a commit.
 
-Agents on Windows silently corrupt non-ASCII text: the console is CP866, PowerShell 5.1 reads ANSI,
-`>` writes UTF-16, and the agent transport decodes child stdout as GBK. Solo .NET Harness ships tools that make
-this visible and fixable:
+## Non-ASCII text and external sources
 
-| Tool | Problem it solves |
-|------|-------------------|
-| `Tools/console-utf8` | runs a command and writes stdout/stderr as UTF-8 files; `suspect` checks text against a profile of expected scripts; `@file` passes non-ASCII arguments safely |
-| `Tools/fetch-source` | downloads a page, unwraps gzip/deflate and detects its charset (BOM, `meta`, strict decoding, scoring); explicit `meta`/`--charset` is trusted for non-Cyrillic pages |
-| `Tools/text-eol` | normalizes line endings without touching encoding or BOM |
-| `Tools/md` | checks relative links and `%20` in paths |
+The Windows console and agent transport silently corrupt non-ASCII: CP866, ANSI in PowerShell 5.1,
+UTF-16 from `>`, stdout decoded as GBK. These tools make the problem visible and fixable:
 
-Current limitation: `fetch-source` auto-detection without `meta`/`--charset` and its scoring are still
-Cyrillic-first (task `001`). `console-utf8 suspect` is profile-driven: set `.console-utf8.json` for the
-expected script (task `002`).
+| Tool | What it gives you |
+|---|---|
+| `Tools/console-utf8` | Runs a command and writes stdout/stderr to UTF-8 files; `@file` passes non-ASCII arguments safely; `suspect` looks for corruption signs by language profile (CJK, CP866 box drawing, `U+FFFD`), exit code `1` means suspicions. |
+| `Tools/fetch-source` | Downloads a primary source, unwraps gzip/deflate, detects the charset from BOM, `meta`, a profile or `--charset`; outputs UTF-8 and marks `[!] encoding guessed` when the charset was guessed rather than confirmed. |
 
-## Demos: non-ASCII encodings
-
-Both demos are offline: fixtures live under [`Examples/encoding`](Examples/encoding/README.md).
-
-### 1. Shift_JIS page → UTF-8
-
-The demo server encodes a Japanese page as Shift_JIS. In one terminal:
+A short check — a Japanese page in Shift_JIS:
 
 ```cmd
 dotnet run Examples\encoding\serve.cs
-```
-
-In another:
-
-```cmd
 Tools\fetch-source\run.cmd http://127.0.0.1:8099/shift_jis.html -o Temp\shift_jis.txt
 ```
 
-Expected report (path and byte counts vary by checkout):
+`fetch-source` takes `shift_jis` from `<meta charset="Shift_JIS">` and writes UTF-8; `console-utf8
+suspect` returns code `1` on `cjk-cp866.txt`. Fixtures and the second scenario are in
+[`Examples/encoding`](Examples/encoding/README.md).
 
-```text
-OK   enc=shift_jis score=100 decompress=none bytes=220 chars=59 out=<repo>\Temp\shift_jis.txt
-```
+## MCP: code navigation and tasks for the agent
 
-`Temp\shift_jis.txt` is UTF-8 and contains the page text. `fetch-source` took `shift_jis` from
-`<meta charset="Shift_JIS">`; it did not guess.
+The package ships with a preconfigured MCP server:
 
-### 2. CJK text → `suspect`
+- **`serena`** — `.comate/mcp.json`, `streamableHttp` transport, `http://localhost:9181/mcp`. It is
+  `Tools/serena-proxy`: a pool of Serena instances per root, warm-up, `GET /health` and the
+  `serena_health` tool, plus `status`, `ensure`, `stop`, `prune`. One instance per root — you can work
+  in several worktrees without mixing projects.
+- **`Tools/serena-dotnet`** — a vendored Serena.DotNet clone, the proxy's backend with Roslyn LS for
+  C#; `upstream/` is updated by the manual `UpdateUpstream` utility.
 
-```cmd
-copy Examples\encoding\console-utf8.cjk.json .console-utf8.json
-Tools\console-utf8\run.cmd suspect Examples\encoding\cjk.txt
-rem suspect: profile=cjk enc=utf8 ... suspects=0
-Tools\console-utf8\run.cmd suspect Examples\encoding\cjk-cp866.txt
-rem suspect: profile=cjk enc=utf8 ... suspects=1; exit code 1
-del .console-utf8.json
-```
+A second server is `Tools/issues`: `run.cmd mcp` starts a stdio MCP server `project` with `issues_*`
+and `project_*` (`status`, `worktree_status`, `check`, `build`, `test`). It sees tasks from all
+worktrees and uses an inter-process lock; the CLI remains for humans and operations outside MCP. It is
+not enabled in `.comate/mcp.json` by default — add a line if you want to manage tasks from the agent.
 
-The first file is legitimate Chinese/Japanese/Korean text; the second is the same text decoded as CP866.
-The profile is described in [`Tools/console-utf8/README.md`](Tools/console-utf8/README.md); without it
-the default Cyrillic profile flags both.
+The `code-navigation` skill explains how to search and edit code through Serena, why `root` is
+required on every call, and what to do when the client refuses.
+
+## Publication and releases
+
+| Tool / skill | What it gives you |
+|---|---|
+| `Tools/export-github` | A clean public snapshot: clone of a ref without history, manifest filter, empty `Issues/` queues, one initial commit, checks and a report. It does not push. |
+| Skill `export-github` | The export procedure: preconditions, a stop-list of personal markers, run, report check. |
+| Skill `release` | Version publication: SemVer from git tags, `dev` → `main` merge with `--no-ff`, export to `v<version>`, tag. There is no separate version file. |
+
+## Agent skills
+
+A skill is a procedure in `Skills/<name>/SKILL.md`. Only its description and trigger enter the agent's
+context; the body loads when the topic is actually needed. `.comate/skills/` contains thin pointers —
+Comate scans only that directory.
+
+| Skill | When and what it gives you |
+|---|---|
+| `issues` | A task is mentioned by number or by "create a task", "read task 35" — find, read, create, take into work, submit to Review. |
+| `worktree` | A task is taken into work, a branch starts, a task must be closed or accepted — create a worktree, sync `dev`, merge the branch. |
+| `build` | A build, tests or a post-edit check is needed — what to build first, which tests to run, where results go. |
+| `code-navigation` | Search and edits through Serena MCP; `root` on every call, reading a fragment, client refusal. |
+| `subagent-review-loop` | A dedicated reviewer subagent is needed: critical review of code, a plan or a fix, with an iterative dialogue until explicit approval. |
+| `analysis-diagnostics` | Data diverges: parser, DB or UI; lost rows, duplicates, a wrong field — find the first point of loss. |
+| `analysis-presentation` | A found problem must be explained: one-sentence conclusion, three values, first divergence, annotated fragment, then options. |
+| `ux-best-practices` | A UX review, accessibility (WCAG 2.2 AA), flows, states, UX copy or usability check is requested; findings are separated from risks and hypotheses. |
+| `export-github` | A clean public export is needed before a release or the first push. |
+| `release` | A version must be published: version from tags, merge to `main`, export `v<version>`, tag. |
+
+## Rules, memory and context cost
+
+- `AGENTS.md` is the single authority on agent behavior.
+- `.comate/rules/*.mdr` are always-on extracts for prohibitions that must fire without reading the
+  whole file.
+- `MEMORY.md` is a memory index, not content; `Docs/` holds facts (index `Docs/README.md`);
+  `Issues/` holds work state; `Tools/README.md` is the tool catalog.
+- `Tools/ctx` measures how much all of this occupies in permanent context and finds duplicate lines.
+  A rule written twice is not insurance; it is a divergence at the first edit.
 
 ## Quick start
 
-Requirements: Windows 10/11, .NET 10 SDK. The harness is Windows-oriented: the launchers are batch files and
-a few tools rely on Windows console behavior. On Linux/macOS the onboarding stops with a clear blocker — use
-a Windows VM; native Linux support is under research, task `023`.
+Requirements: Windows 10/11, .NET 10 SDK. The harness is Windows-oriented: launchers are batch files
+and some tools rely on Windows console behavior. On Linux/macOS onboarding stops with a clear blocker —
+use a Windows VM; native Linux support is under research, task `023`.
 
 First run — open the folder in your agent and say **"Run onboarding.md"**. The agent asks for the
-project and the working language, detects the platform, creates the `main`/`dev` repository, adapts
-the harness, checks the tools, and creates the first task. The procedure is
-[`onboarding.md`](onboarding.md); the rulebook is [`AGENTS.md`](AGENTS.md).
+project and working language, detects the platform, creates a `main`/`dev` repository, adapts the
+harness, checks the tools and creates the first task. The procedure is [`onboarding.md`](onboarding.md);
+the rulebook is [`AGENTS.md`](AGENTS.md).
 
-Already working in this repository:
+Verify that everything works:
 
 ```cmd
 Tools\check\run.cmd
 Tools\status\run.cmd
 ```
 
-For day-to-day work, read `AGENTS.md`; it is the single authority on how the agent behaves.
-
 ## Documentation map
 
-Internal docs are in Russian; this table is the English entry point.
+Internal docs are in Russian; the full index is [`Docs/README.md`](Docs/README.md).
 
 | Document | What it covers |
 |---|---|
@@ -146,39 +221,3 @@ Internal docs are in Russian; this table is the English entry point.
 | [Code style](<Docs/Разработка/Стиль кода.md>) | formatting, declarations, EF Core/JSON, external sources |
 | [Serena practice](<Docs/Разработка/Serena — наш стек и практика работы.md>) | MCP navigation, root, warm-up |
 | [Licenses and third-party dependencies](<Docs/Разработка/Лицензии и внешние зависимости.md>) | audit, MIT, notices |
-
-## Status
-
-Status: v0.1 template (pre-1.0). Russian is the default README ([README.md](README.md)); this is the
-English version. Backlog — `Issues/Backlog`. License — MIT, see below.
-
-## License
-
-MIT — see [LICENSE](LICENSE). Third-party packages and tools are listed in
-[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
-
-Two components need a note:
-
-- The vendored `serena-dotnet` tests use FluentAssertions under the Xceed Community License: free for
-  open-source and non-commercial use, commercial use requires a paid Xceed license.
-- `Tools/fetch-source` uses `UTF.Unknown` under MPL-1.1: weak copyleft — the obligations apply only to
-  the library's own files, which are used unmodified. The notice and source link are in
-  [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
-
-The AGPL `iText` dependency was removed together with `Tools/xlsx-pdf-inspect` (task `15.1`); it stays
-only in projects that still need that tool.
-
-## Name
-
-`Solo .NET Harness` is the project name; the repository is `solo-dotnet-harness`.
-
-- **Tagline:** Solo-first .NET harness for AI coding agents.
-- **Description:** A repo-level harness for a solo .NET developer working with AI coding agents:
-  rules, skills, C# tools, issue queue and worktrees. Solo-first, not solo-only.
-- **Topics:** `ai-agents`, `agent-harness`, `coding-agent`, `agents-md`, `dotnet`, `csharp`,
-  `issue-driven-development`, `worktree`, `solo-developer`.
-- **Scope:** built for one owner and one active agent loop; contributors can join separate task
-  branches; team-ready extension points are documented in "Solo-first, not solo-only".
-
-The name was checked on 29.11.2026: no exact `solo-dotnet-harness` project or GitHub account;
-the NuGet id is free. See task `006`.
