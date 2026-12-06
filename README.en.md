@@ -8,6 +8,24 @@ Solo .NET Harness is a package of rules, skills, C# tools and a git workflow tha
 into a predictable agent workplace. It is not a prompt collection: a task has a number and a branch,
 a branch has its own worktree, "done" has a green check, and a release has a tag and a clean export.
 
+## Quick start
+
+Requirements: Windows 10/11, .NET 10 SDK. The harness is Windows-oriented: launchers are batch files
+and some tools rely on Windows console behavior. On Linux/macOS onboarding stops with a clear blocker —
+use a Windows VM; native Linux and macOS support is not available yet.
+
+First run — open the folder in your agent and say **"Run onboarding.md"**. The agent asks for the
+project and working language, detects the platform, creates a `main`/`dev` repository, adapts the
+harness, checks the tools and creates the first task. The procedure is [`onboarding.md`](onboarding.md);
+the rulebook is [`AGENTS.md`](AGENTS.md).
+
+Verify that everything works:
+
+```cmd
+Tools\check\run.cmd
+Tools\status\run.cmd
+```
+
 ## Why this package
 
 An agent writes code confidently, but the process around the code usually runs on trust. It forgets
@@ -179,24 +197,6 @@ Comate scans only that directory.
   `Issues/` holds work state; `Tools/README.md` is the tool catalog.
 - `Tools/ctx` measures how much all of this occupies in permanent context and finds duplicate lines.
   A rule written twice is not insurance; it is a divergence at the first edit.
-
-## Quick start
-
-Requirements: Windows 10/11, .NET 10 SDK. The harness is Windows-oriented: launchers are batch files
-and some tools rely on Windows console behavior. On Linux/macOS onboarding stops with a clear blocker —
-use a Windows VM; native Linux and macOS support is not available yet.
-
-First run — open the folder in your agent and say **"Run onboarding.md"**. The agent asks for the
-project and working language, detects the platform, creates a `main`/`dev` repository, adapts the
-harness, checks the tools and creates the first task. The procedure is [`onboarding.md`](onboarding.md);
-the rulebook is [`AGENTS.md`](AGENTS.md).
-
-Verify that everything works:
-
-```cmd
-Tools\check\run.cmd
-Tools\status\run.cmd
-```
 
 ## Documentation map
 
