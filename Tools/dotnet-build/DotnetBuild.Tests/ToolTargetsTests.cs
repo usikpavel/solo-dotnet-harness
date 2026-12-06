@@ -5,7 +5,7 @@ using TUnit.Core;
 
 namespace DotnetBuild.Tests;
 
-/// <summary>Проекты `Tools/**` собирает их `run.cmd`, а `dotnet-build` отказывает (задача `196`).</summary>
+/// <summary>Проекты `Tools/**` собирает их `run.cmd`, а `dotnet-build` отказывает.</summary>
 public sealed class ToolTargetsTests
 {
     [Test]

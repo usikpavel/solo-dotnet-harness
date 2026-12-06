@@ -33,7 +33,7 @@ internal static class ToolBuilder
   public static BuildOutcome Build(ToolProject project)
   {
     // Мьютекс один на все инструменты: у них общий Tools.Common, и две параллельные сборки
-    // (прокси и UI при старте студии) валят друг другу CSC — CS2012 (задача 214.9).
+    // (прокси и UI при старте студии) валят друг другу CSC — CS2012.
     using var mutex = new Mutex(false, BuildMutexName);
     try
     {
@@ -92,7 +92,7 @@ internal static class ToolBuilder
   }
 
   /// <summary>
-  /// Взять контейнер дерева (задача 204), не вступая в него: держит его прокси, а сборка лишь кладёт туда
+  /// Взять контейнер дерева, не вступая в него: держит его прокси, а сборка лишь кладёт туда
   /// себя (`TryAssign`). Контейнера нет (прокси не запущен) — создаём и держим до конца сборки: узлы MSBuild
   /// умирают вместе с ним, запускатор и запускаемый следом инструмент остаются снаружи.
   /// </summary>
@@ -112,7 +112,7 @@ internal static class ToolBuilder
     return job;
   }
 
-  /// <summary>Сборка упала на занятом файле — можно работать существующим exe (задача 211).</summary>
+  /// <summary>Сборка упала на занятом файле — можно работать существующим exe.</summary>
   internal static bool LockedFiles(string output)
   {
     foreach (var marker in LockMarkers)

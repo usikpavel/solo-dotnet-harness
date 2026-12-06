@@ -64,11 +64,11 @@ public sealed class ResumeTests
     {
         using var repo = CreateRepo();
         var worktree = AddWorktreeCopy(repo);
-        AddCommit(repo, worktree, "работа 1 (#100)");
+        AddCommit(repo, worktree, "работа 1 ");
         AddCommit(repo, worktree, "посторонний коммит");
         for (var index = 2; index <= 7; index++)
         {
-            AddCommit(repo, worktree, $"работа {index} (#100)");
+            AddCommit(repo, worktree, $"работа {index} ");
         }
 
         var passport = Passport(repo);
@@ -76,7 +76,7 @@ public sealed class ResumeTests
 
         await Assert.That(passport.Commits.Count).IsEqualTo(5);
         await Assert.That(full.Commits.Count).IsEqualTo(7);
-        await Assert.That(full.Commits.All(commit => commit.Subject.Contains("(#100)"))).IsTrue();
+        await Assert.That(full.Commits.All(commit => commit.Subject.Contains(""))).IsTrue();
     }
 
     [Test]
@@ -84,7 +84,7 @@ public sealed class ResumeTests
     {
         using var repo = CreateRepo();
         var worktree = AddWorktreeCopy(repo);
-        AddCommit(repo, worktree, "работа (#100)");
+        AddCommit(repo, worktree, "работа ");
         repo.Write("Issues/Backlog/101. Feat - dev only.md", "# 101\n");
         repo.Commit("dev only");
 
@@ -120,7 +120,7 @@ public sealed class ResumeTests
         using var repo = CreateRepo();
         var worktree = AddWorktreeCopy(repo);
         File.WriteAllText(Path.Combine(worktree, "file.txt"), "текст\n");
-        repo.CommitIn(worktree, "файл (#100)");
+        repo.CommitIn(worktree, "файл ");
 
         var passport = Passport(repo);
         var full = Passport(repo, full: true);

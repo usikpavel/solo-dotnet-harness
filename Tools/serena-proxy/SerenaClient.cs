@@ -8,7 +8,7 @@ namespace SerenaProxy;
 /// MCP-клиент к инстансу Serena по streamable HTTP: initialize, tools/list, tools/call.
 /// Ответ приходит либо как application/json, либо как SSE (event: message + data: {...}); SSE читаем
 /// построчно и останавливаемся на сообщении со своим id - так не зависим от того, как сервер закроет поток.
-/// Токен отмены идёт от клиента прокси (notifications/cancelled) и передаётся в HttpClient - задача 151.6.
+/// Токен отмены идёт от клиента прокси (notifications/cancelled) и передаётся в HttpClient -
 /// </summary>
 sealed class SerenaClient : IDisposable
 {

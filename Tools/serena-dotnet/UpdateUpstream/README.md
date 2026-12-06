@@ -1,6 +1,6 @@
 # UpdateUpstream — обновление вендоренного `upstream/`
 
-Перенос `Tools/serena-dotnet/update.ps1` на C# (задача 22). Шаги те же:
+Перенос `Tools/serena-dotnet/update.ps1` на C#. Шаги те же:
 
 1. читает пин из `UPSTREAM.md`;
 2. клонирует upstream на пин и накладывает наше дерево `upstream/`;

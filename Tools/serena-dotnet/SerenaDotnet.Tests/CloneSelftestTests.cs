@@ -5,7 +5,7 @@ using TUnit.Core;
 namespace SerenaDotnet.Tests;
 
 /// <summary>
-/// Сквозная проверка клона `serena-dotnet` вместо `selftest.ps1` (задача 22): инстанс на фикстуре
+/// Сквозная проверка клона `serena-dotnet` вместо `selftest.ps1`: инстанс на фикстуре
 /// `TestSamples/DiagnosticsForFileSample`, `tools/list`, прогрев языка, `Ready/Partial` и scope «1 solution»,
 /// затем диагностика: ошибка в битом `Broken.cs` и отсутствие ошибок в чистом `Clean.cs`.
 /// Тест явный: холодный Roslyn и инстанс держат память; фикстура удаляется, инстанс гасится.

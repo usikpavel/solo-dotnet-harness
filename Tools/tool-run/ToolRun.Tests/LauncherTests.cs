@@ -6,7 +6,7 @@ using TUnit.Core;
 namespace ToolRun.Tests;
 
 /// <summary>
-/// Запускаторы `Tools/*/run.cmd` переживают подмену файла во время работы (задача `30`): merge
+/// Запускаторы `Tools/*/run.cmd` переживают подмену файла во время работы: merge
 /// заменяет `run.cmd`, пока он исполняется; cmd читает .cmd по байтовым смещениям и после возврата
 /// из `call` исполняет обрывки нового файла — ложный код и повторный запуск инструмента.
 /// </summary>
@@ -48,7 +48,7 @@ public sealed class LauncherTests
   public async Task Launcher_Does_Not_Run_Tool_Twice_When_File_Is_Rewritten()
   {
     var launcher = File.ReadAllText(Path.Combine(RepoRoot(), "Tools", "worktree", "run.cmd"));
-    // Моделируем возврат управления: merge задачи 16 заменил `call` на прямой вызов уже после старта.
+    // Моделируем возврат управления: merge  заменил `call` на прямой вызов уже после старта.
     var withCall = launcher.Replace(
       "\"%ROOT%\\Tools\\tool-run\\run.cmd\"",
       "call \"%ROOT%\\Tools\\tool-run\\run.cmd\"",

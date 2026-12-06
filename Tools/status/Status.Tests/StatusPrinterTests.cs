@@ -24,7 +24,7 @@ public sealed class StatusPrinterTests
         await Assert.That(text).Contains("    exe: D:\\repo\\Tools\\serena-proxy\\serena-proxy.exe");
         await Assert.That(text).Contains("serena: 1 instance(s), orphan 0");
         await Assert.That(text).Contains("warnings: 1");
-        await Assert.That(text).Contains("  warning: дерево задачи 181 отстало");
+        await Assert.That(text).Contains("  warning: дерево  отстало");
     }
 
     [Test]
@@ -184,6 +184,6 @@ public sealed class StatusPrinterTests
             issues,
             worktrees,
             [new ProxyDto(7428, "http", 9121, @"D:\repo", @"D:\repo\Tools\serena-proxy\serena-proxy.exe")],
-            ["дерево задачи 181 отстало от dev на 7 коммит(ов)"]);
+            ["дерево  отстало от dev на 7 коммит(ов)"]);
     }
 }

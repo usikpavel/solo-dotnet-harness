@@ -16,7 +16,6 @@
 | [text](text/README.md) | один вход для текстовых инструментов: `run.cmd <eol\|bom\|decode\|suspect> [аргументы]` — передаёт вызов `text-eol`, `ps-utf8-bom`, `console-utf8`. |
 | [dotnet-build](dotnet-build/README.md) | сборка и тесты решения (C#): `run.cmd build [<цель>…]`, `run.cmd test <цель>`, `run.cmd all [-Only …]`; длинные имена и прежние PS-имена (`-Filter`, `-NoBuildRefs`) эквивалентны. |
 | [check](check/README.md) | проверки правил одной командой: `run.cmd [--changed] [--base dev] [--tools]` — `git diff --check`, ссылки (`md links`), переводы строк (`text-eol --check`), уведомления о лицензиях (`THIRD-PARTY-NOTICES.md`), свежесть инструментов; код 1 при находке. |
-| [export-github](export-github/README.md) | чистый публичный экспорт: `run.cmd --ref main` — по умолчанию в `<репозиторий> export-to-github` рядом с основным деревом, `--out` переопределяет; клон ref без истории, фильтр по `manifest.json`, пустые `Issues/`, один начальный коммит, проверки и отчёт; push не выполняет. |
 | [status](status/README.md) | состояние одной командой: `run.cmd [--json] [--base dev]` — задачи и счётчик (`issues status --json`), деревья и Serena (`worktree status --json`), предупреждения (отставшие деревья, `Temp`, счётчик, задачи без коммитов). |
 | [ctx](ctx/README.md) | замер постоянного контекста агента: `run.cmd [--json] [--check --budget N]` — байты и ~токены `AGENTS.md`, `.comate/rules/*.mdr`, `Skills/*/SKILL.md`, `MEMORY.md`, поиск дублей строк между ними. |
 | [text-eol](text-eol/README.md) | приведение переводов строк к одному виду: `run.cmd <файл\|каталог> […] [-Eol crlf\|lf] [-List] [-Check]`; служебные каталоги и бинарные файлы пропускаются, кодировка и BOM сохраняются. |
@@ -31,5 +30,5 @@
 | [console-utf8](console-utf8/README.md) | запуск команд с кириллицей: stdout/stderr в UTF-8-файлы, `@<файл>` — командная строка из файла, `decode` — перекодировать файл, `suspect <файл>` — найти строки с признаками порчи кодировки (CJK, рамки CP866, `U+FFFD`), код 1 при находках. |
 
 Навыки агента — `Skills/` (`issues`, `worktree`, `code-navigation`, `build`, `subagent-review-loop`,
-`analysis-diagnostics`, `analysis-presentation`, `release`, `ux-best-practices`), у каждого указатель
+`analysis-diagnostics`, `analysis-presentation`, `ux-best-practices`), у каждого указатель
 в `.comate/skills/`; инварианты — `AGENTS.md`.

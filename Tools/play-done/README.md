@@ -30,7 +30,7 @@ dotnet build .\Tools\play-done\PlayDone.csproj -c Release
 
 ## Почему не MCI и не WPF MediaPlayer
 
-Проверено на машине автора (Windows 10 Pro 22H2, build 19045): **Windows Media Player удалён**
+Проверено на тестовой машине (Windows 10 Pro 22H2, build 19045): **Windows Media Player удалён**
 (`wmp.dll` нет ни в `System32`, ни в `Program Files`).
 
 - MCI (`mciSendString`, `type mpegvideo`) — код 266, «не удалось загрузить драйвер устройства»;

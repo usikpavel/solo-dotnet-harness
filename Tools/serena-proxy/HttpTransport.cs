@@ -46,7 +46,7 @@ sealed class HttpTransport
 		_notification = notification;
 	}
 
-	/// <summary>Порт уже слушает: можно проверять, пришёл ли клиент после старта (self-nudge, задача 214.6).</summary>
+	/// <summary>Порт уже слушает: можно проверять, пришёл ли клиент после старта (self-nudge, ).</summary>
 	public event Action? Listening;
 
 	/// <summary>Клиент присылал initialize: гонка старта выиграна, переподключать не нужно.</summary>
@@ -61,7 +61,7 @@ sealed class HttpTransport
 		// Клиент держит соединение без запросов и пингует раз в минуту. Системный idle-таймаут HTTP.sys
 		// (120 с) после сна или долгой паузы может сработать раньше пинга, а такой «разрыв» Comate
 		// переживает так же плохо, как проигранную гонку старта. Максимум здесь 65535 с — «∞» не
-		// принимается, 10 минут с запасом перекрывают интервал пинга (задача 214).
+		// принимается, 10 минут с запасом перекрывают интервал пинга.
 		listener.TimeoutManager.IdleConnection = TimeSpan.FromMinutes(10);
 
 		try
@@ -93,7 +93,7 @@ sealed class HttpTransport
 		try
 		{
 			// /health — состояние прокси без обращения к Serena: видно, жив ли порт и пришёл ли клиент
-			// (задача 214). Остальные GET — по-прежнему SSE-канал, которого у прокси нет.
+			//. Остальные GET — по-прежнему SSE-канал, которого у прокси нет.
 			if (request.HttpMethod == "GET" && request.Url?.AbsolutePath == "/health")
 			{
 				await WriteHealthAsync(context, remote);
@@ -268,7 +268,7 @@ sealed class HttpTransport
 		_ => string.Empty,
 	};
 
-	// подпись сессии в логе: одна и та же у строк запроса и у строк результата (задача 180.3)
+	// подпись сессии в логе: одна и та же у строк запроса и у строк результата
 	internal static string Session(string sessionId) => sessionId.Length == 0 ? "без сессии" : sessionId[..8];
 
 	async Task WriteJsonAsync(HttpListenerContext context, string remote, JsonObject payload, string? sessionId)

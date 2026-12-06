@@ -1,6 +1,6 @@
 # Вендоренный upstream: источник, пин, обновление
 
-Задача `179`. В `upstream/` лежат **исходники** `d-german/serena-dotnet` (MIT) — в нашем репозитории,
+. В `upstream/` лежат **исходники** `d-german/serena-dotnet` (MIT) — в нашем репозитории,
 в git не игнорируются (игнорируются только `bin/`, `obj/`, `.out/`). Отдельных патчей нет: наши правки
 живут обычными коммитами в этом дереве. [решение автора 14.10.2026]
 
@@ -19,7 +19,7 @@
 | Файл | Что |
 |---|---|
 | `src/Serena.Core/Tools/DiagnosticsTools.cs` | **новый**: инструмент `get_diagnostics_for_file`; при молчании языка отдаёт `status: unknown`, а не «ошибок нет» |
-| `src/Serena.Core/Tools/ReplaceInFilesTool.cs` | **новый**: инструмент `replace_in_files` — правка одного блока в N файлах с гардом `expected_count`, `dry_run` и фильтрами глобов (задача `180.2`) |
+| `src/Serena.Core/Tools/ReplaceInFilesTool.cs` | **новый**: инструмент `replace_in_files` — правка одного блока в N файлах с гардом `expected_count`, `dry_run` и фильтрами глобов |
 | `src/Serena.Core/Hooks/ToolHooks.cs` | `replace_in_files` в списке файловых правок (напоминание предпочитать символьные инструменты) |
 | `tests/Serena.Core.Tests/ReplaceInFilesToolTests.cs` | **новый**: тесты инструмента (гард, `dry_run`, глобы, regex) |
 | `tests/Serena.Core.Tests/Phase2Tests.cs`, `Phase3Tests.cs` | ожидаемое число инструментов реестра приведено к нашему набору (`38` → `40`): наши добавки (`get_diagnostics_for_file`, `replace_in_files`) в upstream-тесты не попадали |
@@ -36,14 +36,14 @@
 | `src/Serena.Core/Project/FileChangeNotifier.cs` | **новый**: синхронизация файловой системы с языком (аналог `ls_sync_file_system_changes` в oraios): снимок mtime отслеживаемых файлов, диф Created/Changed/Deleted, `workspace/didChangeWatchedFiles`; первый вызов — только база |
 | `src/Serena.Core/Agent/SerenaAgent.cs` | `SyncFileSystemChangesAsync` — рассылка изменений файловой системы запущенным языкам; базовая линия снимается при старте языка |
 | `tests/Serena.Core.Tests/FileChangeNotifierTests.cs` | **новый**: диф mtime и правило «первый вызов — только база» |
-| `src/Serena.Lsp/LanguageServerConfig.cs` | `Language.CSharp` обслуживает и `*.razor` (паттерны `["*.cs", "*.razor"]`, отделено от `CSharpOmniSharp`): `.razor` открывается в C#-сервере (задача `180.9`) |
-| `src/Serena.Core/Editor/SymbolRetriever.cs` | `.razor` добавлен в `s_sourceExtensions` (задача `180.9`); outline файла — через `RazorComponentSymbols.RequestAsync`, ссылки по классу компонента — через якорь-тег (`FindRazorComponentReferencesAsync`) (задача `180.11`) |
-| `src/Serena.Lsp/Client/RazorComponentSymbols.cs` | **новый**: для `.razor` добавляет **класс компонента** (из `workspace/symbol`) в outline файла — иначе `find_symbol`/`get_symbols_overview` его не видят (задача `180.11`) |
-| `src/Serena.Lsp/LanguageServers/MvpLanguageServers.cs` | после `solution/open` дополнительно `project/open` по проектам области: без этого Roslyn не отдаёт классы Razor-компонентов через `workspace/symbol` (задача `180.11`) |
-| `tests/Serena.Lsp.Tests/LanguageExtensionsTests.cs` | случай `.razor` → `Language.CSharp` (задача `180.9`) |
-| `src/Serena.Core/Tools/CodeEditorTools.cs`, `src/Serena.Core/Tools/FileTools.cs` | `Required` в схемах приведён к коду: `mode` (`replace_content`), `recursive` (`list_dir`), `relative_path` (`find_file`) — `Required: false` + `DefaultValue` (задача `180.14`) |
-| `src/Serena.Lsp/Client/LspClient.cs`, `src/Serena.Lsp/LanguageServers/MvpLanguageServers.cs` | `Partial` — только по **реальной ошибке загрузки проекта** (LSP `MessageType.Error`, `GetProjectLoadFailures`), а не по советам NuGet и не по «тишине» Roslyn: критерий стал отражать реальную полноту workspace (задача `180.15`) |
-| `src/Serena.Core/Tools/CodeEditorTools.cs`, `src/Serena.Core/Tools/WorkflowTools.cs`, `src/Serena.Core/Tools/MemoryConfigShellTools.cs`, `src/Serena.Lsp/IServerReadyStateSink.cs`, `README.md` | `rename_symbol` и `safe_delete_symbol` больше не блокируются на `Partial`: операция выполняется, а ответ помечается `completeness: not_guaranteed` (`PartialWorkspaceResult`); тексты готовности и справки приведены к этому (задача `180.15`) |
+| `src/Serena.Lsp/LanguageServerConfig.cs` | `Language.CSharp` обслуживает и `*.razor` (паттерны `["*.cs", "*.razor"]`, отделено от `CSharpOmniSharp`): `.razor` открывается в C#-сервере |
+| `src/Serena.Core/Editor/SymbolRetriever.cs` | `.razor` добавлен в `s_sourceExtensions`; outline файла — через `RazorComponentSymbols.RequestAsync`, ссылки по классу компонента — через якорь-тег (`FindRazorComponentReferencesAsync`) |
+| `src/Serena.Lsp/Client/RazorComponentSymbols.cs` | **новый**: для `.razor` добавляет **класс компонента** (из `workspace/symbol`) в outline файла — иначе `find_symbol`/`get_symbols_overview` его не видят |
+| `src/Serena.Lsp/LanguageServers/MvpLanguageServers.cs` | после `solution/open` дополнительно `project/open` по проектам области: без этого Roslyn не отдаёт классы Razor-компонентов через `workspace/symbol` |
+| `tests/Serena.Lsp.Tests/LanguageExtensionsTests.cs` | случай `.razor` → `Language.CSharp` |
+| `src/Serena.Core/Tools/CodeEditorTools.cs`, `src/Serena.Core/Tools/FileTools.cs` | `Required` в схемах приведён к коду: `mode` (`replace_content`), `recursive` (`list_dir`), `relative_path` (`find_file`) — `Required: false` + `DefaultValue` |
+| `src/Serena.Lsp/Client/LspClient.cs`, `src/Serena.Lsp/LanguageServers/MvpLanguageServers.cs` | `Partial` — только по **реальной ошибке загрузки проекта** (LSP `MessageType.Error`, `GetProjectLoadFailures`), а не по советам NuGet и не по «тишине» Roslyn: критерий стал отражать реальную полноту workspace |
+| `src/Serena.Core/Tools/CodeEditorTools.cs`, `src/Serena.Core/Tools/WorkflowTools.cs`, `src/Serena.Core/Tools/MemoryConfigShellTools.cs`, `src/Serena.Lsp/IServerReadyStateSink.cs`, `README.md` | `rename_symbol` и `safe_delete_symbol` больше не блокируются на `Partial`: операция выполняется, а ответ помечается `completeness: not_guaranteed` (`PartialWorkspaceResult`); тексты готовности и справки приведены к этому |
 
 ## Как обновить upstream
 

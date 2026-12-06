@@ -14,7 +14,7 @@ readonly record struct LiveInstance(int Port, int Pid, string Root, int MemoryMB
 
 /// <summary>
 /// Инстансы Serena: скан процессов, свободный порт, запуск, ожидание готовности, гашение дерева процессов.
-/// Раньше это делал PowerShell-скрипт `Tools/serena-server`; по решению автора (14.10.2026, задача 179.1)
+/// Раньше это делал PowerShell-скрипт `Tools/serena-server`; по решению автора (14.10.2026, )
 /// команды относятся к прокси, отдельной утилиты нет.
 /// </summary>
 static class InstanceManager
@@ -172,7 +172,7 @@ static class InstanceManager
 	}
 
 	/// <summary>
-	/// Контейнеры дерева, которые держит этот процесс (задача 204). Сборки вступают в них по имени, а
+	/// Контейнеры дерева, которые держит этот процесс. Сборки вступают в них по имени, а
 	/// открытыми держим их мы: закрылось окно — узлы MSBuild, сервер и `VBCSCompiler` умирают вместе с нами.
 	/// </summary>
 	static readonly Dictionary<string, TreeJob> TreeJobs = new(StringComparer.OrdinalIgnoreCase);

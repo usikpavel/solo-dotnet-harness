@@ -6,7 +6,7 @@ using System.Text;
 namespace Tools.Common.Processes;
 
 /// <summary>
-/// Контейнер процессов — job object Windows с `KILL_ON_JOB_CLOSE` (задача 204). Применения:
+/// Контейнер процессов — job object Windows с `KILL_ON_JOB_CLOSE`. Применения:
 /// контейнер дерева `Local\myl-build-&lt;hash&gt;` — в него вступают сборки; контейнер окна
 /// `Local\myl-proxy` — его держат прокси, туда `Tools/dotnet-build` забирает общий компилятор Roslyn;
 /// анонимный — в него кладёт себя прокси, чтобы инстансы Serena умирали вместе с ним.

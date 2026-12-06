@@ -225,7 +225,7 @@ public sealed class StartService(GitClient git, string baseBranch)
 
     /// <summary>
     /// Файл задачи должен быть в базовой ветке **до** создания дерева: иначе `worktree add` проходит,
-    /// перенос файла падает, и остаётся дерево на старом состоянии базы (задача `190.1`).
+    /// перенос файла падает, и остаётся дерево на старом состоянии базы.
     /// </summary>
     async Task EnsureIssueInBaseAsync(string relativePath, CancellationToken cancellationToken)
     {
@@ -363,7 +363,7 @@ public sealed class StartService(GitClient git, string baseBranch)
     /// <summary>
     /// Коммит переноса файла задачи. `index.lock` в дереве держат и чужие процессы (VS Code, другой
     /// агент): 10 попыток по 100 мс переживают гонку, а после неё — понятная ошибка вместо кода 128
-    /// от git (задача 17.1).
+    /// от git.
     /// </summary>
     internal static async Task CommitAsync(
         GitClient worktreeGit,

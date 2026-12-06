@@ -4,7 +4,7 @@ using ToolRun.Services;
 
 namespace ToolRun.Tests;
 
-/// <summary>Признак занятого exe: он и разрешает запуск старого бинарника (задача 211).</summary>
+/// <summary>Признак занятого exe: он и разрешает запуск старого бинарника.</summary>
 public sealed class ToolBuilderLockTests
 {
   [Test]

@@ -290,7 +290,7 @@ test('категории: счётчики считают задачи по ка
   assert.equal(counts.get('Other'), 4, 'подзадачи и файлы без категории — Other');
 });
 
-test('«своё дерево»: номер с ведущими нулями (009) считается деревом задачи 9', () => {
+test('«своё дерево»: номер с ведущими нулями (009) считается деревом ', () => {
   assert.equal(VM.isTaskTree({ id: '009-tools-sync', branch: 'issue/009-tools-sync' }, '9'), true);
   assert.equal(VM.isTaskTree({ id: '9-tools-sync', branch: 'issue/9-tools-sync' }, '009'), true);
   assert.equal(VM.isTaskTree({ id: '010-other', branch: 'issue/010-other' }, '9'), false);

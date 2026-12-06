@@ -29,7 +29,7 @@
   </ItemGroup>
 
   <!-- Внешняя зависимость: клон Serena (отдельное решение, не ProjectReference). tool-run собирает её
-       по свежести до запуска прокси (задача 207). -->
+       по свежести до запуска прокси. -->
   <ItemGroup>
     <ToolDependency Include="..\serena-dotnet\upstream\src\Serena.Cli\Serena.Cli.csproj" />
   </ItemGroup>

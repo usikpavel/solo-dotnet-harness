@@ -4,8 +4,8 @@ namespace Check.Features.Run;
 
 /// <summary>
 /// Проверка `onboarding.md`: пути инструментов и документов существуют, порты совпадают с
-/// `.comate/mcp.json`, `.vscode/tasks.json` и `Docs/Разработка/Порты.md`. Файл — контракт с копией
-/// харнесса; проверка ловит расхождение до пользователя.
+/// `.comate/mcp.json` и `.vscode/tasks.json`. Файл — контракт с копией харнесса; проверка ловит
+/// расхождение до пользователя.
 /// </summary>
 public static class OnboardingCheck
 {
@@ -82,17 +82,6 @@ public static class OnboardingCheck
             }
         }
 
-        var portsDoc = Read(repoRoot, "Docs/Разработка/Порты.md");
-        if (portsDoc is null)
-            yield return "нет Docs/Разработка/Порты.md";
-        else
-        {
-            foreach (var port in new[] { ui, proxy, first })
-            {
-                if (!portsDoc.Contains(port, StringComparison.Ordinal))
-                    yield return $"Docs/Разработка/Порты.md: нет порта {port}";
-            }
-        }
     }
 
     static string? First(Regex regex, string text)

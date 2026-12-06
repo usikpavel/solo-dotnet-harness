@@ -9,7 +9,7 @@ using Tools.Common.Text;
 namespace SerenaProxy;
 
 /// <summary>
-/// Команды над инстансами Serena (задачи 152, 179.1) и их регистрация в System.CommandLine.
+/// Команды над инстансами Serena (, 179.1) и их регистрация в System.CommandLine.
 /// Логика инстансов живёт в <see cref="InstanceManager"/> (скан процессов, свободный порт, запуск,
 /// готовность, гашение дерева); отдельной утилиты `Tools/serena-server` больше нет.
 /// Сверх того: `restart` (инстанс, поднятый до сборки дерева, держит битую модель проектов и отдаёт
@@ -71,7 +71,7 @@ static class Commands
 			log, parseResult.GetValue(dryRun), parseResult.GetValue(pruneConfig))));
 		root.Subcommands.Add(prune);
 
-		// `nudge` — переподключить Comate после проигранной гонки старта (задача 212): клиент делает одну
+		// `nudge` — переподключить Comate после проигранной гонки старта: клиент делает одну
 		// попытку раньше, чем задача VS Code создаст процесс прокси, и сам не повторяет
 		var nudgeConfig = new Option<string?>("--config")
 		{

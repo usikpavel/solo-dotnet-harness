@@ -26,7 +26,7 @@ internal sealed record SelfCheckReport(
 /// `self-check`: свежесть **своего** бинарника (`tool-run.exe`) относительно своих исходников и
 /// замыкания ссылок (`ToolRun/**` + `Tools\Tools.Common\Tools.Common\**`). Ничего не собирает
 /// и mutex не берёт: это диагностика состояния, а не запуск — вопрос «а сам запускатор свежий?»
-/// раньше требовал ручного расчёта `mtime` (задача `198`).
+/// раньше требовал ручного расчёта `mtime`.
 /// </summary>
 internal static class SelfCheck
 {

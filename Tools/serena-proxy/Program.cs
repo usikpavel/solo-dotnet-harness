@@ -12,7 +12,7 @@ using Tools.Common.Processes;
 // CA1416 внутри проекта и предупреждает того, кто позовёт его с другой платформы.
 [assembly: System.Runtime.Versioning.SupportedOSPlatform("windows")]
 
-// Прокси MCP к Serena: одна точка входа на все каталоги (задачи 151.2-151.6).
+// Прокси MCP к Serena: одна точка входа на все каталоги (-151.6).
 //
 // Транспортов два:
 //   stdio - клиент (Comate) запускает свою копию прокси; корень сессии приходит из roots/list,
@@ -418,7 +418,7 @@ static IEnumerable<string> EnumerateStrings(JsonNode? node)
 }
 
 // путь есть только у аргументов-путей: свободный текст (needle, repl, content) не проверяем -
-// строка вида «/* … */» начинается с «/» и считалась путём (задача 206)
+// строка вида «/* … */» начинается с «/» и считалась путём
 static bool IsPathArgument(string name) =>
 	name is "relative_path" or "path" or "solution_path" or "solution_paths" or "project" or "cwd";
 
@@ -472,7 +472,7 @@ static void AppendWarning(JsonNode response, string warning)
 }
 
 // по логу должно быть видно, чем закончился каждый вызов: раньше ответы не писались вовсе, и «кто
-// отказал» (клиент или Serena) разбирали ручным сличением логов (задача 180.3)
+// отказал» (клиент или Serena) разбирали ручным сличением логов
 void LogToolCall(string sessionId, JsonNode? id, JsonNode? message, JsonObject response)
 {
 	var toolName = AsString(message?["params"]?["name"]) ?? "(имя не задано)";
@@ -481,13 +481,13 @@ void LogToolCall(string sessionId, JsonNode? id, JsonNode? message, JsonObject r
 	var text = FirstText(result) ?? "(без текста)";
 
 	// отказ аргументов или запроса - поломка вызова, её видно в консоли задачи; отказ поиска и замены
-	// данных («Text not found in …») - норма, ему хватает INFO (задача 206)
+	// данных («Text not found in …») - норма, ему хватает INFO
 	var level = isError && IsRequestError(text) ? LogLevel.Error : LogLevel.Information;
 	log.Log(level, "[{SessionId}] tools/call {ToolName} id={Id} -> isError={IsError}: {Text}",
 		HttpTransport.Session(sessionId), toolName, id?.ToJsonString() ?? "нет", isError, Truncate(text, 200));
 }
 
-// канонические имена знакомых опечаток клиента: словарь только по парам, встреченным в логе (задача 206)
+// канонические имена знакомых опечаток клиента: словарь только по парам, встреченным в логе
 static string? CanonicalArgumentName(string name) => name switch
 {
 	"pattern" => "substring_pattern",
@@ -498,7 +498,7 @@ static string? CanonicalArgumentName(string name) => name switch
 };
 
 // отказ про аргументы или запрос: обязательные и неизвестные параметры, ошибки самого прокси, путь
-// вне корня. Отказ поиска и замены данных сюда не входит - это нормальный ответ инструмента (задача 206)
+// вне корня. Отказ поиска и замены данных сюда не входит - это нормальный ответ инструмента
 static bool IsRequestError(string text) =>
 	text.StartsWith("прокси Serena:", StringComparison.Ordinal)
 	|| text.Contains("Required parameter '", StringComparison.Ordinal)
@@ -578,7 +578,7 @@ async Task<JsonObject?> HandleCallToolAsync(string sessionId, JsonNode? id, Json
 	var parameters = message?["params"];
 
 	// имя, arguments и root приходят от клиента: неверный тип - понятная ошибка прокси, а не «Required
-	// parameter is missing» из Serena или -32603 с текстом исключения (задача 180.3)
+	// parameter is missing» из Serena или -32603 с текстом исключения
 	if (AsString(parameters?["name"]) is not { Length: > 0 } toolName)
 	{
 		return Ok(id, ToolError($"прокси Serena: в вызове tools/call не указано имя инструмента (name={NodeText(parameters?["name"])})"));
@@ -605,7 +605,7 @@ async Task<JsonObject?> HandleCallToolAsync(string sessionId, JsonNode? id, Json
 	arguments?.Remove("root");
 
 	// имена из чужого словаря: модель берёт их из других инструментов, а Serena отвечает «Required
-	// parameter … is missing» или молча теряет аргумент. Переименовываем и говорим об этом (задача 206)
+	// parameter … is missing» или молча теряет аргумент. Переименовываем и говорим об этом
 	var renames = new List<string>();
 	foreach (var alias in arguments?.Select(pair => pair.Key).ToList() ?? [])
 	{
@@ -737,7 +737,7 @@ async Task<JsonObject?> RouteAsync(string sessionId, string method, JsonNode? id
 		response = Fail(id, -32603, exception.Message);
 	}
 
-	// чем закончился вызов инструмента, видно по логу: имя, id, сессия, isError и начало текста (задача 180.3)
+	// чем закончился вызов инструмента, видно по логу: имя, id, сессия, isError и начало текста
 	if (method == "tools/call" && response is not null) { LogToolCall(sessionId, id, message, response); }
 
 	return response;
@@ -862,7 +862,7 @@ if (transport == "http")
 	if (job is null) { log.LogWarning("job object не создан ({Error}): инстансы останутся после закрытия студии", jobError); }
 	else { log.LogInformation("job object: инстансы Serena будут погашены вместе с прокси"); }
 
-	// контейнер окна держим ради компилятора Roslyn: сборки забирают его туда (задача 204.1)
+	// контейнер окна держим ради компилятора Roslyn: сборки забирают его туда
 	using var windowJob = TreeJob.TryHoldNamed(TreeJob.WindowName, out var windowError);
 	if (windowJob is null) { log.LogWarning("контейнер окна {Name} не создан ({Error}): компилятор Roslyn переживёт закрытие студии", TreeJob.WindowName, windowError); }
 	else { log.LogInformation("контейнер окна {Name}: компилятор Roslyn умирает вместе с окном", TreeJob.WindowName); }
@@ -892,7 +892,7 @@ if (transport == "http")
 	http.Listening += StartSelfNudge;
 	await http.RunAsync();
 
-	// self-nudge (задача 214.6): клиент Comate подключается при старте окна один раз и после неудачи не
+	// self-nudge: клиент Comate подключается при старте окна один раз и после неудачи не
 	// повторяет. Если за SelfNudgeWaitMs initialize не пришёл — переключаем url в конфиге окна и через
 	// 3 с возвращаем: клиент переподключается к уже живому прокси. Отдельная задача VS Code не нужна.
 	void StartSelfNudge()
@@ -931,7 +931,7 @@ return 0;
 
 /// <summary>
 /// Инстанс Serena не успел подняться за отведённое время: отвечаем «повторите вызов», а не держим
-/// клиента до его таймаута (задача 151.6).
+/// клиента до его таймаута.
 /// </summary>
 sealed class NotReadyException : Exception
 {

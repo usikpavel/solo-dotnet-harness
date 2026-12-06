@@ -6,7 +6,7 @@ using Worktree.Features.Accept;
 
 namespace Worktree.Tests;
 
-/// <summary>`accept --done`: файл задачи из `Review` в `Done` после merge (задача 211).</summary>
+/// <summary>`accept --done`: файл задачи из `Review` в `Done` после merge.</summary>
 [NotInParallel]
 public sealed class DoneMoverTests
 {
@@ -21,7 +21,7 @@ public sealed class DoneMoverTests
             repo.Root, new GitClient(repo.Root), IssueId.Parse("188"), CancellationToken.None);
 
         await Assert.That(result.Path).IsEqualTo("Issues/Done/188. Feat - example.md");
-        await Assert.That(result.Commit).Contains("→ Done (#188)");
+        await Assert.That(result.Commit).Contains("→ Done ");
         await Assert.That(File.Exists(Path.Combine(repo.Root, "Issues", "Done", "188. Feat - example.md"))).IsTrue();
         await Assert.That(repo.Git("status", "--porcelain").Trim()).IsEqualTo(string.Empty);
     }

@@ -1,6 +1,6 @@
 # serena-dotnet — вендоренный `Serena.DotNet` с нашим инструментом диагностики
 
-Задача `179`. В `upstream/` лежат **исходники** [`d-german/serena-dotnet`](https://github.com/d-german/serena-dotnet)
+. В `upstream/` лежат **исходники** [`d-german/serena-dotnet`](https://github.com/d-german/serena-dotnet)
 (.NET-реализация Serena, `dotnet tool`); наши правки — в `patches/`. Инструмент нужен нашему контуру
 постоянно, поэтому исходники лежат в репозитории, а не подтягиваются скриптом.
 

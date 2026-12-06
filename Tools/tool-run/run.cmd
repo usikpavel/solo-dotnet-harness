@@ -1,7 +1,7 @@
 @echo off
 chcp 65001 >nul
 setlocal DisableDelayedExpansion
-rem merge может заменить этот файл, пока он работает (задача 20): дальше исполняется временная копия.
+rem merge может заменить этот файл, пока он работает: дальше исполняется временная копия.
 if "%TOOLRUN_SELF_COPY%"=="1" goto launcher
 rem Корень считаем до копирования: у копии %~dp0 — это %TEMP%.
 for %%I in ("%~dp0..\..") do set "TOOLRUN_SELF_COPY_ROOT=%%~fI"
@@ -36,7 +36,7 @@ rem Без call: аргументы не проходят повторный р�
 :launcher
 rem Запускатор собирает сам себя: exe нет — собрать; exe есть, но отстал от исходников — тоже собрать.
 rem Если пересобрать не удалось (файл занят старым процессом), запускаем существующий exe.
-rem Самосборка идёт под lock-каталогом в %TEMP% (задача 17): два одновременных запуска — задачи
+rem Самосборка идёт под lock-каталогом в %TEMP%: два одновременных запуска — задачи
 rem «Serena MCP» и «Просмотр задач» при старте студии — не собирают tool-run параллельно.
 set "PLATFORM="
 set "ROOT=%TOOLRUN_SELF_COPY_ROOT%"
@@ -44,7 +44,7 @@ if not defined ROOT for %%I in ("%~dp0..\..") do set "ROOT=%%~fI"
 set "PROJ=%ROOT%\Tools\tool-run\ToolRun\ToolRun.csproj"
 set "EXE=%ROOT%\Tools\tool-run\ToolRun\bin\Release\net10.0\tool-run.exe"
 rem Проверки запускают инструменты с TOOLRUN_NOBUILD=1: самосборка запускатора им не нужна
-rem и опасна — сборка поверх работающего tool-run ждёт занятый Tools.Common.dll (задача 186.3.6.5.1).
+rem и опасна — сборка поверх работающего tool-run ждёт занятый Tools.Common.dll.
 if "%TOOLRUN_NOBUILD%"=="1" goto run
 if exist "%EXE%" (
   "%EXE%" self-check >nul 2>&1

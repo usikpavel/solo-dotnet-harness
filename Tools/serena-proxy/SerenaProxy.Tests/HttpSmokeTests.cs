@@ -6,7 +6,7 @@ using TUnit.Core;
 namespace SerenaProxy.Tests;
 
 /// <summary>
-/// HTTP-режим прокси вместо `selftest-http.ps1` (задача 22): быстрые проверки `initialize`/сессии/
+/// HTTP-режим прокси вместо `selftest-http.ps1`: быстрые проверки `initialize`/сессии/
 /// уведомления и ошибок аргументов без инстанса; явный медленный — `tools/list` и кэш, `tools/call`,
 /// отмена через `notifications/cancelled` с ответом 202 без результата.
 /// </summary>

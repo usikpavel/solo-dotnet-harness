@@ -31,7 +31,7 @@ const state = {
   sortDir: 'asc',
   splitTree: false,
   splitStatus: false,
-  // Раскладка навигации по разделам файла: `sidebar` — списком справа (умолчание, задача 24),
+  // Раскладка навигации по разделам файла: `sidebar` — списком справа (умолчание, ),
   // `tabs` — сверху. Переключает маленькая кнопка-символ в начале панели разделов; сохранённый
   // выбор в localStorage важнее умолчания.
   sectionLayout: 'sidebar',
@@ -1481,7 +1481,7 @@ async function openFile(treeId, relativePath) {
   }
 
   // Дерево — тот же бейдж, что «WT» в строке: префикс «WT: » говорит, что это рабочее дерево,
-  // а цвет текста и рамки остаётся цветом заголовка (задача 203).
+  // а цвет текста и рамки остаётся цветом заголовка.
   const treeSpan = document.createElement('span');
   treeSpan.className = 'badge-tree crumb-tree';
   treeSpan.textContent = `WT: ${treeId}`;

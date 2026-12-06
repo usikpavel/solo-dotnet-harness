@@ -137,7 +137,7 @@ public sealed class SourceFreshnessTests
     tool.Touch("App/App.csproj", BaseTime);
     tool.Touch("App/Program.cs", BaseTime.AddMinutes(2));
     tool.Touch("App/bin/Release/net10.0/demo.exe", BaseTime);
-    // Частично упавшая сборка обновила служебный файл вывода, а exe остался старым (задача 201).
+    // Частично упавшая сборка обновила служебный файл вывода, а exe остался старым.
     tool.Touch("App/bin/Release/net10.0/demo.deps.json", BaseTime.AddMinutes(5));
 
     var report = SourceFreshness.Check(ToolProjectLocator.Locate(tool.Root), executable);
@@ -159,7 +159,7 @@ public sealed class SourceFreshnessTests
     tool.Touch("App/Program.cs", BaseTime);
     tool.Touch("App/wwwroot/app.js", BaseTime.AddMinutes(3));
     tool.Touch("App/bin/Release/net10.0/demo.exe", BaseTime.AddMinutes(1));
-    // Статика скопирована в вывод с mtime исходника, exe при этом не перелинковывался (задача 196).
+    // Статика скопирована в вывод с mtime исходника, exe при этом не перелинковывался.
     tool.Touch("App/bin/Release/net10.0/wwwroot/app.js", BaseTime.AddMinutes(3));
 
     var report = SourceFreshness.Check(ToolProjectLocator.Locate(tool.Root), executable);

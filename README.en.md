@@ -2,7 +2,7 @@
 
 [Русский](README.md) | [English](README.en.md)
 
-**A workplace for an AI coding agent, built for a solo .NET developer.**
+**A repository as a workplace for an AI coding agent, built for a solo .NET developer.**
 
 Solo .NET Harness is a package of rules, skills, C# tools and a git workflow that turns a repository
 into a predictable agent workplace. It is not a prompt collection: a task has a number and a branch,
@@ -62,10 +62,10 @@ Branches: `main` is the stable line and only receives `dev`; `dev` is developmen
 `<repo> worktrees` (the root is configurable). One task — one worktree and one branch.
 
 ```cmd
-Tools\worktree\run.cmd start 38 --slug readme-value   :: branch + worktree + task file in In Progress
+Tools\worktree\run.cmd start NNN --slug readme-value   :: branch + worktree + task file in In Progress
 Tools\worktree\run.cmd sync 38                        :: merge fresh dev into the task branch
 Tools\worktree\run.cmd status                         :: worktrees, branches, ahead/behind, Serena
-Tools\worktree\run.cmd accept 38 --done               :: after review: merge --no-ff, remove worktree, file to Done
+Tools\worktree\run.cmd accept NNN --done               :: after review: merge --no-ff, remove worktree, file to Done
 Tools\worktree\run.cmd close 38                       :: remove the worktree and branch without merging
 ```
 
@@ -153,14 +153,6 @@ not enabled in `.comate/mcp.json` by default — add a line if you want to manag
 The `code-navigation` skill explains how to search and edit code through Serena, why `root` is
 required on every call, and what to do when the client refuses.
 
-## Publication and releases
-
-| Tool / skill | What it gives you |
-|---|---|
-| `Tools/export-github` | A clean public snapshot: clone of a ref without history, manifest filter, empty `Issues/` queues, one initial commit, checks and a report. It does not push. |
-| Skill `export-github` | The export procedure: preconditions, a stop-list of personal markers, run, report check. |
-| Skill `release` | Version publication: SemVer from git tags, `dev` → `main` merge with `--no-ff`, export to `v<version>`, tag. There is no separate version file. |
-
 ## Agent skills
 
 A skill is a procedure in `Skills/<name>/SKILL.md`. Only its description and trigger enter the agent's
@@ -169,7 +161,7 @@ Comate scans only that directory.
 
 | Skill | When and what it gives you |
 |---|---|
-| `issues` | A task is mentioned by number or by "create a task", "read task 35" — find, read, create, take into work, submit to Review. |
+| `issues` | A task is mentioned by number or by "create a task", "read task NNN" — find, read, create, take into work, submit to Review. |
 | `worktree` | A task is taken into work, a branch starts, a task must be closed or accepted — create a worktree, sync `dev`, merge the branch. |
 | `build` | A build, tests or a post-edit check is needed — what to build first, which tests to run, where results go. |
 | `code-navigation` | Search and edits through Serena MCP; `root` on every call, reading a fragment, client refusal. |
@@ -177,8 +169,6 @@ Comate scans only that directory.
 | `analysis-diagnostics` | Data diverges: parser, DB or UI; lost rows, duplicates, a wrong field — find the first point of loss. |
 | `analysis-presentation` | A found problem must be explained: one-sentence conclusion, three values, first divergence, annotated fragment, then options. |
 | `ux-best-practices` | A UX review, accessibility (WCAG 2.2 AA), flows, states, UX copy or usability check is requested; findings are separated from risks and hypotheses. |
-| `export-github` | A clean public export is needed before a release or the first push. |
-| `release` | A version must be published: version from tags, merge to `main`, export `v<version>`, tag. |
 
 ## Rules, memory and context cost
 
@@ -194,7 +184,7 @@ Comate scans only that directory.
 
 Requirements: Windows 10/11, .NET 10 SDK. The harness is Windows-oriented: launchers are batch files
 and some tools rely on Windows console behavior. On Linux/macOS onboarding stops with a clear blocker —
-use a Windows VM; native Linux support is under research, task `023`.
+use a Windows VM; native Linux and macOS support is not available yet.
 
 First run — open the folder in your agent and say **"Run onboarding.md"**. The agent asks for the
 project and working language, detects the platform, creates a `main`/`dev` repository, adapts the
@@ -220,4 +210,4 @@ Internal docs are in Russian; the full index is [`Docs/README.md`](Docs/README.m
 | [Architecture tests (ArchUnitNET)](<Docs/Разработка/Архитектурные тесты (ArchUnitNET).md>) | namespace/attribute/transitive rules, baseline |
 | [Code style](<Docs/Разработка/Стиль кода.md>) | formatting, declarations, EF Core/JSON, external sources |
 | [Serena practice](<Docs/Разработка/Serena — наш стек и практика работы.md>) | MCP navigation, root, warm-up |
-| [Licenses and third-party dependencies](<Docs/Разработка/Лицензии и внешние зависимости.md>) | audit, MIT, notices |
+| [Harness principles](<Docs/Разработка/Принципы харнесса.md>) | why the rules and tools are designed this way; what to change when adapting |

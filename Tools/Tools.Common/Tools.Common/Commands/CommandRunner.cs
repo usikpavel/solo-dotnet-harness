@@ -44,7 +44,7 @@ public static class CommandRunner
         var info = Create("cmd.exe", workingDirectory);
         info.Arguments = $"/d /s /c \"\"{runCmd}\" {string.Join(' ', arguments.Select(Quote))}\"";
 
-        // проверки не собирают инструменты: пересборка на ходу ждёт 10 секунд на занятом exe (задача 214.8).
+        // проверки не собирают инструменты: пересборка на ходу ждёт 10 секунд на занятом exe.
         // Шаг build включает сборку явно — иначе в свежем дереве exe ещё нет.
         if (!build)
             info.Environment["TOOLRUN_NOBUILD"] = "1";

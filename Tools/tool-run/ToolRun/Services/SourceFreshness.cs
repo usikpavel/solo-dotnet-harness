@@ -37,7 +37,7 @@ internal static class SourceFreshness
     // поэтому свежесть — по exe и скопированным файлам статики. Служебные файлы вывода
     // (`deps.json`, `.runtimeconfig.json`) в оценке не участвуют: частично упавшая сборка их
     // обновляет, а exe и DLL ссылок остаются старыми — такой вывод нельзя считать свежим
-    // (задача 201).
+    //.
     var outputTime = NewestOutputTime(
       Path.GetDirectoryName(executable)!,
       executableTime,
@@ -81,7 +81,7 @@ internal static class SourceFreshness
         yield return new SourceFile(file, isStatic, current.Directory);
       }
 
-      // объявленные Content/None с CopyToOutputDirectory: их правка тоже требует пересборки (задача 207)
+      // объявленные Content/None с CopyToOutputDirectory: их правка тоже требует пересборки
       foreach (var content in current.ContentFiles)
         if (File.Exists(content))
           yield return new SourceFile(content, true, current.Directory);
@@ -94,7 +94,7 @@ internal static class SourceFreshness
   /// <summary>
   /// Самый новый файл вывода, который зависит от исходников: exe и копии статики проекта. Остальные
   /// файлы вывода (`deps.json`, `.runtimeconfig.json`) не учитываются: их обновляет и частично упавшая
-  /// сборка, из-за чего старый exe со старыми DLL выглядел свежим (задача 201).
+  /// сборка, из-за чего старый exe со старыми DLL выглядел свежим.
   /// </summary>
   static DateTime NewestOutputTime(
     string directory,

@@ -12,7 +12,7 @@ public sealed record SerenaRun(bool Available, int ExitCode, string StdOut, stri
 
 /// <summary>
 /// Вызовы CLI прокси (`status --json`, `prune`). Таблицу `status` не разбираем: путь инстанса —
-/// последняя колонка, и её разбор ломается на пробелах. Прокси — владелец инстансов (задача 152).
+/// последняя колонка, и её разбор ломается на пробелах. Прокси — владелец инстансов.
 /// </summary>
 public sealed class SerenaClient(string proxyLauncher)
 {

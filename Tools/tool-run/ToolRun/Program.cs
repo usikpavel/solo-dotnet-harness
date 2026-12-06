@@ -130,7 +130,7 @@ static IReadOnlyList<ToolProject> DependencyClosure(ToolProject project)
 }
 
 // Сборка упала на занятом exe (MSB3026/MSB3027): работаем существующим бинарником, как `run.cmd`,
-// но предупреждаем явно — версия может быть старой (задача 211, решение A).
+// но предупреждаем явно — версия может быть старой (, решение A).
 static bool FallBackToExisting(BuildOutcome outcome, string? executable, string assemblyName)
 {
   if (!outcome.LockedFiles || executable is null)

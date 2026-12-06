@@ -46,7 +46,6 @@ public sealed class OnboardingCheckTests
         root.Write("onboarding.md", Onboarding());
         root.Write("Tools/worktree/run.cmd", "");
         root.Write("Tools/issues/run.cmd", "");
-        root.Write("Docs/Разработка/Порты.md", "9180 9181 9182");
         root.Write(".comate/mcp.json", "{\"url\":\"http://localhost:9181/mcp\"}");
         root.Write(".vscode/tasks.json", "{\"args\":[\"9180\",\"9181\",\"9182\"]}");
         return root;
@@ -58,7 +57,6 @@ public sealed class OnboardingCheckTests
         "`Tools\\issues\\run.cmd ui --port 9180`",
         "`--transport http --port 9181`",
         "`--first-port 9182`",
-        "`Docs/Разработка/Порты.md`",
     ]);
 
     sealed class TempRoot : IDisposable

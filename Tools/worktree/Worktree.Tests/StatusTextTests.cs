@@ -16,7 +16,7 @@ public sealed class StatusTextTests
         await Assert.That(text).Contains(@"path: D:\repo worktrees\235-tools-silent-output");
         await Assert.That(text).Contains("ahead: 2  behind: 0  changes: 1");
         await Assert.That(text).Contains("summary: total 1, can-close 0, in-work 1");
-        await Assert.That(text).Contains("  warning: дерево задачи 181 отстало");
+        await Assert.That(text).Contains("  warning: дерево  отстало");
         await Assert.That(text).Contains("  orphan: port 9125, pid 42");
     }
 
@@ -104,6 +104,6 @@ public sealed class StatusTextTests
             [new SerenaInstance(9125, 42, 30, true, @"D:\repo worktrees\186-dead")],
             SerenaAvailable: true,
             SerenaError: null,
-            Warnings: ["дерево задачи 181 отстало от dev на 7 коммит(ов) — влейте свежий"]);
+            Warnings: ["дерево  отстало от dev на 7 коммит(ов) — влейте свежий"]);
     }
 }
