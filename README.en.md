@@ -14,10 +14,15 @@ Requirements: Windows 10/11, .NET 10 SDK. The harness is Windows-oriented: launc
 and some tools rely on Windows console behavior. On Linux/macOS onboarding stops with a clear blocker —
 use a Windows VM; native Linux and macOS support is not available yet.
 
-First run — open the folder in your agent and say **"Run onboarding.md"**. The agent asks for the
-project and working language, detects the platform, creates a `main`/`dev` repository, adapts the
-harness, checks the tools and creates the first task. The procedure is [`onboarding.md`](onboarding.md);
-the rulebook is [`AGENTS.md`](AGENTS.md).
+**First run.** Open the folder in your agent and say:
+
+```text
+Run onboarding.md
+```
+
+The agent asks for the project and working language, detects the platform, creates a `main`/`dev`
+repository, adapts the harness, checks the tools and creates the first task. The procedure is
+[`onboarding.md`](onboarding.md); the rulebook is [`AGENTS.md`](AGENTS.md).
 
 Verify that everything works:
 
