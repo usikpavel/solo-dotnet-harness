@@ -4,7 +4,7 @@ namespace Worktree.Tests;
 
 /// <summary>
 /// Временный git-репозиторий для тестов: ветка main, один коммит, рабочее дерево — в соседнем
-/// каталоге «&lt;репозиторий&gt; worktrees» (так инструмент вычисляет корень по умолчанию).
+/// каталоге «.&lt;репозиторий&gt; worktrees» (так инструмент вычисляет корень по умолчанию).
 /// </summary>
 internal sealed class TempGitRepo : IDisposable
 {
@@ -15,7 +15,9 @@ internal sealed class TempGitRepo : IDisposable
     public TempGitRepo()
     {
         Root = Path.Combine(Path.GetTempPath(), "worktree-tests", Guid.NewGuid().ToString("N"));
-        WorktreesRoot = Root + " worktrees";
+        WorktreesRoot = Path.Combine(
+            Path.GetDirectoryName(Root)!,
+            "." + Path.GetFileName(Root) + " worktrees");
         Directory.CreateDirectory(Root);
         Directory.CreateDirectory(WorktreesRoot);
 

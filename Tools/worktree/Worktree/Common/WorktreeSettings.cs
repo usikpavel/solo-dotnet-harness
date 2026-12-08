@@ -4,7 +4,7 @@ namespace Worktree.Common;
 
 /// <summary>
 /// Настройки инструмента: appsettings.json рядом с exe, аргументы командной строки их переопределяют.
-/// Пустой <see cref="WorktreesRoot"/> означает «соседний каталог &lt;репозиторий&gt; worktrees».
+/// Пустой <see cref="WorktreesRoot"/> означает «соседний каталог .&lt;репозиторий&gt; worktrees».
 /// </summary>
 public sealed record WorktreeSettings
 {
@@ -99,8 +99,8 @@ public sealed record WorktreeSettings
     }
 
     /// <summary>
-    /// Корень рабочих деревьев по умолчанию — соседний каталог «&lt;имя репозитория&gt; worktrees»:
-    /// <repo> → <repo> worktrees. Путь не хардкодим: он следует за
+    /// Корень рабочих деревьев по умолчанию — соседний каталог «.&lt;имя репозитория&gt; worktrees»:
+    /// <repo> → .<repo> worktrees. Путь не хардкодим: он следует за
     /// расположением репозитория. Конкретный проект переопределяет корень в `appsettings.json`.
     /// </summary>
     public static string DefaultWorktreesRoot(string defaultTreePath)
@@ -109,6 +109,6 @@ public sealed record WorktreeSettings
         var parent = Path.GetDirectoryName(path)
             ?? throw new DirectoryNotFoundException($"не удалось определить родительский каталог для {path}");
 
-        return Path.Combine(parent, Path.GetFileName(path) + " worktrees");
+        return Path.Combine(parent, "." + Path.GetFileName(path) + " worktrees");
     }
 }

@@ -85,8 +85,8 @@ Windows, не запускай `.cmd` и не притворяйся, что с�
 - `Temp/*` — временные файлы;
 - локальные секреты (`appsettings.Local.json`, `.env`) — их в копии быть не должно.
 
-`Issues/` — задачи самого харнесса, в копии они не нужны. Проверь, что во всех очередях (`Backlog`,
-`In Progress`, `Review`, `Declined`, `Done`) нет файлов задач и подкаталогов задач, а в каждой очереди
+`Issues/` — задачи самого харнесса, в копии они не нужны. Проверь, что во всех очередях (`Immediately`,
+`Backlog`, `In Progress`, `Review`, `Delayed`, `Declined`, `Done`) нет файлов задач и подкаталогов задач, а в каждой очереди
 лежит пустой `.gitkeep`: git не хранит пустые каталоги, без маркера пользователь не увидит структуру
 очередей. Маркер именно `.gitkeep`, а не `.md`: `issues` читает `*.md` в очередях и показал бы такой
 файл как задачу. `Issues/COUNTER.md` должен быть равен 0 (в экспорте так и есть; иначе обнули
@@ -186,8 +186,8 @@ Tools\serena-proxy\run.cmd --transport http --port 9181 --first-port 9182 --root
 Прокси ставится глобальным .NET-тулом, а не собирается из харнесса:
 
 ```powershell
-dotnet tool install -g SerenaMcpProxy --prerelease
-dotnet tool update -g SerenaMcpProxy --prerelease
+dotnet tool install -g SerenaMcpProxy
+dotnet tool update -g SerenaMcpProxy
 ```
 
 `root` обязателен в каждом `tools/call` и служит ключом инстанса. Обёртка — `Tools\serena-proxy\run.cmd`,
@@ -253,7 +253,7 @@ git config user.email "<почта>"
 приходит битой.
 
 ```cmd
-git add .comate Docs Issues Skills Tools AGENTS.md MEMORY.md README.md onboarding.md .editorconfig .gitattributes .gitignore
+git add .comate .vscode Docs Examples Issues Skills "Source Code" Tools AGENTS.md MEMORY.md README*.md harness.json onboarding.md .editorconfig .gitattributes .gitignore
 git commit -F Temp\commit-message.txt
 git branch dev
 git switch dev

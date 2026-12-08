@@ -3,7 +3,7 @@
 [![version](https://img.shields.io/github/v/release/usikpavel/solo-dotnet-harness?style=for-the-badge)](https://github.com/usikpavel/solo-dotnet-harness/releases)
 ![OS](https://img.shields.io/badge/OS-Windows%2010%2F11-blue?style=for-the-badge)
 [![license](https://img.shields.io/badge/license-MIT-green?style=for-the-badge)](LICENSE)
-[![serena-mcp-proxy](https://img.shields.io/badge/serena--mcp--proxy-0.1.0--preview.1-blue?style=for-the-badge)](https://github.com/usikpavel/serena-mcp-proxy)
+[![serena-mcp-proxy](https://img.shields.io/badge/serena--mcp--proxy-0.1.3-blue?style=for-the-badge)](https://github.com/usikpavel/serena-mcp-proxy)
 
 [Русский](README.md) | [English](README.en.md)
 
@@ -89,7 +89,7 @@ Solo .NET Harness закрывает именно этот слой:
 
 Ветки: `main` — стабильная линия, только вливание `dev`; `dev` — разработка; задача — ветка
 `issue/{NNN}-{slug}` от `dev`. Под каждую задачу создаётся отдельное рабочее дерево **вне репозитория**,
-в каталоге `<repo> worktrees` (корень настраивается). Одна задача — одно дерево и одна ветка.
+в каталоге `.<repo> worktrees` (корень настраивается). Одна задача — одно дерево и одна ветка.
 
 ```cmd
 Tools\worktree\run.cmd start NNN --slug readme-value   :: ветка + дерево + файл задачи в In Progress
@@ -170,8 +170,9 @@ Tools\fetch-source\run.cmd http://127.0.0.1:8099/shift_jis.html -o Temp\shift_ji
 - **`serena`** — `.comate/mcp.json`, transport `streamableHttp`, `http://localhost:9181/mcp`. Это
   `Tools/serena-proxy` — тонкая обёртка над глобальным пакетом `SerenaMcpProxy`: пул инстансов Serena
   по корню (`root`), прогрев, `GET /health` и инструмент `serena_health`, команды `status`, `ensure`,
-  `stop`, `prune`. Один прокси обслуживает много проектов; `root` обязателен в каждом вызове.
-  Установка: `dotnet tool install -g SerenaMcpProxy --prerelease`. Бэкенд Serena.DotNet 0.7.2
+  `stop`, `prune`. Один прокси обслуживает много корней (`root`), включая рабочие деревья задачи;
+  у каждого проекта свой порт. `root` обязателен в каждом вызове.
+  Установка: `dotnet tool install -g SerenaMcpProxy`. Бэкенд Serena.DotNet 0.7.2
   встроен в пакет, исходников в харнессе нет. Репозиторий прокси —
   [usikpavel/serena-mcp-proxy](https://github.com/usikpavel/serena-mcp-proxy).
 
@@ -195,11 +196,20 @@ Tools\fetch-source\run.cmd http://127.0.0.1:8099/shift_jis.html -o Temp\shift_ji
 | `issues` | Задача упомянута номером или словами «заведи задачу», «прочитай задачу NNN» — найти, прочитать, завести, взять в работу, сдать в Review. |
 | `worktree` | Задача берётся в работу, начинается ветка, нужно закрыть или принять задачу — создать дерево, синхронизировать `dev`, влить ветку. |
 | `build` | Нужна сборка, тесты или проверка после правки — что собирать сначала, какие тесты гонять, куда пишутся результаты. |
+| `harness-update` | Нужно поставить или обновить копию харнесса в проекте — `plan` покажет изменения, `apply` применит; файлы проекта не перезаписываются. |
+| `bb` | Работа идёт в bb, нужен поток по задаче, проект или провайдер — поток в существующем worktree задачи, завершение через `issues review` и `worktree accept`. |
 | `code-navigation` | Поиск и правки по коду через Serena MCP; `root` в каждом вызове, чтение фрагмента, отказ клиента. |
 | `subagent-review-loop` | Нужен выделенный субагент-ревьюер: критический разбор кода, плана или исправлений и итеративный диалог до явного одобрения. |
 | `analysis-diagnostics` | Есть расхождение в данных: парсер, БД или UI; пропавшие строки, дубли, неверное поле — найти первое место потери. |
 | `analysis-presentation` | Нужно объяснить найденную проблему: вывод одной фразой, три значения, первое расхождение, аннотированный фрагмент, только потом варианты. |
 | `ux-best-practices` | Просят проверить UX, доступность (WCAG 2.2 AA), потоки, состояния, UX-тексты или usability; находки отделяются от рисков и гипотез. |
+
+## Обновление копии харнесса
+
+`Tools/harness-update` ставит и обновляет копию харнесса в проекте: `plan` показывает добавления,
+обновления и удаления, `apply` применяет их. Источник — zip-архив GitHub Release или каталог
+публичного экспорта. Инструменты и настройки проекта, которых нет в снимке, не трогаются; коммит
+делает автор.
 
 ## Правила, память и цена контекста
 
@@ -227,7 +237,7 @@ Tools\fetch-source\run.cmd http://127.0.0.1:8099/shift_jis.html -o Temp\shift_ji
 
 ## Статус
 
-Статус: шаблон v0.1 (до 1.0). Основной README — русский; английская версия —
+Статус: pre-1.0. Основной README — русский; английская версия —
 [`README.en.md`](README.en.md). Лицензия — MIT, ниже.
 
 ## Лицензия
@@ -244,8 +254,7 @@ MIT — см. [LICENSE](LICENSE). Сторонние пакеты и инстр�
 Зависимости пакета `SerenaMcpProxy` (включая `Serena.DotNet` 0.7.2) перечислены в его
 `THIRD-PARTY-NOTICES.md`.
 
-AGPL-зависимость `iText` удалена вместе с `Tools/xlsx-pdf-inspect`; она остаётся
-только в проектах, где этот инструмент ещё нужен.
+AGPL-компонентов в репозитории нет.
 
 ## Имя
 

@@ -57,7 +57,7 @@ harness assumes one owner and one active agent loop; contributors can join separ
 Главный solution продукта задан в `harness.json` (поле `solution`); каталог solution — корень кода.
 По умолчанию — `Source Code/Source Code.slnx`, корень — `Source Code/`. Проекты — в каталоге solution.
 
-Рабочие деревья задач — **вне репозитория**: каталог `.<project> worktrees` на одном уровне с каталогом проекта; дерево задачи — `<NNN>-<slug>` внутри. Корень задаётся в `Tools/worktree` через `--worktrees-root` или `appsettings.Local.json` (не в git); шаблон `appsettings.json` хранит только `BaseBranch`, значение по умолчанию — `<repo> worktrees`.
+Рабочие деревья задач — **вне репозитория**: каталог `.<project> worktrees` на одном уровне с каталогом проекта; дерево задачи — `<NNN>-<slug>` внутри. Корень задаётся в `Tools/worktree` через `--worktrees-root` или `appsettings.Local.json` (не в git); шаблон `appsettings.json` хранит только `BaseBranch`, значение по умолчанию — `.<repo> worktrees`.
 
 ## Code Style & Conventions
 

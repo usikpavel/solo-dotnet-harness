@@ -50,7 +50,7 @@ README читают сверху вниз. Если команда, ограни
 Пример подраздела: заголовок `### dnx (разово)`, под ним блок кода:
 
 ```bash
-dnx SerenaMcpProxy@0.1.0-preview.1 --yes
+dnx SerenaMcpProxy@0.1.3 --yes
 ```
 
 Установка не нужна. Версия фиксируется в команде или в конфиге MCP-клиента.
@@ -67,8 +67,8 @@ dnx SerenaMcpProxy@0.1.0-preview.1 --yes
 
 **Не смешивать режимы в одном блоке.** Если у команд разные условия, это разные подразделы.
 
-**Не прятать версию.** В командах установки версия указана явно: `@0.1.0-preview.1` или
-`--version 0.1.0-preview.1`.
+**Не прятать версию.** В командах установки версия указана явно: `@0.1.3` или
+`--version 0.1.3`.
 
 **Не повторять конфиг клиента для каждого режима.** Один пример с `dnx` и одна строка: с глобальным
 тулом `command` — `serena-mcp-proxy`, с локальным — `dotnet` и `args: ["tool", "run", "serena-mcp-proxy"]`.
@@ -79,7 +79,7 @@ dnx SerenaMcpProxy@0.1.0-preview.1 --yes
 
 ```bash
 dotnet new tool-manifest # один раз на репозиторий
-dotnet tool install SerenaMcpProxy --version 0.1.0-preview.1
+dotnet tool install SerenaMcpProxy --version 0.1.3
 dotnet tool restore # после клона
 ```
 
@@ -131,7 +131,7 @@ NuGet (если пакет есть), имя и версия встроенно�
 
 Синтаксис статической плашки — `/badge/<label>-<message>-<color>`: пробел — `_` или `%20`,
 дефис — `--`, подчёркивание — `__`; `/` и `|` кодируются как `%2F` и `%7C`. Пример:
-`serena--mcp--proxy-0.1.0--preview.1` даёт «serena-mcp-proxy | 0.1.0-preview.1».
+`serena--mcp--proxy-0.1.3` даёт «serena-mcp-proxy | 0.1.3».
 
 ## 7. Связанные репозитории
 

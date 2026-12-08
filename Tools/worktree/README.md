@@ -22,7 +22,7 @@ Tools\worktree\run.cmd path 188
 Tools\worktree\run.cmd path 188 --json
 ```
 
-Путь рабочего дерева по умолчанию — соседний каталог `<репозиторий> worktrees`. Машино-специфичный
+Путь рабочего дерева по умолчанию — соседний каталог `.<репозиторий> worktrees`. Машино-специфичный
 корень задаётся в `appsettings.Local.json` (не в git) и переопределяет `WorktreesRoot` из шаблонного
 `appsettings.json`; `--worktrees-root` сильнее обоих.
 
@@ -30,11 +30,35 @@ Tools\worktree\run.cmd path 188 --json
 
 `appsettings.json` — шаблон: пустой `WorktreesRoot` и `BaseBranch`. Машино-специфичный корень деревьев
 хранится в `appsettings.Local.json` рядом с exe; файл не в git и переопределяет только непустые поля.
-Порядок: `--worktrees-root` → `appsettings.Local.json` → `appsettings.json` → default `<repo> worktrees`.
+Порядок: `--worktrees-root` → `appsettings.Local.json` → `appsettings.json` → default `.<repo> worktrees`.
 
 Из рабочего дерева задачи `appsettings.Local.json` дополнительно ищется рядом с exe основного дерева
 по тому же относительному пути (каталог сборки): машино-специфичный корень действует во всех деревьях,
 и `worktree status` не считает деревья задачи чужими. Свой файл дерева задачи приоритетнее общего.
+
+## Переезд корня деревьев
+
+Default сменился с `<репозиторий> worktrees` на `.<репозиторий> worktrees`. В проекте, где деревья
+уже лежат в старом каталоге, после обновления харнесса `worktree status` покажет их как `foreign`.
+Сделайте одно из двух.
+
+**Оставить старый корень.** Создайте `appsettings.Local.json` рядом с exe (каталог
+`Tools/worktree/Worktree/bin/Release/net10.0`) и укажите старый корень:
+
+```json
+{
+  "WorktreesRoot": "D:/work/<проект> worktrees"
+}
+```
+
+Файл не в git. Новые деревья будут создаваться в старом корне.
+
+**Переселить деревья.** Для каждого дерева:
+
+1. погасить Serena: `Tools\serena-proxy\run.cmd stop "<старый корень>\<NNN>-<slug>"`;
+2. создать новый корень, если его нет;
+3. `git worktree move "<старый корень>\<NNN>-<slug>" "<новый корень>\<NNN>-<slug>"`;
+4. проверить: `Tools\worktree\run.cmd status` — деревьев `foreign` быть не должно.
 
 ## Команды
 

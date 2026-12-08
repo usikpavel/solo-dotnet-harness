@@ -4,7 +4,7 @@ rem serena-proxy: обёртка над глобальным SerenaMcpProxy (с�
 setlocal
 where serena-mcp-proxy >nul 2>nul
 if errorlevel 1 (
-  echo serena-mcp-proxy is not installed. Run: dotnet tool install -g SerenaMcpProxy --prerelease
+  echo serena-mcp-proxy is not installed. Run: dotnet tool install -g SerenaMcpProxy
   call exit /b 1
 )
 serena-mcp-proxy %* & call exit /b %%ERRORLEVEL%%

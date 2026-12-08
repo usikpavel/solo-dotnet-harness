@@ -177,6 +177,24 @@ public sealed class WorktreeSettingsTests
         }
     }
 
+    [Test]
+    public async Task Default_root_is_dotted_sibling_of_repo()
+    {
+        var parent = Directory.CreateTempSubdirectory("worktree-settings-").FullName;
+        try
+        {
+            var repo = Path.Combine(parent, "repo");
+
+            var root = WorktreeSettings.DefaultWorktreesRoot(repo);
+
+            await Assert.That(root).IsEqualTo(Path.Combine(parent, ".repo worktrees"));
+        }
+        finally
+        {
+            Directory.Delete(parent, recursive: true);
+        }
+    }
+
     static void Write(string directory, string name, string json)
     {
         Directory.CreateDirectory(directory);

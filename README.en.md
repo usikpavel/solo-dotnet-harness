@@ -3,7 +3,7 @@
 [![version](https://img.shields.io/github/v/release/usikpavel/solo-dotnet-harness?style=for-the-badge)](https://github.com/usikpavel/solo-dotnet-harness/releases)
 ![OS](https://img.shields.io/badge/OS-Windows%2010%2F11-blue?style=for-the-badge)
 [![license](https://img.shields.io/badge/license-MIT-green?style=for-the-badge)](LICENSE)
-[![serena-mcp-proxy](https://img.shields.io/badge/serena--mcp--proxy-0.1.0--preview.1-blue?style=for-the-badge)](https://github.com/usikpavel/serena-mcp-proxy)
+[![serena-mcp-proxy](https://img.shields.io/badge/serena--mcp--proxy-0.1.3-blue?style=for-the-badge)](https://github.com/usikpavel/serena-mcp-proxy)
 
 [Русский](README.md) | [English](README.en.md)
 
@@ -87,7 +87,7 @@ from any worktree; submitting for review is a command with an exit code, not an 
 
 Branches: `main` is the stable line and only receives `dev`; `dev` is development; a task is a branch
 `issue/{NNN}-{slug}` from `dev`. Every task gets its own worktree **outside the repository**, in
-`<repo> worktrees` (the root is configurable). One task — one worktree and one branch.
+`.<repo> worktrees` (the root is configurable). One task — one worktree and one branch.
 
 ```cmd
 Tools\worktree\run.cmd start NNN --slug readme-value   :: branch + worktree + task file in In Progress
@@ -169,8 +169,9 @@ The package ships with a preconfigured MCP server:
 - **`serena`** — `.comate/mcp.json`, `streamableHttp` transport, `http://localhost:9181/mcp`. It is
   `Tools/serena-proxy`, a thin wrapper around the global `SerenaMcpProxy` package: a pool of Serena
   instances per root, warm-up, `GET /health` and the `serena_health` tool, plus `status`, `ensure`,
-  `stop`, `prune`. One proxy serves many projects; `root` is required in every call.
-  Install: `dotnet tool install -g SerenaMcpProxy --prerelease`. The Serena.DotNet 0.7.2 backend is
+  `stop`, `prune`. One proxy serves many roots, including task worktrees; each project has its own
+  port. `root` is required in every call.
+  Install: `dotnet tool install -g SerenaMcpProxy`. The Serena.DotNet 0.7.2 backend is
   embedded in the package; the harness does not vendor its sources. The proxy lives in its own
   repository: [usikpavel/serena-mcp-proxy](https://github.com/usikpavel/serena-mcp-proxy).
 
@@ -193,11 +194,19 @@ Comate scans only that directory.
 | `issues` | A task is mentioned by number or by "create a task", "read task NNN" — find, read, create, take into work, submit to Review. |
 | `worktree` | A task is taken into work, a branch starts, a task must be closed or accepted — create a worktree, sync `dev`, merge the branch. |
 | `build` | A build, tests or a post-edit check is needed — what to build first, which tests to run, where results go. |
+| `harness-update` | A harness copy must be installed or updated in a project — `plan` shows changes, `apply` performs them; project files are not overwritten. |
+| `bb` | Work runs in bb, a task thread, project or provider is needed — the thread lives in the existing task worktree; finish through `issues review` and `worktree accept`. |
 | `code-navigation` | Search and edits through Serena MCP; `root` on every call, reading a fragment, client refusal. |
 | `subagent-review-loop` | A dedicated reviewer subagent is needed: critical review of code, a plan or a fix, with an iterative dialogue until explicit approval. |
 | `analysis-diagnostics` | Data diverges: parser, DB or UI; lost rows, duplicates, a wrong field — find the first point of loss. |
 | `analysis-presentation` | A found problem must be explained: one-sentence conclusion, three values, first divergence, annotated fragment, then options. |
 | `ux-best-practices` | A UX review, accessibility (WCAG 2.2 AA), flows, states, UX copy or usability check is requested; findings are separated from risks and hypotheses. |
+
+## Updating a harness copy
+
+`Tools/harness-update` installs and updates a project's harness copy: `plan` shows additions, updates and
+deletions, `apply` performs them. The source is a GitHub Release zip or a public export directory. Project
+files that are not part of the snapshot are left alone; the author commits the result.
 
 ## Rules, memory and context cost
 
@@ -225,7 +234,7 @@ Internal docs are in Russian; the full index is [`Docs/README.md`](Docs/README.m
 
 ## Status
 
-Status: v0.1 template (pre-1.0). Russian is the default README; this is the English version.
+Status: pre-1.0. Russian is the default README; this is the English version.
 License — MIT, see below.
 
 ## License
@@ -242,8 +251,7 @@ One component needs a note:
 The dependencies of the `SerenaMcpProxy` package (including Serena.DotNet 0.7.2) are listed in its
 own `THIRD-PARTY-NOTICES.md`.
 
-The AGPL `iText` dependency was removed together with `Tools/xlsx-pdf-inspect`; it stays
-only in projects that still need that tool.
+There are no AGPL components in this repository.
 
 ## Name
 

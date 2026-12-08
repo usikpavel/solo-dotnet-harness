@@ -60,6 +60,16 @@ Tools\harness-update\run.cmd apply --source "<снимок>" --project "<кат�
 Старые исходники `Tools/serena-proxy` удаляются обычным обновлением: в снимке остаются только
 `run.cmd` и `README.md`.
 
+## Корень деревьев после обновления
+
+`Tools/worktree` по умолчанию использует `.<репозиторий> worktrees`. Если в проекте деревья лежат
+в старом `<репозиторий> worktrees`, после `apply` они станут `foreign`: новые деревья уйдут в новый
+корень, старые не найдутся. Обновитель деревья не переносит.
+
+Два пути — оставить старый корень через `WorktreesRoot` в `appsettings.Local.json` или переселить
+деревья командой `git worktree move` — описаны в [`../worktree/README.md`](../worktree/README.md),
+раздел «Переезд корня деревьев».
+
 ## Состояние
 
 После `apply` пишется `.solodotnetharness/installed.json`: источник (каталог или архив), коммит

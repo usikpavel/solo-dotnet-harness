@@ -477,7 +477,7 @@ static Option<string> BaseOption(WorktreeSettings settings) => new("--base", "-b
 
 static Option<string?> WorktreesRootOption() => new("--worktrees-root")
 {
-    Description = "Корень рабочих деревьев (по умолчанию — соседний каталог «<репозиторий> worktrees»).",
+    Description = "Корень рабочих деревьев (по умолчанию — соседний каталог «.<репозиторий> worktrees»).",
 };
 
 static Option<bool> JsonOption() => new("--json") { Description = "Вывести JSON." };

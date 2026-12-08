@@ -6,8 +6,8 @@
 ## Установка и обновление
 
 ```powershell
-dotnet tool install -g SerenaMcpProxy --prerelease
-dotnet tool update -g SerenaMcpProxy --prerelease
+dotnet tool install -g SerenaMcpProxy
+dotnet tool update -g SerenaMcpProxy
 serena-mcp-proxy --version
 ```
 
