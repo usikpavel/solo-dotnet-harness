@@ -1,9 +1,11 @@
+![Solo .NET Harness](Brand/logo3_horizontal_banner.jpg)
+
 # Solo .NET Harness
 
-[![version](https://img.shields.io/github/v/release/usikpavel/solo-dotnet-harness?style=for-the-badge)](https://github.com/usikpavel/solo-dotnet-harness/releases)
-![OS](https://img.shields.io/badge/OS-Windows%2010%2F11-blue?style=for-the-badge)
-[![license](https://img.shields.io/badge/license-MIT-green?style=for-the-badge)](LICENSE)
-[![serena-mcp-proxy](https://img.shields.io/badge/serena--mcp--proxy-0.1.3-blue?style=for-the-badge)](https://github.com/usikpavel/serena-mcp-proxy)
+[![version](https://img.shields.io/github/v/release/usikpavel/solo-dotnet-harness?label=version&color=blue)](https://github.com/usikpavel/solo-dotnet-harness/releases)
+![OS](https://img.shields.io/badge/OS-Windows%2010%2F11-lightgrey)
+[![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![serena-mcp-proxy](https://img.shields.io/badge/serena--mcp--proxy-0.1.3-blueviolet)](https://github.com/usikpavel/serena-mcp-proxy)
 
 [Русский](README.md) | [English](README.en.md)
 
