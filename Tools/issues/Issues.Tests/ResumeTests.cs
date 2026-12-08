@@ -64,11 +64,11 @@ public sealed class ResumeTests
     {
         using var repo = CreateRepo();
         var worktree = AddWorktreeCopy(repo);
-        AddCommit(repo, worktree, "работа 1 ");
+        AddCommit(repo, worktree, "работа 1");
         AddCommit(repo, worktree, "посторонний коммит");
         for (var index = 2; index <= 7; index++)
         {
-            AddCommit(repo, worktree, $"работа {index} ");
+            AddCommit(repo, worktree, $"работа {index}");
         }
 
         var passport = Passport(repo);
@@ -84,7 +84,7 @@ public sealed class ResumeTests
     {
         using var repo = CreateRepo();
         var worktree = AddWorktreeCopy(repo);
-        AddCommit(repo, worktree, "работа ");
+        AddCommit(repo, worktree, "работа");
         repo.Write("Issues/Backlog/101. Feat - dev only.md", "# 101\n");
         repo.Commit("dev only");
 
@@ -120,7 +120,7 @@ public sealed class ResumeTests
         using var repo = CreateRepo();
         var worktree = AddWorktreeCopy(repo);
         File.WriteAllText(Path.Combine(worktree, "file.txt"), "текст\n");
-        repo.CommitIn(worktree, "файл ");
+        repo.CommitIn(worktree, "файл");
 
         var passport = Passport(repo);
         var full = Passport(repo, full: true);

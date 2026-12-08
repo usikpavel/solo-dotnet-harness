@@ -39,8 +39,6 @@ public static class ToolsCheck
     static IEnumerable<string> ProjectFiles(string toolsRoot)
         => Directory.EnumerateFiles(toolsRoot, "*.csproj", SearchOption.AllDirectories)
             .Where(file => !IsTestProject(file))
-            .Where(file => !IsUnder(file, Path.Combine(toolsRoot, "serena-dotnet")))
-            .Where(file => !IsUnder(file, Path.Combine(toolsRoot, "serena-proxy")))
             // Сам запускатор пересобирается только вручную: его exe занят текущим прогоном.
             .Where(file => !IsUnder(file, Path.Combine(toolsRoot, "tool-run")))
             // Себя `check` не пересобирает: его exe занят текущим прогоном.

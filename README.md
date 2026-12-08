@@ -1,5 +1,10 @@
 # Solo .NET Harness
 
+[![version](https://img.shields.io/github/v/release/usikpavel/solo-dotnet-harness?style=for-the-badge)](https://github.com/usikpavel/solo-dotnet-harness/releases)
+![OS](https://img.shields.io/badge/OS-Windows%2010%2F11-blue?style=for-the-badge)
+[![license](https://img.shields.io/badge/license-MIT-green?style=for-the-badge)](LICENSE)
+[![serena-mcp-proxy](https://img.shields.io/badge/serena--mcp--proxy-0.1.0--preview.1-blue?style=for-the-badge)](https://github.com/usikpavel/serena-mcp-proxy)
+
 [Русский](README.md) | [English](README.en.md)
 
 **Репозиторий как рабочее место AI-агента для соло .NET-разработчика.**
@@ -163,11 +168,12 @@ Tools\fetch-source\run.cmd http://127.0.0.1:8099/shift_jis.html -o Temp\shift_ji
 В комплекте уже настроен MCP-сервер:
 
 - **`serena`** — `.comate/mcp.json`, transport `streamableHttp`, `http://localhost:9181/mcp`. Это
-  `Tools/serena-proxy`: пул инстансов Serena по корню (`root`), прогрев, `GET /health` и инструмент
-  `serena_health`, команды `status`, `ensure`, `stop`, `prune`. Один инстанс на корень — можно
-  работать в нескольких деревьях, не смешивая проекты.
-- **`Tools/serena-dotnet`** — вендорный клон Serena.DotNet, бэкенд прокси с Roslyn LS для C#;
-  обновление `upstream/` — ручная утилита `UpdateUpstream`.
+  `Tools/serena-proxy` — тонкая обёртка над глобальным пакетом `SerenaMcpProxy`: пул инстансов Serena
+  по корню (`root`), прогрев, `GET /health` и инструмент `serena_health`, команды `status`, `ensure`,
+  `stop`, `prune`. Один прокси обслуживает много проектов; `root` обязателен в каждом вызове.
+  Установка: `dotnet tool install -g SerenaMcpProxy --prerelease`. Бэкенд Serena.DotNet 0.7.2
+  встроен в пакет, исходников в харнессе нет. Репозиторий прокси —
+  [usikpavel/serena-mcp-proxy](https://github.com/usikpavel/serena-mcp-proxy).
 
 Второй сервер — `Tools/issues`: `run.cmd mcp` поднимает stdio MCP-сервер `project` с `issues_*` и
 `project_*` (`status`, `worktree_status`, `check`, `build`, `test`). Он видит задачи всех деревьев и
@@ -218,3 +224,35 @@ Tools\fetch-source\run.cmd http://127.0.0.1:8099/shift_jis.html -o Temp\shift_ji
 | [Стиль кода](<Docs/Разработка/Стиль кода.md>) | форматирование, объявления, EF Core/JSON, внешние источники |
 | [Serena — наш стек и практика работы](<Docs/Разработка/Serena — наш стек и практика работы.md>) | MCP-навигация, root, прогрев |
 | [Принципы харнесса](<Docs/Разработка/Принципы харнесса.md>) | почему правила и инструменты такие, что менять при адаптации |
+
+## Статус
+
+Статус: шаблон v0.1 (до 1.0). Основной README — русский; английская версия —
+[`README.en.md`](README.en.md). Лицензия — MIT, ниже.
+
+## Лицензия
+
+MIT — см. [LICENSE](LICENSE). Сторонние пакеты и инструменты — в
+[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
+Один компонент требует пояснения:
+
+- `Tools/fetch-source` использует `UTF.Unknown` под MPL-1.1: это слабый копилефт — обязательства
+  касаются только файлов самой библиотеки, она используется без изменений. Уведомление и ссылка на
+  исходники — в [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
+Зависимости пакета `SerenaMcpProxy` (включая `Serena.DotNet` 0.7.2) перечислены в его
+`THIRD-PARTY-NOTICES.md`.
+
+AGPL-зависимость `iText` удалена вместе с `Tools/xlsx-pdf-inspect`; она остаётся
+только в проектах, где этот инструмент ещё нужен.
+
+## Имя
+
+`Solo .NET Harness` — имя проекта; репозиторий — `solo-dotnet-harness`.
+
+- **Tagline:** Solo-first .NET harness for AI coding agents.
+- **Description:** A repo-level harness for a solo .NET developer working with AI coding agents:
+  rules, skills, C# tools, issue queue and worktrees. Solo-first, not solo-only.
+- **Topics:** `ai-agents`, `agent-harness`, `coding-agent`, `agents-md`, `dotnet`, `csharp`,
+  `issue-driven-development`, `worktree`, `solo-developer`.

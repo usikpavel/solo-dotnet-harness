@@ -21,7 +21,7 @@ public sealed class DoneMoverTests
             repo.Root, new GitClient(repo.Root), IssueId.Parse("188"), CancellationToken.None);
 
         await Assert.That(result.Path).IsEqualTo("Issues/Done/188. Feat - example.md");
-        await Assert.That(result.Commit).Contains("→ Done ");
+        await Assert.That(result.Commit).Contains("→ Done");
         await Assert.That(File.Exists(Path.Combine(repo.Root, "Issues", "Done", "188. Feat - example.md"))).IsTrue();
         await Assert.That(repo.Git("status", "--porcelain").Trim()).IsEqualTo(string.Empty);
     }

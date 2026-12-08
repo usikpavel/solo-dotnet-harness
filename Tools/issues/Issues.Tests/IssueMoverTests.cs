@@ -23,7 +23,7 @@ public sealed class IssueMoverTests
         await Assert.That(result.Number).IsEqualTo("100");
         await Assert.That(result.From).IsEqualTo("Backlog/100. Feat - example.md");
         await Assert.That(result.To).IsEqualTo("In Progress/100. Feat - example.md");
-        await Assert.That(result.Commit).Contains("100: файл задачи → In Progress ");
+        await Assert.That(result.Commit).Contains("100: файл задачи → In Progress");
         await Assert.That(File.Exists(Path.Combine(worktree, "Issues", "In Progress", "100. Feat - example.md"))).IsTrue();
         await Assert.That(repo.GitOutputIn(worktree, "status", "--porcelain").Trim()).IsEqualTo(string.Empty);
         await Assert.That(repo.GitOutputIn(worktree, "log", "-1", "--pretty=%s")).Contains("In Progress");

@@ -1,0 +1,11 @@
+<Solution>
+  <Configurations>
+    <Platform Name="saas" />
+  </Configurations>
+  <Project Path="HarnessUpdate.Tests/HarnessUpdate.Tests.csproj">
+    <Platform Project="Any CPU" />
+  </Project>
+  <Project Path="HarnessUpdate/HarnessUpdate.csproj">
+    <Platform Project="Any CPU" />
+  </Project>
+</Solution>

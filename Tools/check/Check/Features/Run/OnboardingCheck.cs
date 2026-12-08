@@ -64,6 +64,21 @@ public static class OnboardingCheck
             yield break;
         }
 
+        if (!int.TryParse(ui, out var uiNumber)
+            || !int.TryParse(proxy, out var proxyNumber)
+            || !int.TryParse(first, out var firstNumber))
+        {
+            yield return "порты в onboarding.md не числа";
+            yield break;
+        }
+
+        if (proxyNumber is < 9100 or > 9199)
+            yield return $"порт прокси {proxy} вне диапазона 9100–9199";
+        if (uiNumber == proxyNumber)
+            yield return "порт просмотрщика задач совпадает с портом прокси";
+        if (firstNumber != proxyNumber + 1)
+            yield return $"--first-port {first} должен быть {proxyNumber + 1}";
+
         var mcp = Read(repoRoot, ".comate/mcp.json");
         if (mcp is null)
             yield return "нет .comate/mcp.json";

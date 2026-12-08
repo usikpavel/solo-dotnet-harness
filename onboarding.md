@@ -130,7 +130,7 @@ Windows, не запускай `.cmd` и не притворяйся, что с�
 | `Tools/worktree/Worktree/appsettings.Local.json` | `WorktreesRoot` → `<родитель>\.<проект> worktrees`; файл не в git, `appsettings.json` остаётся шаблоном |
 | `Skills/worktree/SKILL.md` | путь к рабочим деревьям |
 | `.comate/rules/serena-root.mdr` | пример `root="<каталог проекта>"` |
-| `.comate/mcp.json` | адрес Serena; в этой копии `http://localhost:9181/mcp` |
+| `.comate/mcp.json` | адрес Serena; порт проекта, например `http://localhost:9181/mcp` |
 | `Tools/*/README.md`, комментарии, тесты | старое имя проекта и старые пути в примерах |
 
 
@@ -141,16 +141,33 @@ Windows, не запускай `.cmd` и не притворяйся, что с�
 
 ### Порты проекта
 
-Харнесс открывает несколько портов. Значения по умолчанию:
+У каждого проекта **свой** порт прокси Serena. Один проект — один порт; общий прокси на несколько
+проектов — только явный выбор, не правило по умолчанию.
 
-| Сервис | Порт | Где задаётся |
+| Сервис | Как задаётся | Пример для этого проекта |
 |---|---|---|
-| Просмотрщик задач | 9180 | `Tools\issues\run.cmd ui --port 9180` |
-| `serena-proxy` (HTTP) | 9181 | `.comate/mcp.json`, запуск прокси `--port 9181` |
-| Инстансы Serena | 9182+ | запуск прокси `--first-port 9182` |
+| Просмотрщик задач | `Tools\issues\run.cmd ui --port <порт>` | 9180 |
+| `serena-mcp-proxy` (HTTP) | `.comate/mcp.json`, запуск прокси `--port <порт>` | 9181 |
+| Инстансы Serena | запуск прокси `--first-port <порт+1>` | 9182+ |
 
-Если порт занят, поменяйте его в `.comate/mcp.json`, `.vscode/tasks.json` и командах запуска. Порт
-точки входа и первый порт пула задаются вместе, иначе инстансы Serena уедут в чужой диапазон.
+Правила:
+
+- порт проекта — в диапазоне 9100–9199;
+- порт точки входа и первый порт пула задаются вместе: `--port N --first-port N+1`;
+- порт из `.vscode/tasks.json` и `url` из `.comate/mcp.json` должны совпадать;
+- диапазоны проектов не пересекаются: например, проект A — 9181/9182+, проект B — 9121/9122+,
+  проект C — 9201/9202+;
+- несколько окон одного проекта делят один прокси: второе окно получит «порт занят» и подключится
+  к первому; это нормально.
+
+Если порт занят чужим процессом, поменяйте его в `.comate/mcp.json`, `.vscode/tasks.json` и командах
+запуска. После смены `.comate/mcp.json` клиент MCP перечитывает конфиг только при перезапуске окна.
+
+Просмотрщик задач:
+
+```cmd
+Tools\issues\run.cmd ui --port 9180
+```
 
 Проверка свободности (подставь свой диапазон):
 
@@ -164,13 +181,23 @@ Get-NetTCPConnection -State Listen | Where-Object { $_.LocalPort -ge 9180 -and $
 Tools\serena-proxy\run.cmd --transport http --port 9181 --first-port 9182 --root "<каталог проекта>"
 ```
 
-После смены `.comate/mcp.json` клиент MCP перечитывает конфиг только при перезапуске окна.
+### MCP-прокси Serena
+
+Прокси ставится глобальным .NET-тулом, а не собирается из харнесса:
+
+```powershell
+dotnet tool install -g SerenaMcpProxy --prerelease
+dotnet tool update -g SerenaMcpProxy --prerelease
+```
+
+`root` обязателен в каждом `tools/call` и служит ключом инстанса. Обёртка — `Tools\serena-proxy\run.cmd`,
+конфиг клиента — `.comate/mcp.json`.
 
 ## 4. Проверь `.gitignore`
 
 Убедись, что в git не попадут:
 
-- `Tools/**/bin/` и `Tools/**/obj/` на любой глубине (вложенные проекты вроде `serena-dotnet/upstream`);
+- `Tools/**/bin/` и `Tools/**/obj/` на любой глубине (вложенные проекты инструментов);
 - `Temp/*`, `TestResults/`, `.serena/`, `.vs/`;
 - локальные секреты и `appsettings.*.Local.json`.
 

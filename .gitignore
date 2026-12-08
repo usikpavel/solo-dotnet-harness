@@ -21,7 +21,7 @@ Tools/*/*/.out/*
 TestResults/
 Temp/*
 
-# Конфиг Serena-клона (Tools/serena-dotnet): scope решения пишется в .serena/project.yml
+# Конфиг Serena: scope решения пишется в .serena/project.yml
 .serena/
 !Temp/.gitignore
 Source Code/*/uploads/*

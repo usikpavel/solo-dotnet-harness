@@ -233,7 +233,7 @@ Tools\worktree\run.cmd close 188 --discard-temp
 `--discard-temp` — передать в `close`, `--dry-run` — проверки merge.
 
 `--done` — вдобавок перенести файл задачи из `Issues/Review` в `Issues/Done` в основном дереве и
-закоммитить (`211: файл задачи → Done `); в выводе появляется строка `done=Issues/Done/…`.
+закоммитить (`211: файл задачи → Done`); в выводе появляется строка `done=Issues/Done/…`.
 `Done` ведёт автор, поэтому флаг только явный; с `--dry-run` и `--keep-worktree` несовместим (код `1`).
 
 ## Коды возврата

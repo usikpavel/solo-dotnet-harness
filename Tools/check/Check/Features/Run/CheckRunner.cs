@@ -151,6 +151,14 @@ public static class CheckRunner
         return Outcome(name, result, "Проблем нет.");
     }
 
+    /// <summary>Только существующие цели: в проекте может не быть MEMORY.md, Docs и других путей.</summary>
+    public static IReadOnlyList<string> ExistingTargets(string repoRoot, IEnumerable<string> targets)
+        => targets
+            .Where(target =>
+                File.Exists(Path.Combine(repoRoot, target))
+                || Directory.Exists(Path.Combine(repoRoot, target)))
+            .ToArray();
+
     static async Task<CheckOutcome> EolAsync(
         string repoRoot,
         string baseBranch,
@@ -162,11 +170,12 @@ public static class CheckRunner
             ? TextFiles(await GitChanges.ChangedFilesAsync(repoRoot, baseBranch, cancellationToken))
             : TextTargets;
 
-        if (targets.Count == 0)
-            return new CheckOutcome("eol", false, "изменений нет");
+        var existing = ExistingTargets(repoRoot, targets);
+        if (existing.Count == 0)
+            return new CheckOutcome("eol", false, "целей нет");
 
         // Порциями: длинный список путей не влезает в командную строку cmd.exe (8191 символ).
-        foreach (var chunk in targets.Chunk(20))
+        foreach (var chunk in existing.Chunk(20))
         {
             logger?.LogInformation("check: eol — порция: {Targets}", string.Join(", ", chunk));
             var result = await CommandRunner.RunToolAsync(

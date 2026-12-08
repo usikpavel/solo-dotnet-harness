@@ -136,13 +136,20 @@ public static class LicenseNoticesCheck
 
     static IEnumerable<string> EnumerateProjects(string repoRoot) =>
         Directory.EnumerateFiles(repoRoot, "*.csproj", SearchOption.AllDirectories)
-            .Where(path => !IsUnder(path, "bin") && !IsUnder(path, "obj"));
+            .Where(path => !IsUnder(path, "bin") && !IsUnder(path, "obj") && !IsUnderRoot(repoRoot, path, "Temp"));
 
     static IEnumerable<string> EnumerateAssets(string repoRoot) =>
         Directory.EnumerateFiles(repoRoot, "project.assets.json", SearchOption.AllDirectories)
-            .Where(path => !IsUnder(path, "bin"));
+            .Where(path => !IsUnder(path, "bin") && !IsUnderRoot(repoRoot, path, "Temp"));
 
     static bool IsUnder(string path, string directory) =>
         path.Split(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar)
             .Contains(directory, StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>True when <paramref name="directory"/> is the top-level folder under the repo root.</summary>
+    static bool IsUnderRoot(string repoRoot, string path, string directory) =>
+        Path.GetRelativePath(repoRoot, path)
+            .Split(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar)
+            .FirstOrDefault() is { } first
+        && first.Equals(directory, StringComparison.OrdinalIgnoreCase);
 }

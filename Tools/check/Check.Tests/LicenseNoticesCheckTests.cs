@@ -52,6 +52,30 @@ public sealed class LicenseNoticesCheckTests
         await Assert.That(outcome.Detail).Contains("Foo");
     }
 
+    [Test]
+    public async Task Temp_projects_and_assets_are_ignored()
+    {
+        using var root = ValidRoot();
+        root.Write("Temp/Scratch/Scratch.csproj", """
+            <Project Sdk="Microsoft.NET.Sdk">
+              <ItemGroup>
+                <PackageReference Include="Scratch.Package" Version="1.0.0" />
+              </ItemGroup>
+            </Project>
+            """);
+        root.Write("Temp/Scratch/obj/project.assets.json", """
+            {
+              "libraries": {
+                "Scratch.Transitive/1.0.0": { "type": "package" }
+              }
+            }
+            """);
+
+        var outcome = LicenseNoticesCheck.Run(root.Path);
+
+        await Assert.That(outcome.Failed).IsFalse();
+    }
+
     static TempRoot ValidRoot()
     {
         var root = new TempRoot();

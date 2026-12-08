@@ -13,14 +13,20 @@ public sealed class FileLoggerProvider : ILoggerProvider
     readonly StreamWriter writer;
     readonly LogLevel minimumLevel;
 
-    public FileLoggerProvider(string path, LogLevel minimumLevel = LogLevel.Information)
+    public FileLoggerProvider(string path, LogLevel minimumLevel = LogLevel.Information, bool append = false)
     {
         var full = Path.GetFullPath(path);
         var directory = Path.GetDirectoryName(full);
         if (!string.IsNullOrEmpty(directory))
             Directory.CreateDirectory(directory);
 
-        writer = new StreamWriter(full, append: false, new UTF8Encoding(false)) { AutoFlush = true };
+        // FileShare.ReadWrite: журнал читают и дописывают снаружи — отчёт deploy идёт в тот же файл.
+        var stream = new FileStream(
+            full,
+            append ? FileMode.Append : FileMode.Create,
+            FileAccess.Write,
+            FileShare.ReadWrite);
+        writer = new StreamWriter(stream, new UTF8Encoding(false)) { AutoFlush = true };
         this.minimumLevel = minimumLevel;
     }
 

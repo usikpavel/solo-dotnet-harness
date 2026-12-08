@@ -7,7 +7,7 @@ alwaysApply: true
 # `root` в каждом вызове Serena (ОБЯЗАТЕЛЬНО)
 
 - `root=<каталог>` — **в каждом вызове** Serena: `find_symbol`, `search_for_pattern`, `replace_content`,
-  `get_diagnostics_for_file`, `read_file` и т.д. Даже в корне сессии: `root="<repo>"`.
+  `get_file_diagnostics`, `read_file` и т.д. Даже в корне сессии: `root="<repo>"`.
   «Привязать один раз» нельзя: MCP-сессия одна на окно Comate, её делят все чаты и субагенты.
 - Без `root` прокси **не выполняет вызов**: возвращает `isError` с примером. Корень по умолчанию не
   подставляется — забытый `root` не уводит правку в чужое дерево молча.

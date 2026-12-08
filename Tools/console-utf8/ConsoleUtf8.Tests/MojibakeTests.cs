@@ -11,7 +11,7 @@ public sealed class MojibakeTests
     [Test]
     public async Task Clean_Russian_Is_Not_Suspect()
     {
-        await Assert.That(MojibakeDetector.IsSuspect("187: интерфейс объединённого dotnet-build ")).IsFalse();
+        await Assert.That(MojibakeDetector.IsSuspect("187: интерфейс объединённого dotnet-build")).IsFalse();
     }
 
     [Test]

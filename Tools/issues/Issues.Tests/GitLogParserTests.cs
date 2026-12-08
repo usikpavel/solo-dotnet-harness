@@ -9,9 +9,9 @@ public sealed class GitLogParserTests
     [Test]
     public async Task Parses_Counts_And_Last_Date()
     {
-        var log = "2026-10-19\tfeat: #032 — A \n"
-                  + "2026-10-18\tfix: #032 — B \n"
-                  + "2026-10-17\tfeat: #030 — C \n";
+        var log = "2026-10-19\tfeat: #032 — A\n"
+                  + "2026-10-18\tfix: #032 — B\n"
+                  + "2026-10-17\tfeat: #030 — C\n";
 
         var commits = GitClient.ParseLog(log);
 

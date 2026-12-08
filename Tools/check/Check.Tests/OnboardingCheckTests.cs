@@ -40,6 +40,48 @@ public sealed class OnboardingCheckTests
         await Assert.That(outcome.Detail).Contains("9181");
     }
 
+    [Test]
+    public async Task First_port_must_be_next()
+    {
+        using var root = ValidRoot();
+        root.Write("onboarding.md", Onboarding().Replace("--first-port 9182", "--first-port 9183"));
+        root.Write(".vscode/tasks.json", "{\"args\":[\"9180\",\"9181\",\"9183\"]}");
+
+        var outcome = OnboardingCheck.Run(root.Path);
+
+        await Assert.That(outcome.Failed).IsTrue();
+        await Assert.That(outcome.Detail).Contains("9182");
+    }
+
+    [Test]
+    public async Task Proxy_port_outside_range_fails()
+    {
+        using var root = ValidRoot();
+        root.Write("onboarding.md", Onboarding()
+            .Replace("--port 9181", "--port 8080")
+            .Replace("--first-port 9182", "--first-port 8081"));
+        root.Write(".comate/mcp.json", "{\"url\":\"http://localhost:8080/mcp\"}");
+        root.Write(".vscode/tasks.json", "{\"args\":[\"9180\",\"8080\",\"8081\"]}");
+
+        var outcome = OnboardingCheck.Run(root.Path);
+
+        await Assert.That(outcome.Failed).IsTrue();
+        await Assert.That(outcome.Detail).Contains("9100");
+    }
+
+    [Test]
+    public async Task Ui_port_must_differ_from_proxy()
+    {
+        using var root = ValidRoot();
+        root.Write("onboarding.md", Onboarding().Replace("ui --port 9180", "ui --port 9181"));
+        root.Write(".vscode/tasks.json", "{\"args\":[\"9181\",\"9181\",\"9182\"]}");
+
+        var outcome = OnboardingCheck.Run(root.Path);
+
+        await Assert.That(outcome.Failed).IsTrue();
+        await Assert.That(outcome.Detail).Contains("совпадает");
+    }
+
     static TempRoot ValidRoot()
     {
         var root = new TempRoot();

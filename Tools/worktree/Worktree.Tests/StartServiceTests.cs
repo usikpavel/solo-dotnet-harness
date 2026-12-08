@@ -26,7 +26,7 @@ public sealed class StartServiceTests
                 result.Path, "Issues", "In Progress", "192. Feat - test task.md")))
             .IsTrue();
         await Assert.That(repo.Git("-C", result.Path, "log", "-1", "--pretty=%s"))
-            .Contains("192: задача взята в работу ");
+            .Contains("192: задача взята в работу");
     }
 
     [Test]
@@ -182,7 +182,7 @@ public sealed class StartServiceTests
 
         await Assert.That(result.Reused).IsTrue();
         await Assert.That(repo.Git("-C", worktreePath, "log", "-1", "--pretty=%s"))
-            .Contains("192: задача взята в работу ");
+            .Contains("192: задача взята в работу");
         await Assert.That(repo.Git("-C", worktreePath, "status", "--porcelain").Trim()).IsEqualTo("");
     }
 

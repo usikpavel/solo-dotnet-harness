@@ -19,6 +19,24 @@ public sealed class CheckRunnerTests
     }
 
     [Test]
+    public async Task Existing_targets_skip_missing_paths()
+    {
+        var root = Directory.CreateTempSubdirectory("check-targets-").FullName;
+        File.WriteAllText(Path.Combine(root, "AGENTS.md"), "");
+        try
+        {
+            var targets = CheckRunner.ExistingTargets(root, ["AGENTS.md", "MEMORY.md", "Docs"]);
+
+            await Assert.That(targets.Count).IsEqualTo(1);
+            await Assert.That(targets).Contains("AGENTS.md");
+        }
+        finally
+        {
+            Directory.Delete(root, true);
+        }
+    }
+
+    [Test]
     public async Task Failures_are_detected()
     {
         CheckOutcome[] ok = [new("links", false, "Проблем нет.")];

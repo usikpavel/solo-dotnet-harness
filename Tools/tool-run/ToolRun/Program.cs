@@ -27,7 +27,7 @@ try
   var freshness = executable is null ? null : SourceFreshness.Check(project, executable);
   var stale = freshness is null || freshness.Stale;
 
-  // зависимости (например, клон `serena-dotnet` у прокси) проверяем до основной сборки
+  // внешние зависимости проекта проверяем до основной сборки
   var dependencies = DependencyClosure(project)
     .Select(dependency =>
     {
