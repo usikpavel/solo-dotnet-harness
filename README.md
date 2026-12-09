@@ -7,260 +7,257 @@
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![serena-mcp-proxy](https://img.shields.io/badge/serena--mcp--proxy-0.1.3-blueviolet)](https://github.com/usikpavel/serena-mcp-proxy)
 
-[Русский](README.md) | [English](README.en.md)
+[Русский](README.ru.md) | [English](README.md)
 
-**Репозиторий как рабочее место AI-агента для соло .NET-разработчика.**
+**A repository as a workplace for an AI coding agent, built for a solo .NET developer.**
 
-Solo .NET Harness — это пакет правил, навыков, C#-инструментов и git-процесса, который превращает
-репозиторий в предсказуемое рабочее место агента. Не набор промптов, а исполняемый процесс: у задачи
-есть номер и ветка, у ветки — своё дерево, у «готово» — зелёная проверка, у релиза — тег и чистый
-экспорт.
+Solo .NET Harness is a package of rules, skills, C# tools and a git workflow that turns a repository
+into a predictable agent workplace. It is not a prompt collection: a task has a number and a branch,
+a branch has its own worktree, "done" has a green check, and a release has a tag and a clean export.
 
-## Быстрый старт
+## Quick start
 
-Требования: Windows 10/11, .NET 10 SDK. Харнесс ориентирован на Windows: запускаторы — batch-файлы,
-часть инструментов опирается на поведение консоли Windows. На Linux/macOS онбординг останавливается с
-явным блокером — используйте Windows-VM; нативная поддержка Linux и macOS пока не поддерживается.
+Requirements: Windows 10/11, .NET 10 SDK. The harness is Windows-oriented: launchers are batch files
+and some tools rely on Windows console behavior. On Linux/macOS onboarding stops with a clear blocker —
+use a Windows VM; native Linux and macOS support is not available yet.
 
-**Первый запуск.** Откройте каталог в агенте и скажите:
+**First run.** Open the folder in your agent and say:
 
 ```text
-Выполни onboarding.md
+Run onboarding.md
 ```
 
-Агент спросит проект и рабочий язык, определит платформу, создаст репозиторий с ветками `main`/`dev`,
-адаптирует харнесс, проверит инструменты и создаст первую задачу. Процедура — [`onboarding.md`](onboarding.md);
-правила — [`AGENTS.md`](AGENTS.md).
+The agent asks for the project and working language, detects the platform, creates a `main`/`dev`
+repository, adapts the harness, checks the tools and creates the first task. The procedure is
+[`onboarding.md`](onboarding.md); the rulebook is [`AGENTS.md`](AGENTS.md).
 
-Проверить, что всё работает:
+Verify that everything works:
 
 ```cmd
 Tools\check\run.cmd
 Tools\status\run.cmd
 ```
 
-## Зачем этот пакет
+## Why this package
 
-Агент уверенно пишет код, но процесс вокруг кода обычно держится на честном слове. Он забывает, какая
-задача в работе, правит не ту ветку, запускает старый бинарник, молча портит кириллицу в консоли и
-ломает относительные ссылки в документации. Чем больше таких мелочей, тем меньше доверия к результату
-и тем больше времени уходит на проверку.
+An agent writes code confidently, but the process around the code usually runs on trust. It forgets
+which task is in progress, edits the wrong branch, runs a stale binary, silently corrupts non-ASCII
+text in the console, and breaks relative links in documentation. The more of these small failures,
+the less you trust the result and the more time you spend checking.
 
-Solo .NET Harness закрывает именно этот слой:
+Solo .NET Harness covers exactly that layer:
 
-- **Задача — файл, а не сообщение в чате.** Номер, очередь, критерии приёмки, подзадачи, ревью-гейт.
-- **Одна задача — одна ветка и одно дерево.** Параллельные работы не мешают друг другу, «не та ветка»
-  становится ошибкой инструмента, а не сюрпризом.
-- **«Готово» — это команда.** `Tools\check` прогоняет проверки репозитория, `Tools\status` показывает
-  состояние, `Tools\ctx` — цену правил в контексте агента.
-- **Инструменты не устаревают.** Каждый C#-инструмент пересобирается, когда его исходники новее
-  бинарника.
-- **Текст не портится молча.** Кириллица, CJK и страницы в национальных кодировках проходят через
-  инструменты, которые делают кодировку видимой.
-- **Документация не расходится.** Относительные ссылки, `%20` в путях, переводы строк и схемы
-  проверяются командами.
+- **A task is a file, not a chat message.** Number, queue, acceptance criteria, subtasks, review gate.
+- **One task — one branch and one worktree.** Parallel work does not interfere; "wrong branch" becomes
+  a tool error, not a surprise.
+- **"Done" is a command.** `Tools\check` runs the repository checks, `Tools\status` reports state,
+  `Tools\ctx` meters the cost of the rules in the agent's context.
+- **Tools cannot go stale.** Every C# tool rebuilds when its sources are newer than its binary.
+- **Text does not get corrupted silently.** Cyrillic, CJK and pages in national encodings go through
+  tools that make the encoding visible.
+- **Documentation does not drift.** Relative links, `%20` in paths, line endings and diagrams are
+  checked by commands.
 
-Пакет рассчитан на одного владельца и один активный цикл агента. Это сознательное умолчание: задачи,
-ветки, деревья и счётчик живут в git, без сервера и общей базы. Другие разработчики могут
-присоединяться к отдельным задачам своими ветками; владелец остаётся интегратором.
+The harness assumes one owner and one active agent loop. That is a deliberate default: tasks,
+branches, worktrees and the counter live in git, with no server and no shared database. Other
+developers can join individual tasks on their own branches; the owner remains the integrator.
 
-## Рабочий поток: задача → ветка → дерево → ревью → dev
+## Workflow: task → branch → worktree → review → dev
 
-### Задачи: `Issues/` и `Tools/issues`
+### Tasks: `Issues/` and `Tools/issues`
 
-Задача — markdown-файл `Issues/<очередь>/NNN. <Категория> - <название>.md`. Очереди: `Immediately`,
-`Backlog`, `In Progress`, `Review`, `Delayed`, `Declined`, `Done`. Подзадачи — `NNN.M` со своим
-подкаталогом. Номер выдаёт только `issues counter reserve`: счётчик один на все деревья, `COUNTER.md`
-правится инструментом и коммитится в `dev`.
+A task is a markdown file `Issues/<queue>/NNN. <Category> - <name>.md`. Queues: `Immediately`,
+`Backlog`, `In Progress`, `Review`, `Delayed`, `Declined`, `Done`. Subtasks are `NNN.M` with their own
+subdirectory. Only `issues counter reserve` issues a number: the counter is shared by all worktrees,
+`COUNTER.md` is written by the tool and committed to `dev`.
 
-`Tools/issues` умеет:
+`Tools/issues` can:
 
-- `show <NNN>` / `find <NNN>` — прочитать задачу или найти её по всем рабочим деревьям, без ручного
-  поиска по каталогам с кириллическими именами;
-- `resume <NNN>` — паспорт задачи: дерево, ветка, ahead/behind, коммиты, подзадачи, файл;
-- `move` / `review` — перевести файл в другую очередь или сдать в `Review` одной командой, с проверкой
-  хеша;
-- `status --strict` — ревью-гейт: готовый файл не останется в `In Progress`;
-- `ui` — локальный просмотрщик всех задач и деревьев на `http://127.0.0.1:9180` (только чтение);
-- `mcp` — stdio MCP-сервер `project` с инструментами `issues_*` и `project_*`.
+- `show <NNN>` / `find <NNN>` — read a task or locate it across all worktrees, without manual search
+  through directories with non-ASCII names;
+- `resume <NNN>` — a task passport: worktree, branch, ahead/behind, commits, subtasks, file;
+- `move` / `review` — move the file to another queue or submit it to `Review` in one command, with a
+  hash check;
+- `status --strict` — the review gate: a ready file cannot stay in `In Progress`;
+- `ui` — a local read-only viewer of all tasks and worktrees at `http://127.0.0.1:9180`;
+- `mcp` — a stdio MCP server `project` with `issues_*` and `project_*` tools.
 
-Почему это удобно: состояние работы видно по git-истории, а не по памяти агента; задача находится по
-номеру из любого дерева; сдача в ревью — не договорённость, а команда с кодом возврата.
+Why it helps: work state is visible in git history instead of agent memory; a task is found by number
+from any worktree; submitting for review is a command with an exit code, not an agreement.
 
-### Ветки и worktree: `Tools/worktree`
+### Branches and worktrees: `Tools/worktree`
 
-Ветки: `main` — стабильная линия, только вливание `dev`; `dev` — разработка; задача — ветка
-`issue/{NNN}-{slug}` от `dev`. Под каждую задачу создаётся отдельное рабочее дерево **вне репозитория**,
-в каталоге `.<repo> worktrees` (корень настраивается). Одна задача — одно дерево и одна ветка.
+Branches: `main` is the stable line and only receives `dev`; `dev` is development; a task is a branch
+`issue/{NNN}-{slug}` from `dev`. Every task gets its own worktree **outside the repository**, in
+`.<repo> worktrees` (the root is configurable). One task — one worktree and one branch.
 
 ```cmd
-Tools\worktree\run.cmd start NNN --slug readme-value   :: ветка + дерево + файл задачи в In Progress
-Tools\worktree\run.cmd sync 38                        :: влить свежий dev в ветку задачи
-Tools\worktree\run.cmd status                         :: деревья, ветки, ahead/behind, Serena
-Tools\worktree\run.cmd accept NNN --done               :: после ревью: merge --no-ff, снять дерево, файл в Done
-Tools\worktree\run.cmd close 38                       :: снять дерево и ветку без мержа
+Tools\worktree\run.cmd start NNN --slug readme-value   :: branch + worktree + task file in In Progress
+Tools\worktree\run.cmd sync 38                        :: merge fresh dev into the task branch
+Tools\worktree\run.cmd status                         :: worktrees, branches, ahead/behind, Serena
+Tools\worktree\run.cmd accept NNN --done               :: after review: merge --no-ff, remove worktree, file to Done
+Tools\worktree\run.cmd close 38                       :: remove the worktree and branch without merging
 ```
 
-Инструмент сам проверяет предусловия: грязное дерево, чужая ветка в дереве, отставшая от `dev` ветка,
-непустой `Temp/`, незавершённый merge. Ошибки — стабильными кодами, а не текстом, который надо
-разбирать. Перед снятием дерева гасится его инстанс Serena.
+The tool checks preconditions itself: dirty worktree, another task's branch in the worktree, a branch
+behind `dev`, non-empty `Temp/`, an unfinished merge. Failures are stable exit codes, not text to
+parse. Before removing a worktree it stops that root's Serena instance.
 
-Схема цикла:
+The cycle:
 
 ```mermaid
 flowchart LR
-    A[Задача: файл в Issues/] --> B[worktree start NNN]
-    B --> C[ветка issue/NNN-slug<br/>дерево NNN-slug]
-    C --> D[работа + Tools/check]
+    A[Task: file in Issues/] --> B[worktree start NNN]
+    B --> C[branch issue/NNN-slug<br/>worktree NNN-slug]
+    C --> D[work + Tools/check]
     D --> E[issues review NNN]
-    E --> F[ревью автора]
+    E --> F[author review]
     F --> G[worktree accept NNN --done]
-    G --> H[merge --no-ff в dev<br/>файл в Issues/Done]
+    G --> H[merge --no-ff into dev<br/>file to Issues/Done]
 ```
 
-## Проверки, состояние и контекст
+## Checks, state and context
 
-| Инструмент | Что даёт |
+| Tool | What it gives you |
 |---|---|
-| `Tools/check` | Все проверки репозитория одной командой: пробелы в diff, относительные ссылки и `%20`, EOL, уведомления о лицензиях, свежесть инструментов, запрещённые скрипты. Код `1` — есть находки. |
-| `Tools/status` | Состояние одной командой: очереди задач и счётчик, рабочие деревья и ветки, инстансы Serena, предупреждения (отставшее дерево, разросшийся `Temp`, задача без коммитов). |
-| `Tools/ctx` | Замер постоянного контекста агента: байты и ~токены `AGENTS.md`, `.comate/rules/*.mdr`, `Skills/*/SKILL.md`, `MEMORY.md`; поиск дублей строк. `--check --budget N` — бюджет в байтах. |
-| `Tools/tool-run` | Запускатор и сборщик: проверяет свежесть по `mtime`, `ProjectReference`, `Content` и `<ToolDependency>`, собирает при отставании. Проверка ~0,07–0,09 с вместо сборки 3–4,5 с; устаревший бинарник невозможен. |
-| `Tools/dotnet-build` | Сборка и тесты решения: `build`, `test`, `all`; порядок цены, длинные и прежние имена параметров. Для проектов `Tools/` отказывает с кодом `2` — там нужен `run.cmd` инструмента. |
-| `Tools/play-done` | Звук завершения ответа: не нужно следить за агентом, чтобы узнать, что он закончил. |
+| `Tools/check` | All repository checks in one command: diff whitespace, relative links and `%20`, EOL, license notices, tool freshness, banned scripts. Exit code `1` means findings. |
+| `Tools/status` | State in one command: issue queues and counter, worktrees and branches, Serena instances, warnings (stale worktree, oversized `Temp`, task without commits). |
+| `Tools/ctx` | Meters the agent's permanent context: bytes and ~tokens of `AGENTS.md`, `.comate/rules/*.mdr`, `Skills/*/SKILL.md`, `MEMORY.md`; finds duplicate lines. `--check --budget N` sets a byte budget. |
+| `Tools/tool-run` | Launcher and builder: checks freshness via `mtime`, `ProjectReference`, `Content` and `<ToolDependency>`, builds when behind. The check is ~0.07–0.09 s versus a 3–4.5 s build; a stale binary is impossible. |
+| `Tools/dotnet-build` | Solution build and tests: `build`, `test`, `all`; cost order, long and legacy parameter names. It refuses `Tools/` projects with code `2` — those need the tool's `run.cmd`. |
+| `Tools/play-done` | A completion sound: you do not have to watch the agent to know it finished. |
 
-Навык `build` описывает, что собирать сначала, какие тесты гонять и в каком объёме.
+The `build` skill describes what to build first, which tests to run and in what scope.
 
-## Документация без расхождений
+## Documentation without drift
 
-| Инструмент | Что даёт |
+| Tool | What it gives you |
 |---|---|
-| `Tools/md` | `links check` — битые относительные ссылки на `.md` и `%20` в путях; `links fix` — починить. Ссылки в документации — живые символы, а не URL-кодирование. |
-| `Tools/uml` | PlantUML: `ensure` — скачать закреплённую native-сборку и сверить SHA-256, `render` — `.puml` → `.svg`/`.png`, `check` — синтаксис. Mermaid — для задач и заметок, PlantUML — для архитектуры. |
-| `Tools/text-eol` | Привести переводы строк к одному виду: рабочая копия — CRLF, репозиторий — LF; кодировка и BOM не трогаются. Убирает «файл изменён, хотя содержимое то же». |
-| `Tools/text` | Один вход для текстовых инструментов: `eol`, `bom`, `decode`, `suspect` — не надо выбирать между тремя утилитами. |
-| `Tools/ps-utf8-bom` | Перезаписать `.ps1` в UTF-8 с BOM: PowerShell 5.1 иначе читает его как ANSI и ломает кириллицу. |
+| `Tools/md` | `links check` finds broken relative links to `.md` and `%20` in paths; `links fix` repairs them. Documentation links are live symbols, not URL encoding. |
+| `Tools/uml` | PlantUML: `ensure` downloads a pinned native build and verifies SHA-256, `render` turns `.puml` into `.svg`/`.png`, `check` validates syntax. Mermaid is for tasks and notes; PlantUML is for architecture. |
+| `Tools/text-eol` | Normalizes line endings: working copy CRLF, repository LF; encoding and BOM are untouched. Removes "file changed although the content is the same". |
+| `Tools/text` | One entry point for text tools: `eol`, `bom`, `decode`, `suspect` — no choosing between three utilities. |
+| `Tools/ps-utf8-bom` | Rewrites a `.ps1` file as UTF-8 with BOM: otherwise PowerShell 5.1 reads it as ANSI and corrupts Cyrillic. |
 
-Правила ссылок — в `AGENTS.md`: относительные ссылки от самого файла, единый индекс `Docs/README.md`,
-`%20` в пути — ошибка. `Tools/check` включает проверку ссылок, поэтому расхождение ловится до коммита.
+Link rules live in `AGENTS.md`: relative links from the file itself, a single index at
+`Docs/README.md`, `%20` in a path is an error. `Tools/check` includes link validation, so drift is
+caught before a commit.
 
-## Не-ASCII текст и внешние источники
+## Non-ASCII text and external sources
 
-Windows-консоль и агентский транспорт молча портят не-ASCII: CP866, ANSI в PowerShell 5.1, UTF-16 от
-`>`, декодирование stdout как GBK. Эти инструменты делают проблему видимой и исправимой:
+The Windows console and agent transport silently corrupt non-ASCII: CP866, ANSI in PowerShell 5.1,
+UTF-16 from `>`, stdout decoded as GBK. These tools make the problem visible and fixable:
 
-| Инструмент | Что даёт |
+| Tool | What it gives you |
 |---|---|
-| `Tools/console-utf8` | Запускает команду и пишет stdout/stderr в UTF-8-файлы; `@file` безопасно передаёт не-ASCII аргументы; `suspect` ищет признаки порчи по профилю языка (CJK, рамки CP866, `U+FFFD`), код `1` — есть подозрения. |
-| `Tools/fetch-source` | Скачивает первоисточник, распаковывает gzip/deflate, определяет кодировку по BOM, `meta`, профилю или `--charset`; отдаёт UTF-8 и помечает `[!] encoding guessed`, если кодировка подобрана, а не подтверждена. |
+| `Tools/console-utf8` | Runs a command and writes stdout/stderr to UTF-8 files; `@file` passes non-ASCII arguments safely; `suspect` looks for corruption signs by language profile (CJK, CP866 box drawing, `U+FFFD`), exit code `1` means suspicions. |
+| `Tools/fetch-source` | Downloads a primary source, unwraps gzip/deflate, detects the charset from BOM, `meta`, a profile or `--charset`; outputs UTF-8 and marks `[!] encoding guessed` when the charset was guessed rather than confirmed. |
 
-Короткая проверка — японская страница в Shift_JIS:
+A short check — a Japanese page in Shift_JIS:
 
 ```cmd
 dotnet run Examples\encoding\serve.cs
 Tools\fetch-source\run.cmd http://127.0.0.1:8099/shift_jis.html -o Temp\shift_jis.txt
 ```
 
-`fetch-source` берёт `shift_jis` из `<meta charset="Shift_JIS">` и пишет UTF-8; `console-utf8 suspect`
-на файле `cjk-cp866.txt` возвращает код `1`. Фикстуры и второй сценарий — в
+`fetch-source` takes `shift_jis` from `<meta charset="Shift_JIS">` and writes UTF-8; `console-utf8
+suspect` returns code `1` on `cjk-cp866.txt`. Fixtures and the second scenario are in
 [`Examples/encoding`](Examples/encoding/README.md).
 
-## MCP: навигация по коду и задачи для агента
+## MCP: code navigation and tasks for the agent
 
-В комплекте уже настроен MCP-сервер:
+The package ships with a preconfigured MCP server:
 
-- **`serena`** — `.comate/mcp.json`, transport `streamableHttp`, `http://localhost:9181/mcp`. Это
-  `Tools/serena-proxy` — тонкая обёртка над глобальным пакетом `SerenaMcpProxy`: пул инстансов Serena
-  по корню (`root`), прогрев, `GET /health` и инструмент `serena_health`, команды `status`, `ensure`,
-  `stop`, `prune`. Один прокси обслуживает много корней (`root`), включая рабочие деревья задачи;
-  у каждого проекта свой порт. `root` обязателен в каждом вызове.
-  Установка: `dotnet tool install -g SerenaMcpProxy`. Бэкенд Serena.DotNet 0.7.2
-  встроен в пакет, исходников в харнессе нет. Репозиторий прокси —
-  [usikpavel/serena-mcp-proxy](https://github.com/usikpavel/serena-mcp-proxy).
+- **`serena`** — `.comate/mcp.json`, `streamableHttp` transport, `http://localhost:9181/mcp`. It is
+  `Tools/serena-proxy`, a thin wrapper around the global `SerenaMcpProxy` package: a pool of Serena
+  instances per root, warm-up, `GET /health` and the `serena_health` tool, plus `status`, `ensure`,
+  `stop`, `prune`. One proxy serves many roots, including task worktrees; each project has its own
+  port. `root` is required in every call.
+  Install: `dotnet tool install -g SerenaMcpProxy`. The Serena.DotNet 0.7.2 backend is
+  embedded in the package; the harness does not vendor its sources. The proxy lives in its own
+  repository: [usikpavel/serena-mcp-proxy](https://github.com/usikpavel/serena-mcp-proxy).
 
-Второй сервер — `Tools/issues`: `run.cmd mcp` поднимает stdio MCP-сервер `project` с `issues_*` и
-`project_*` (`status`, `worktree_status`, `check`, `build`, `test`). Он видит задачи всех деревьев и
-работает под межпроцессной блокировкой; CLI остаётся для человека и операций вне MCP. В
-`.comate/mcp.json` он не включён по умолчанию — добавьте строку, если хотите управлять задачами из
-агента.
+A second server is `Tools/issues`: `run.cmd mcp` starts a stdio MCP server `project` with `issues_*`
+and `project_*` (`status`, `worktree_status`, `check`, `build`, `test`). It sees tasks from all
+worktrees and uses an inter-process lock; the CLI remains for humans and operations outside MCP. It is
+not enabled in `.comate/mcp.json` by default — add a line if you want to manage tasks from the agent.
 
-Навык `code-navigation` описывает, как искать и править код через Serena, почему `root` обязателен в
-каждом вызове и что делать при отказе клиента.
+The `code-navigation` skill explains how to search and edit code through Serena, why `root` is
+required on every call, and what to do when the client refuses.
 
-## Навыки агента
+## Agent skills
 
-Навык — процедура в `Skills/<имя>/SKILL.md`. В контекст агента попадает только описание и триггер;
-тело загружается, когда тема действительно нужна. В `.comate/skills/` лежат тонкие указатели — Comate
-сканирует только этот каталог.
+A skill is a procedure in `Skills/<name>/SKILL.md`. Only its description and trigger enter the agent's
+context; the body loads when the topic is actually needed. `.comate/skills/` contains thin pointers —
+Comate scans only that directory.
 
-| Навык | Когда и что даёт |
+| Skill | When and what it gives you |
 |---|---|
-| `issues` | Задача упомянута номером или словами «заведи задачу», «прочитай задачу NNN» — найти, прочитать, завести, взять в работу, сдать в Review. |
-| `worktree` | Задача берётся в работу, начинается ветка, нужно закрыть или принять задачу — создать дерево, синхронизировать `dev`, влить ветку. |
-| `build` | Нужна сборка, тесты или проверка после правки — что собирать сначала, какие тесты гонять, куда пишутся результаты. |
-| `harness-update` | Нужно поставить или обновить копию харнесса в проекте — `plan` покажет изменения, `apply` применит; файлы проекта не перезаписываются. |
-| `bb` | Работа идёт в bb, нужен поток по задаче, проект или провайдер — поток в существующем worktree задачи, завершение через `issues review` и `worktree accept`. |
-| `code-navigation` | Поиск и правки по коду через Serena MCP; `root` в каждом вызове, чтение фрагмента, отказ клиента. |
-| `subagent-review-loop` | Нужен выделенный субагент-ревьюер: критический разбор кода, плана или исправлений и итеративный диалог до явного одобрения. |
-| `analysis-diagnostics` | Есть расхождение в данных: парсер, БД или UI; пропавшие строки, дубли, неверное поле — найти первое место потери. |
-| `analysis-presentation` | Нужно объяснить найденную проблему: вывод одной фразой, три значения, первое расхождение, аннотированный фрагмент, только потом варианты. |
-| `ux-best-practices` | Просят проверить UX, доступность (WCAG 2.2 AA), потоки, состояния, UX-тексты или usability; находки отделяются от рисков и гипотез. |
+| `issues` | A task is mentioned by number or by "create a task", "read task NNN" — find, read, create, take into work, submit to Review. |
+| `worktree` | A task is taken into work, a branch starts, a task must be closed or accepted — create a worktree, sync `dev`, merge the branch. |
+| `build` | A build, tests or a post-edit check is needed — what to build first, which tests to run, where results go. |
+| `harness-update` | A harness copy must be installed or updated in a project — `plan` shows changes, `apply` performs them; project files are not overwritten. |
+| `bb` | Work runs in bb, a task thread, project or provider is needed — the thread lives in the existing task worktree; finish through `issues review` and `worktree accept`. |
+| `code-navigation` | Search and edits through Serena MCP; `root` on every call, reading a fragment, client refusal. |
+| `subagent-review-loop` | A dedicated reviewer subagent is needed: critical review of code, a plan or a fix, with an iterative dialogue until explicit approval. |
+| `analysis-diagnostics` | Data diverges: parser, DB or UI; lost rows, duplicates, a wrong field — find the first point of loss. |
+| `analysis-presentation` | A found problem must be explained: one-sentence conclusion, three values, first divergence, annotated fragment, then options. |
+| `ux-best-practices` | A UX review, accessibility (WCAG 2.2 AA), flows, states, UX copy or usability check is requested; findings are separated from risks and hypotheses. |
 
-## Обновление копии харнесса
+## Updating a harness copy
 
-`Tools/harness-update` ставит и обновляет копию харнесса в проекте: `plan` показывает добавления,
-обновления и удаления, `apply` применяет их. Источник — zip-архив GitHub Release или каталог
-публичного экспорта. Инструменты и настройки проекта, которых нет в снимке, не трогаются; коммит
-делает автор.
+`Tools/harness-update` installs and updates a project's harness copy: `plan` shows additions, updates and
+deletions, `apply` performs them. The source is a GitHub Release zip or a public export directory. Project
+files that are not part of the snapshot are left alone; the author commits the result.
 
-## Правила, память и цена контекста
+## Rules, memory and context cost
 
-- `AGENTS.md` — единственный авторитет по поведению агента.
-- `.comate/rules/*.mdr` — always-on выжимки для запретов, которые должны срабатывать без чтения всего
-  файла.
-- `MEMORY.md` — индекс памяти, а не содержимое; `Docs/` — факты (индекс `Docs/README.md`); `Issues/` —
-  состояние работ; `Tools/README.md` — каталог инструментов.
-- `Tools/ctx` измеряет, сколько всё это занимает в постоянном контексте, и ищет дубли строк. Правило,
-  записанное дважды, — это не страховка, а расхождение при первой правке.
+- `AGENTS.md` is the single authority on agent behavior.
+- `.comate/rules/*.mdr` are always-on extracts for prohibitions that must fire without reading the
+  whole file.
+- `MEMORY.md` is a memory index, not content; `Docs/` holds facts (index `Docs/README.md`);
+  `Issues/` holds work state; `Tools/README.md` is the tool catalog.
+- `Tools/ctx` measures how much all of this occupies in permanent context and finds duplicate lines.
+  A rule written twice is not insurance; it is a divergence at the first edit.
 
-## Карта документации
+## Documentation map
 
-Внутренняя документация — на русском; полный индекс — [`Docs/README.md`](Docs/README.md).
+Internal docs are in Russian; the full index is [`Docs/README.md`](Docs/README.md).
 
-| Документ | О чём |
+| Document | What it covers |
 |---|---|
-| [Стандарт разработки инструментов (Tools)](<Docs/Разработка/Стандарт разработки инструментов (Tools).md>) | слои, DTO/сущности, EF Core, логирование, тесты |
-| [Стиль задач и документации](<Docs/Разработка/Стиль задач и документации.md>) | скелет файла, критерии приёмки, статусы, ссылки |
-| [Тестирование](<Docs/Разработка/Тестирование.md>) | unit/integration/external, фикстуры, команды прогона |
-| [Архитектурные тесты (ArchUnitNET)](<Docs/Разработка/Архитектурные тесты (ArchUnitNET).md>) | правила неймспейсов, атрибутов и транзитивных зависимостей, baseline |
-| [Стиль кода](<Docs/Разработка/Стиль кода.md>) | форматирование, объявления, EF Core/JSON, внешние источники |
-| [Serena — наш стек и практика работы](<Docs/Разработка/Serena — наш стек и практика работы.md>) | MCP-навигация, root, прогрев |
-| [Принципы харнесса](<Docs/Разработка/Принципы харнесса.md>) | почему правила и инструменты такие, что менять при адаптации |
+| [Standard for tools (Tools)](<Docs/Разработка/Стандарт разработки инструментов (Tools).md>) | layers, DTO/entity, EF Core, logging, tests |
+| [Task and doc style](<Docs/Разработка/Стиль задач и документации.md>) | file skeleton, acceptance criteria, status marks, links |
+| [Testing](<Docs/Разработка/Тестирование.md>) | unit/integration/external tests, fixtures, run commands |
+| [Architecture tests (ArchUnitNET)](<Docs/Разработка/Архитектурные тесты (ArchUnitNET).md>) | namespace/attribute/transitive rules, baseline |
+| [Code style](<Docs/Разработка/Стиль кода.md>) | formatting, declarations, EF Core/JSON, external sources |
+| [Serena practice](<Docs/Разработка/Serena — наш стек и практика работы.md>) | MCP navigation, root, warm-up |
+| [Harness principles](<Docs/Разработка/Принципы харнесса.md>) | why the rules and tools are designed this way; what to change when adapting |
 
-## Статус
+## Status
 
-Статус: pre-1.0. Основной README — русский; английская версия —
-[`README.en.md`](README.en.md). Лицензия — MIT, ниже.
+Status: pre-1.0. English is the default README; the Russian version is
+[`README.ru.md`](README.ru.md). License — MIT, see below.
 
-## Лицензия
+## License
 
-MIT — см. [LICENSE](LICENSE). Сторонние пакеты и инструменты — в
+MIT — see [LICENSE](LICENSE). Third-party packages and tools are listed in
 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
-Один компонент требует пояснения:
+One component needs a note:
 
-- `Tools/fetch-source` использует `UTF.Unknown` под MPL-1.1: это слабый копилефт — обязательства
-  касаются только файлов самой библиотеки, она используется без изменений. Уведомление и ссылка на
-  исходники — в [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+- `Tools/fetch-source` uses `UTF.Unknown` under MPL-1.1: weak copyleft — the obligations apply only to
+  the library's own files, which are used unmodified. The notice and source link are in
+  [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
-Зависимости пакета `SerenaMcpProxy` (включая `Serena.DotNet` 0.7.2) перечислены в его
-`THIRD-PARTY-NOTICES.md`.
+The dependencies of the `SerenaMcpProxy` package (including Serena.DotNet 0.7.2) are listed in its
+own `THIRD-PARTY-NOTICES.md`.
 
-AGPL-компонентов в репозитории нет.
+There are no AGPL components in this repository.
 
-## Имя
+## Name
 
-`Solo .NET Harness` — имя проекта; репозиторий — `solo-dotnet-harness`.
+`Solo .NET Harness` is the project name; the repository is `solo-dotnet-harness`.
 
 - **Tagline:** Solo-first .NET harness for AI coding agents.
 - **Description:** A repo-level harness for a solo .NET developer working with AI coding agents:
