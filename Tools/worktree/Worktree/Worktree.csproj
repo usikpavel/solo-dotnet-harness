@@ -16,7 +16,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\issues\Issues.Core\Issues.Core.csproj" />
+    <PackageReference Include="Issues.Core" Version="0.1.0" />
   </ItemGroup>
 
   <ItemGroup>

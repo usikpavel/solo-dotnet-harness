@@ -2,7 +2,7 @@
     "mcpServers": {
         "serena": {
             "type": "streamableHttp",
-            "url": "http://localhost:9181/mcp",
+            "url": "http://localhost:9182/mcp",
             "timeout": 90,
             "disabled": false
         }

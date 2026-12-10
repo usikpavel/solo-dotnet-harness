@@ -21,7 +21,7 @@
 | [text-eol](text-eol/README.md) | приведение переводов строк к одному виду: `run.cmd <файл\|каталог> […] [-Eol crlf\|lf] [-List] [-Check]`; служебные каталоги и бинарные файлы пропускаются, кодировка и BOM сохраняются. |
 | [ps-utf8-bom](ps-utf8-bom/README.md) | перезапись файла в UTF-8 с BOM (PowerShell 5.1 иначе читает `.ps1` как ANSI). |
 | [play-done](play-done/README.md) | звук завершения ответа (NAudio). |
-| [issues](issues/README.md) | задачи `Issues/`: `counter`, `find`, `show`, `status`, `move`, `review`, `resume`, `index`, `mcp`, `ui`; шаги — `Skills/issues/SKILL.md`. |
+| [issues](issues/README.md) | задачи `Issues/`: глобальный .NET tool `IssuesMcp` из NuGet, `run.cmd` — обёртка с `ISSUES_REPO`; команды `counter`, `find`, `show`, `status`, `move`, `review`, `resume`, `index`, `mcp`, `ui`; шаги — `Skills/issues/SKILL.md`. |
 | [tool-run](tool-run/README.md) | запускатор инструментов: инструмент по имени, каталогу, `.csproj` или `.exe`; свежесть по `mtime`, замыканию `ProjectReference`, `Content` с `CopyToOutputDirectory` и `<ToolDependency>`, сборка при отставании; через него — все C#-инструменты. |
 | [worktree](worktree/README.md) | рабочие деревья задач: `status`, `start`, `sync`, `merge`/`accept`, `close`, `path`; шаги — `Skills/worktree/SKILL.md`. |
 | [serena-proxy](serena-proxy/README.md) | обёртка над глобальным пакетом `SerenaMcpProxy`: пул инстансов по `root`, `GET /health`, `serena_health`, команды `status`/`ensure`/`stop`/`prune`; установка — `dotnet tool install -g SerenaMcpProxy`. |

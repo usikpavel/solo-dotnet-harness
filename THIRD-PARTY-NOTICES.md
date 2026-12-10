@@ -15,6 +15,7 @@ own solution and dependency set.
 |---|---|---|---|---|
 | NAudio | 2.2.1 | MIT | `Tools/play-done` | Permissive; notice retained |
 | SerenaMcpProxy / Serena.DotNet | 0.1.3 / 0.7.2 | MIT | Global tool, not in the repository | The backend is embedded in the package; its dependencies are in the package's own `THIRD-PARTY-NOTICES.md` |
+| IssuesMcp (`issues`) | 0.1.0 | MIT | Global tool, not in the repository | Installed with `dotnet tool install -g IssuesMcp`; `Tools/issues/run.cmd` is a thin wrapper with `ISSUES_REPO` |
 | PlantUML native build | 1.2026.10 | GPL | Downloaded at runtime by `Tools/uml` | Not distributed with this repository; runs locally |
 | roslyn-language-server | current | MIT | Installed at runtime by the `SerenaMcpProxy` package | Not distributed with this repository |
 | UTF.Unknown | 2.8.0 | MPL-1.1 | NuGet dependency of `Tools/fetch-source` | Weak copyleft: the library files remain under MPL-1.1; used unmodified; source at https://github.com/CharsetDetector/UTF-unknown |
@@ -23,6 +24,7 @@ own solution and dependency set.
 
 | Package | Version | License | Scope |
 |---|---|---|---|
+| Issues.Core | 0.1.0 | MIT | runtime |
 | Microsoft.ApplicationInsights | 2.23.0 | MIT | test |
 | Microsoft.DiaSymReader | 2.2.10 | MIT | test |
 | Microsoft.Extensions.AI.Abstractions | 10.8.3 | MIT | runtime |

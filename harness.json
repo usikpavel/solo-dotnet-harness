@@ -1,3 +1,8 @@
 {
-  "solution": "Source Code/Source Code.slnx"
+  "solution": "Source Code/Source Code.slnx",
+  "ports": {
+    "issuesUi": 9181,
+    "serenaProxy": 9182,
+    "serenaFirst": 9183
+  }
 }

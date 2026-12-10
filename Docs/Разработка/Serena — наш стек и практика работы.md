@@ -7,7 +7,7 @@
 
 | Компонент | Что это | Где |
 |---|---|---|
-| Клиент | Comate: MCP-сервер `serena` по `streamableHttp` | `.comate/mcp.json` (`http://localhost:9181/mcp`) |
+| Клиент | Comate: MCP-сервер `serena` по `streamableHttp` | `.comate/mcp.json` (`http://localhost:9182/mcp`) |
 | Прокси | точка входа: пул инстансов по каталогу, `root`, кэш `tools/list`, переподключение | глобальный пакет `SerenaMcpProxy`, обёртка `Tools/serena-proxy/run.cmd` |
 | Бэкенд | `Serena.DotNet` 0.7.2 — C#/Roslyn, встроен в пакет | исходники — в публичном репозитории пакета (ссылка на [странице NuGet](https://www.nuget.org/packages/SerenaMcpProxy)) |
 

@@ -3,12 +3,12 @@ using System.Text.Json;
 namespace Tools.Common.Repo;
 
 /// <summary>
-/// Настройки харнесса из `harness.json` в корне репозитория. Пока одна настройка — путь главного
-/// solution; по умолчанию `Source Code/Source Code.slnx`. Файла нет — канонический default: так
+/// Настройки харнесса из `harness.json` в корне репозитория: путь главного solution и порты проекта.
+/// По умолчанию solution — `Source Code/Source Code.slnx`. Файла нет — канонический default: так
 /// инструменты работают в старых деревьях и тестовых репозиториях; файл есть — он источник истины,
-/// пустое поле и битый JSON — ошибка.
+/// пустое поле и битый JSON — ошибка. Порты необязательны: их проверяет `Tools/check`.
 /// </summary>
-public sealed record HarnessSettings(string Solution)
+public sealed record HarnessSettings(string Solution, HarnessPorts? Ports = null)
 {
     public const string FileName = "harness.json";
 
@@ -66,3 +66,6 @@ public sealed record HarnessSettings(string Solution)
         => Path.GetDirectoryName(SolutionPath(repoRoot))
            ?? throw new InvalidOperationException($"{FileName}: не удалось определить каталог solution");
 }
+
+/// <summary>Порты проекта: просмотрщик задач, точка входа прокси и первый порт пула инстансов.</summary>
+public sealed record HarnessPorts(int IssuesUi, int SerenaProxy, int SerenaFirst);

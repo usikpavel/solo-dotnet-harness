@@ -57,6 +57,9 @@ harness assumes one owner and one active agent loop; contributors can join separ
 Главный solution продукта задан в `harness.json` (поле `solution`); каталог solution — корень кода.
 По умолчанию — `Source Code/Source Code.slnx`, корень — `Source Code/`. Проекты — в каталоге solution.
 
+Порты проекта заданы там же, в поле `ports`: `issuesUi`, `serenaProxy`, `serenaFirst`.
+`.vscode/tasks.json` и `.comate/mcp.json` обязаны совпадать; проверка — `Tools/check`, шаг `ports`.
+
 Рабочие деревья задач — **вне репозитория**: каталог `.<project> worktrees` на одном уровне с каталогом проекта; дерево задачи — `<NNN>-<slug>` внутри. Корень задаётся в `Tools/worktree` через `--worktrees-root` или `appsettings.Local.json` (не в git); шаблон `appsettings.json` хранит только `BaseBranch`, значение по умолчанию — `.<repo> worktrees`.
 
 ## Code Style & Conventions
@@ -86,7 +89,8 @@ harness assumes one owner and one active agent loop; contributors can join separ
 - **README — по `Docs/Разработка/Принципы создания README.md`:** каждая команда один раз, установка —
   подразделами по режимам, без дублей команд и ссылок; публичный README — на английском и русском,
   содержимое синхронизировано; наверху — плашки shields.io: версия, ОС, NuGet (если есть), встроенный
-  бэкенд (имя и версия).
+  бэкенд (имя и версия); **сразу после описания — короткий раздел о реальной пользе:** что становится
+  проще, кому и когда инструмент не подходит; без давления и маркетингового тона.
 - **Связанные репозитории ссылаются друг на друга:** в README потребителя — ссылка на репозиторий
   зависимости; в README зависимости — строка «используется в …» со ссылкой. Правило — для всех
   публичных репозиториев.
@@ -351,6 +355,11 @@ overbuilding relative to the request. Стиль, `reuse` и `custom-rules` не
 
 ## What Agent Should Know
 
+- **`issues` — глобальный .NET tool `IssuesMcp`:** команда `issues`; `Tools/issues/run.cmd` — обёртка
+  с `ISSUES_REPO`, исходников в харнессе нет. Установка — `dotnet tool install -g IssuesMcp`;
+  исходники и релизы — [issues-mcp](https://github.com/usikpavel/issues-mcp).
+- **Порты проекта — только в `harness.json`** (поле `ports`: `issuesUi`, `serenaProxy`, `serenaFirst`);
+  `.vscode/tasks.json` и `.comate/mcp.json` обязаны совпадать, проверка — `Tools/check`, шаг `ports`.
 - **Первоисточники — через `Tools/fetch-source`** (gzip, кодировка, UTF-8 на выходе); результат читаем из
   файла. Команды с кириллицей — через `Tools/console-utf8` (stdout/stderr в UTF-8-файлы; `suspect` ловит
   порчу, код 1 — есть подозрения). **Не измеряй кириллицу через `>`** — PowerShell пишет UTF-16.

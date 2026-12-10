@@ -119,7 +119,7 @@ Lock самосборки не связан с mutex `Local\tool-run-build`, п�
    проекта. Если по этому пути exe нет — поиск по `bin/**` (при `PLATFORM=saas` сборка лежит
    в `bin\saas\Release`, не в `bin\Release`).
 3. Свежесть: максимум `mtime` по `*.cs`, `*.csproj`, `*.props`, `*.targets`, `*.resx`, `*.razor` каталога
-   инструмента **и замыкания `ProjectReference`** (у `worktree` — `Tools/issues/Issues`), плюс общие файлы
+   инструмента **и замыкания `ProjectReference`** (у `worktree` — `Tools.Common`; `Issues.Core` идёт пакетом), плюс общие файлы
    репозитория `global.json`, `Directory.Build.props`, `Directory.Build.targets`, `.editorconfig`.
    Файлы под **`wwwroot/**` считаются исходниками независимо от расширения** (статика копируется в вывод
    целиком). Сравнение — с самым новым файлом **каталога вывода** (exe и скопированная статика): сборка

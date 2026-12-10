@@ -2,16 +2,16 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Serena MCP (9181)",
+      "label": "Serena MCP (9182)",
       "type": "shell",
       "command": "${workspaceFolder}\\Tools\\serena-proxy\\run.cmd",
       "args": [
         "--transport",
         "http",
         "--port",
-        "9181",
-        "--first-port",
         "9182",
+        "--first-port",
+        "9183",
         "--root",
         "${workspaceFolder}"
       ],
@@ -33,13 +33,13 @@
       "problemMatcher": []
     },
     {
-      "label": "Просмотр задач (9180)",
+      "label": "Просмотр задач (9181)",
       "type": "shell",
       "command": "${workspaceFolder}\\Tools\\issues\\run.cmd",
       "args": [
         "ui",
         "--port",
-        "9180"
+        "9181"
       ],
       "isBackground": true,
       "presentation": {

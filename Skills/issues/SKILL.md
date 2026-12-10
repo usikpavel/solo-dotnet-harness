@@ -6,7 +6,7 @@ description: >-
 
 # Issues
 
-Инструмент — `Tools\issues\run.cmd`; команды и опции — `Tools/issues/README.md`; инварианты — `AGENTS.md`,
+Инструмент — `Tools\issues\run.cmd` (обёртка над глобальным `issues` из `IssuesMcp`, задаёт `ISSUES_REPO`); команды и опции — `Tools/issues/README.md`; инварианты — `AGENTS.md`,
 «Issues Workflow».
 
 1. **Прочитать** — `show <NNN[.M]>` (`--path-only` — **абсолютный** путь). **Любой агент, включая

@@ -1,7 +1,11 @@
 @echo off
-rem issues: counter, status, find and show for Issues/** (see README.md).
-rem Сборку и актуальность бинарника проверяет Tools\tool-run.
+rem issues: глобальный .NET tool IssuesMcp; обёртка задаёт корень репозитория (see README.md).
 setlocal
 for %%I in ("%~dp0..\..") do set "ROOT=%%~fI"
-rem Без call: аргументы не проходят повторный разбор, % в них сохраняется.
-"%ROOT%\Tools\tool-run\run.cmd" "%~dp0." -- %* & call exit /b %%ERRORLEVEL%%
+set "ISSUES_REPO=%ROOT%"
+where issues >nul 2>nul
+if errorlevel 1 (
+  echo issues: глобальный инструмент не найден. Установите: dotnet tool install -g IssuesMcp
+  exit /b 1
+)
+issues %* & call exit /b %%ERRORLEVEL%%

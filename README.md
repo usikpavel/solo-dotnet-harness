@@ -15,11 +15,41 @@ Solo .NET Harness is a package of rules, skills, C# tools and a git workflow tha
 into a predictable agent workplace. It is not a prompt collection: a task has a number and a branch,
 a branch has its own worktree, "done" has a green check, and a release has a tag and a clean export.
 
+## Why this package
+
+An agent writes code confidently, but the process around the code usually runs on trust. It forgets
+which task is in progress, edits the wrong branch, runs a stale binary, silently corrupts non-ASCII
+text in the console, and breaks relative links in documentation. The more of these small failures,
+the less you trust the result and the more time you spend checking.
+
+### What becomes easier
+
+- **A task is a file, not a chat message.** Number, queue, acceptance criteria, subtasks, review gate.
+- **One task — one branch and one worktree.** Parallel work does not interfere; "wrong branch" becomes
+  a tool error, not a surprise.
+- **"Done" is a command.** `Tools\check` runs the repository checks, `Tools\status` reports state,
+  `Tools\ctx` meters the cost of the rules in the agent's context.
+- **Tools cannot go stale.** Every C# tool rebuilds when its sources are newer than its binary.
+- **Text does not get corrupted silently.** Cyrillic, CJK and pages in national encodings go through
+  tools that make the encoding visible.
+- **Documentation does not drift.** Relative links, `%20` in paths, line endings and diagrams are
+  checked by commands.
+
+### When it is not a fit
+
+- **You need a shared tracker for people outside the repository.** The queue lives in the repository
+  and has no server; for people who never open the code, use GitHub Issues, Jira or a similar service.
+- **You have a team running many agents in parallel on one repository.** The default is one owner and
+  one active agent loop; contributors join individual task branches.
+- **You work on Linux or macOS.** The harness is Windows-oriented: launchers are batch files, and
+  onboarding stops with a clear blocker. Use a Windows VM; native support is not available yet.
+- **You do not use git.** Tasks, branches and worktrees are built on git; without it the workflow
+  does not work.
+
 ## Quick start
 
 Requirements: Windows 10/11, .NET 10 SDK. The harness is Windows-oriented: launchers are batch files
-and some tools rely on Windows console behavior. On Linux/macOS onboarding stops with a clear blocker —
-use a Windows VM; native Linux and macOS support is not available yet.
+and some tools rely on Windows console behavior.
 
 **First run.** Open the folder in your agent and say:
 
@@ -38,40 +68,17 @@ Tools\check\run.cmd
 Tools\status\run.cmd
 ```
 
-## Why this package
-
-An agent writes code confidently, but the process around the code usually runs on trust. It forgets
-which task is in progress, edits the wrong branch, runs a stale binary, silently corrupts non-ASCII
-text in the console, and breaks relative links in documentation. The more of these small failures,
-the less you trust the result and the more time you spend checking.
-
-Solo .NET Harness covers exactly that layer:
-
-- **A task is a file, not a chat message.** Number, queue, acceptance criteria, subtasks, review gate.
-- **One task — one branch and one worktree.** Parallel work does not interfere; "wrong branch" becomes
-  a tool error, not a surprise.
-- **"Done" is a command.** `Tools\check` runs the repository checks, `Tools\status` reports state,
-  `Tools\ctx` meters the cost of the rules in the agent's context.
-- **Tools cannot go stale.** Every C# tool rebuilds when its sources are newer than its binary.
-- **Text does not get corrupted silently.** Cyrillic, CJK and pages in national encodings go through
-  tools that make the encoding visible.
-- **Documentation does not drift.** Relative links, `%20` in paths, line endings and diagrams are
-  checked by commands.
-
-The harness assumes one owner and one active agent loop. That is a deliberate default: tasks,
-branches, worktrees and the counter live in git, with no server and no shared database. Other
-developers can join individual tasks on their own branches; the owner remains the integrator.
-
 ## Workflow: task → branch → worktree → review → dev
 
-### Tasks: `Issues/` and `Tools/issues`
+### Tasks: `Issues/` and the `issues` tool
 
 A task is a markdown file `Issues/<queue>/NNN. <Category> - <name>.md`. Queues: `Immediately`,
 `Backlog`, `In Progress`, `Review`, `Delayed`, `Declined`, `Done`. Subtasks are `NNN.M` with their own
 subdirectory. Only `issues counter reserve` issues a number: the counter is shared by all worktrees,
 `COUNTER.md` is written by the tool and committed to `dev`.
 
-`Tools/issues` can:
+The `issues` tool is the global `IssuesMcp` .NET tool; `Tools/issues/run.cmd` is a thin wrapper that
+sets `ISSUES_REPO`. Install: `dotnet tool install -g IssuesMcp`. It can:
 
 - `show <NNN>` / `find <NNN>` — read a task or locate it across all worktrees, without manual search
   through directories with non-ASCII names;
@@ -79,7 +86,7 @@ subdirectory. Only `issues counter reserve` issues a number: the counter is shar
 - `move` / `review` — move the file to another queue or submit it to `Review` in one command, with a
   hash check;
 - `status --strict` — the review gate: a ready file cannot stay in `In Progress`;
-- `ui` — a local read-only viewer of all tasks and worktrees at `http://127.0.0.1:9180`;
+- `ui` — a local read-only viewer of all tasks and worktrees at `http://127.0.0.1:9181`;
 - `mcp` — a stdio MCP server `project` with `issues_*` and `project_*` tools.
 
 Why it helps: work state is visible in git history instead of agent memory; a task is found by number
@@ -168,7 +175,7 @@ suspect` returns code `1` on `cjk-cp866.txt`. Fixtures and the second scenario a
 
 The package ships with a preconfigured MCP server:
 
-- **`serena`** — `.comate/mcp.json`, `streamableHttp` transport, `http://localhost:9181/mcp`. It is
+- **`serena`** — `.comate/mcp.json`, `streamableHttp` transport, `http://localhost:9182/mcp`. It is
   `Tools/serena-proxy`, a thin wrapper around the global `SerenaMcpProxy` package: a pool of Serena
   instances per root, warm-up, `GET /health` and the `serena_health` tool, plus `status`, `ensure`,
   `stop`, `prune`. One proxy serves many roots, including task worktrees; each project has its own
@@ -177,10 +184,11 @@ The package ships with a preconfigured MCP server:
   embedded in the package; the harness does not vendor its sources. The proxy lives in its own
   repository: [usikpavel/serena-mcp-proxy](https://github.com/usikpavel/serena-mcp-proxy).
 
-A second server is `Tools/issues`: `run.cmd mcp` starts a stdio MCP server `project` with `issues_*`
-and `project_*` (`status`, `worktree_status`, `check`, `build`, `test`). It sees tasks from all
-worktrees and uses an inter-process lock; the CLI remains for humans and operations outside MCP. It is
-not enabled in `.comate/mcp.json` by default — add a line if you want to manage tasks from the agent.
+A second server is the `issues` tool: `issues mcp` (or `Tools\issues\run.cmd mcp`) starts a stdio MCP
+server `project` with `issues_*` and `project_*` (`status`, `worktree_status`, `check`, `build`, `test`).
+It sees tasks from all worktrees and uses an inter-process lock; the CLI remains for humans and
+operations outside MCP. It is not enabled in `.comate/mcp.json` by default — add a line if you want to
+manage tasks from the agent.
 
 The `code-navigation` skill explains how to search and edit code through Serena, why `root` is
 required on every call, and what to do when the client refuses.

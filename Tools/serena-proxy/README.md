@@ -22,7 +22,7 @@ serena-mcp-proxy --version
 HTTP-режим — у каждого проекта свой порт:
 
 ```cmd
-Tools\serena-proxy\run.cmd --transport http --port 9181 --first-port 9182 --root "<repo>"
+Tools\serena-proxy\run.cmd --transport http --port 9182 --first-port 9183 --root "<repo>"
 ```
 
 Порт проекта фиксируется в `.vscode/tasks.json` и `.comate/mcp.json`; они должны совпадать. Один

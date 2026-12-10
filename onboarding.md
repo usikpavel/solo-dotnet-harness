@@ -12,12 +12,15 @@
 `Issues/` (+ `COUNTER.md`), `README.md`, `MEMORY.md`, `onboarding.md`. Опционально: `Docs/`, `RnD/`,
 `Temp/`, `Source Code/`, остальные `Tools/`.
 
+Глобальные .NET-инструменты: `IssuesMcp` (команда `issues`, обёртка `Tools\issues\run.cmd`) и
+`SerenaMcpProxy`; их ставит агент, исходников в харнессе нет.
+
 **Что заменить в первую очередь:**
 
 | Где | Что |
 |---|---|
 | `AGENTS.md` | «Project Identity», стек, решение о worktrees |
-| `harness.json` | путь к главному solution |
+| `harness.json` | путь к главному solution и порты проекта (`ports`) |
 | `Tools/worktree/Worktree/appsettings.Local.json` | корень рабочих деревьев (не в git) |
 | `.comate/mcp.json` | порт Serena |
 | `README.md`, `MEMORY.md` | описание проекта и индекс памяти |
@@ -130,7 +133,7 @@ Windows, не запускай `.cmd` и не притворяйся, что с�
 | `Tools/worktree/Worktree/appsettings.Local.json` | `WorktreesRoot` → `<родитель>\.<проект> worktrees`; файл не в git, `appsettings.json` остаётся шаблоном |
 | `Skills/worktree/SKILL.md` | путь к рабочим деревьям |
 | `.comate/rules/serena-root.mdr` | пример `root="<каталог проекта>"` |
-| `.comate/mcp.json` | адрес Serena; порт проекта, например `http://localhost:9181/mcp` |
+| `.comate/mcp.json` | адрес Serena; порт проекта из `harness.json` (`ports.serenaProxy`) |
 | `Tools/*/README.md`, комментарии, тесты | старое имя проекта и старые пути в примерах |
 
 
@@ -144,41 +147,53 @@ Windows, не запускай `.cmd` и не притворяйся, что с�
 У каждого проекта **свой** порт прокси Serena. Один проект — один порт; общий прокси на несколько
 проектов — только явный выбор, не правило по умолчанию.
 
-| Сервис | Как задаётся | Пример для этого проекта |
+Источник истины — `harness.json`, поле `ports`:
+
+```json
+{
+  "solution": "Source Code/Source Code.slnx",
+  "ports": { "issuesUi": 9180, "serenaProxy": 9181, "serenaFirst": 9182 }
+}
+```
+
+| Поле | Сервис | Как используется |
 |---|---|---|
-| Просмотрщик задач | `Tools\issues\run.cmd ui --port <порт>` | 9180 |
-| `serena-mcp-proxy` (HTTP) | `.comate/mcp.json`, запуск прокси `--port <порт>` | 9181 |
-| Инстансы Serena | запуск прокси `--first-port <порт+1>` | 9182+ |
+| `issuesUi` | Просмотрщик задач | `Tools\issues\run.cmd ui --port <issuesUi>` |
+| `serenaProxy` | `serena-mcp-proxy` (HTTP) | `.comate/mcp.json`, запуск прокси `--port <serenaProxy>` |
+| `serenaFirst` | Инстансы Serena | запуск прокси `--first-port <serenaFirst>` |
 
 Правила:
 
-- порт проекта — в диапазоне 9100–9199;
-- порт точки входа и первый порт пула задаются вместе: `--port N --first-port N+1`;
-- порт из `.vscode/tasks.json` и `url` из `.comate/mcp.json` должны совпадать;
+- порт — в диапазоне 9100–9199;
+- `serenaFirst = serenaProxy + 1`;
+- `issuesUi` не совпадает с `serenaProxy`;
+- `.vscode/tasks.json` и `.comate/mcp.json` содержат те же числа; расхождение ловит `Tools\check`,
+  шаг `ports`;
 - диапазоны проектов не пересекаются: например, проект A — 9181/9182+, проект B — 9121/9122+,
   проект C — 9201/9202+;
 - несколько окон одного проекта делят один прокси: второе окно получит «порт занят» и подключится
   к первому; это нормально.
 
-Если порт занят чужим процессом, поменяйте его в `.comate/mcp.json`, `.vscode/tasks.json` и командах
-запуска. После смены `.comate/mcp.json` клиент MCP перечитывает конфиг только при перезапуске окна.
+Если порт занят чужим процессом, поменяйте его в `harness.json`, `.comate/mcp.json`,
+`.vscode/tasks.json` и командах запуска; затем `Tools\check` должен остаться зелёным. После смены
+`.comate/mcp.json` клиент MCP перечитывает конфиг только при перезапуске окна.
 
 Просмотрщик задач:
 
 ```cmd
-Tools\issues\run.cmd ui --port 9180
+Tools\issues\run.cmd ui --port <issuesUi>
 ```
 
-Проверка свободности (подставь свой диапазон):
+Проверка свободности (диапазон проекта — 9100–9199):
 
 ```powershell
-Get-NetTCPConnection -State Listen | Where-Object { $_.LocalPort -ge 9180 -and $_.LocalPort -le 9199 }
+Get-NetTCPConnection -State Listen | Where-Object { $_.LocalPort -ge 9100 -and $_.LocalPort -le 9199 }
 ```
 
 Запуск прокси с портами проекта:
 
 ```cmd
-Tools\serena-proxy\run.cmd --transport http --port 9181 --first-port 9182 --root "<каталог проекта>"
+Tools\serena-proxy\run.cmd --transport http --port <serenaProxy> --first-port <serenaFirst> --root "<каталог проекта>"
 ```
 
 ### MCP-прокси Serena
@@ -289,9 +304,10 @@ Tools\issues\run.cmd counter set 0
 | winget | `winget --version` | встроен (App Installer); нет — Microsoft Store |
 | VS Code / студия | `code --version` | `winget install --id Microsoft.VisualStudioCode -e --source winget` |
 | C# Dev Kit (опционально) | `code --list-extensions` | `code --install-extension ms-dotnettools.csdevkit` |
-| Serena MCP | `curl.exe -s http://localhost:9181/health` | `.comate/mcp.json` + `.vscode/tasks.json`; агент создаёт и проверяет |
+| Serena MCP | `curl.exe -s http://localhost:9182/health` | `.comate/mcp.json` + `.vscode/tasks.json`; агент создаёт и проверяет |
+| IssuesMcp (`issues`) | `issues --version` | `dotnet tool install -g IssuesMcp --version 0.1.0`; обёртка — `Tools\issues\run.cmd` с `ISSUES_REPO` |
 
-Node.js нужен только для JS-теста `node --test Tools/issues/Issues.Tests/view-model.test.js`; для работы
+Node.js нужен только для JS-теста `node --test tests/Issues.Tests/view-model.test.js`; для работы
 харнесса не обязателен. После установки перезапусти терминал: PATH обновляется только в новом процессе.
 
 `code` не в PATH — в VS Code выполни `Shell Command: Install 'code' command in PATH`.
@@ -303,12 +319,13 @@ Node.js нужен только для JS-теста `node --test Tools/issues/I
 | все проверки | `Tools\check\run.cmd` | код `0` |
 | состояние | `Tools\status\run.cmd` | очереди, деревья, предупреждения |
 | счётчик | `Tools\issues\run.cmd counter get` | число и следующий номер |
+| глобальный инструмент issues | `issues --version` | `0.1.0` |
 | звук (опционально) | `Tools\play-done\run.cmd` | звук завершения, если инструмент есть в копии |
 
 В Comate stdout дочернего процесса декодируется как GBK и кириллица ломается. Запускай проверки через
 `Tools\console-utf8\run.cmd Tools\check\run.cmd` и читай `.out/stdout.txt`.
 
-Serena: сервер в конфиге MCP называется `serena` (`http://localhost:9181/mcp`). В каждом вызове передавай
+Serena: сервер в конфиге MCP называется `serena` (`http://localhost:9182/mcp`). В каждом вызове передавай
 `root="<каталог проекта>"`; без `root` прокси отказывает. Serena не подключена — проверь и настрой сам:
 `.comate/mcp.json`, запуск прокси из `.vscode/tasks.json` или командой из раздела «Порты
 проекта», перезапуск окна. Встроенный поиск — только временный обход с задачей `Infra`.
@@ -341,7 +358,8 @@ Serena: сервер в конфиге MCP называется `serena` (`http:
 - Нужны: .NET 10 SDK, **git** (обязателен: ветки и рабочие деревья задач), PowerShell. Расширения:
   C# Dev Kit (для `Tools/`); расширение Git удобно, но не обязательно.
 - Терминал: `chcp 65001` для UTF-8. Не измеряй кириллицу через `>` — PowerShell пишет UTF-16.
-- Задачи — `.vscode/tasks.json`: «Serena MCP (9181)» (9181/9182) и «Просмотр задач (9180)» (9180).
+- Задачи — `.vscode/tasks.json`: «Serena MCP (9181)» и «Просмотр задач (9180)»; числа берутся из
+  `harness.json`.
   `runOn: folderOpen` запускает их при открытии папки; вывод — в отдельной панели `Terminal`, не в панели
   `Output`. Если студия не читает `.vscode/tasks.json`, запускай команды из `раздел «Порты проекта»`
   вручную.
@@ -349,7 +367,7 @@ Serena: сервер в конфиге MCP называется `serena` (`http:
   процесс нужно закрыть.
 - Переводы строк не меняй вручную: `.gitattributes` и `.editorconfig` задают CRLF, проверка — `Tools\text-eol`.
 - MCP: `.comate/mcp.json` — для Comate. Другое расширение VS Code читает свой файл (например,
-  `.vscode/mcp.json`); сервер тот же — `serena` по адресу `http://localhost:9181/mcp`.
+  `.vscode/mcp.json`); сервер тот же — `serena` по адресу `http://localhost:9182/mcp`.
 - Правила: вход — `AGENTS.md`. Если расширение ищет собственный файл инструкций, сделай тонкий указатель
   на `AGENTS.md`, а не копию правил.
 

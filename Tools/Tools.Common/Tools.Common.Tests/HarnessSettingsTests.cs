@@ -51,6 +51,27 @@ public sealed class HarnessSettingsTests
     }
 
     [Test]
+    public async Task Ports_Read_From_Harness_Json()
+    {
+        using var temp = new TempDirectory();
+        File.WriteAllText(
+            Path.Combine(temp.Path, HarnessSettings.FileName),
+            """
+            {
+              "solution": "src/Product.slnx",
+              "ports": { "issuesUi": 9180, "serenaProxy": 9181, "serenaFirst": 9182 }
+            }
+            """);
+
+        var settings = HarnessSettings.Load(temp.Path);
+
+        await Assert.That(settings.Ports).IsNotNull();
+        await Assert.That(settings.Ports!.IssuesUi).IsEqualTo(9180);
+        await Assert.That(settings.Ports.SerenaProxy).IsEqualTo(9181);
+        await Assert.That(settings.Ports.SerenaFirst).IsEqualTo(9182);
+    }
+
+    [Test]
     public async Task Empty_Solution_Throws()
     {
         using var temp = new TempDirectory();

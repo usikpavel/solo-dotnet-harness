@@ -56,8 +56,8 @@ public static class CheckRunner
                 () => Task.FromResult(ScriptLanguageCheck.Run(repoRoot))),
             await RunStepAsync("licenses", logger,
                 () => Task.FromResult(LicenseNoticesCheck.Run(repoRoot))),
-            await RunStepAsync("onboarding", logger,
-                () => Task.FromResult(OnboardingCheck.Run(repoRoot))),
+            await RunStepAsync("ports", logger,
+                () => Task.FromResult(PortsCheck.Run(repoRoot))),
             await RunStepAsync("review", logger,
                 () => ToolCheckAsync(
                     repoRoot, "issues", "review",
