@@ -55,7 +55,7 @@ public sealed class SourceSnapshot : IDisposable
             var candidate = entries[0];
             if (Directory.Exists(Path.Combine(candidate, "Tools"))
                 || File.Exists(Path.Combine(candidate, "AGENTS.md"))
-                || File.Exists(Path.Combine(candidate, "harness.json")))
+                || File.Exists(Path.Combine(candidate, ".solodotnetharness", "harness.json")))
                 return candidate;
         }
 

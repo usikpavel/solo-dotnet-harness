@@ -20,7 +20,8 @@
 | Где | Что |
 |---|---|
 | `AGENTS.md` | «Project Identity», стек, решение о worktrees |
-| `harness.json` | путь к главному solution и порты проекта (`ports`) |
+| `.solodotnetharness/harness.json` | путь к главному solution и порты проекта (`ports`) |
+| `.solodotnetharness/` | `harness.json` — настройки проекта; `installed.json` — чек раскатки, его пишет `harness-update`, руками не правим |
 | `Tools/worktree/Worktree/appsettings.Local.json` | корень рабочих деревьев (не в git) |
 | `.comate/mcp.json` | порт Serena |
 | `README.md`, `MEMORY.md` | описание проекта и индекс памяти |
@@ -133,7 +134,7 @@ Windows, не запускай `.cmd` и не притворяйся, что с�
 | `Tools/worktree/Worktree/appsettings.Local.json` | `WorktreesRoot` → `<родитель>\.<проект> worktrees`; файл не в git, `appsettings.json` остаётся шаблоном |
 | `Skills/worktree/SKILL.md` | путь к рабочим деревьям |
 | `.comate/rules/serena-root.mdr` | пример `root="<каталог проекта>"` |
-| `.comate/mcp.json` | адрес Serena; порт проекта из `harness.json` (`ports.serenaProxy`) |
+| `.comate/mcp.json` | адрес Serena; порт проекта из `.solodotnetharness/harness.json` (`ports.serenaProxy`) |
 | `Tools/*/README.md`, комментарии, тесты | старое имя проекта и старые пути в примерах |
 
 
@@ -147,7 +148,7 @@ Windows, не запускай `.cmd` и не притворяйся, что с�
 У каждого проекта **свой** порт прокси Serena. Один проект — один порт; общий прокси на несколько
 проектов — только явный выбор, не правило по умолчанию.
 
-Источник истины — `harness.json`, поле `ports`:
+Источник истины — `.solodotnetharness/harness.json`, поле `ports`:
 
 ```json
 {
@@ -170,11 +171,15 @@ Windows, не запускай `.cmd` и не притворяйся, что с�
 - `.vscode/tasks.json` и `.comate/mcp.json` содержат те же числа; расхождение ловит `Tools\check`,
   шаг `ports`;
 - диапазоны проектов не пересекаются: например, проект A — 9181/9182+, проект B — 9121/9122+,
-  проект C — 9201/9202+;
+  проект C — 9161/9162+;
+- свободный диапазон проверяй и по `harness.json` соседних проектов: незапущенный проект не виден
+  в `Get-NetTCPConnection`, но его порты уже заняты;
+- поле `solution` обязательно, даже если кода нет: оставьте шаблонный пустой
+  `Source Code/Source Code.slnx` — иначе сборка дерева падает с `MSB1009`;
 - несколько окон одного проекта делят один прокси: второе окно получит «порт занят» и подключится
   к первому; это нормально.
 
-Если порт занят чужим процессом, поменяйте его в `harness.json`, `.comate/mcp.json`,
+Если порт занят чужим процессом, поменяйте его в `.solodotnetharness/harness.json`, `.comate/mcp.json`,
 `.vscode/tasks.json` и командах запуска; затем `Tools\check` должен остаться зелёным. После смены
 `.comate/mcp.json` клиент MCP перечитывает конфиг только при перезапуске окна.
 
@@ -268,7 +273,7 @@ git config user.email "<почта>"
 приходит битой.
 
 ```cmd
-git add .comate .vscode Docs Examples Issues Skills "Source Code" Tools AGENTS.md MEMORY.md README*.md harness.json onboarding.md .editorconfig .gitattributes .gitignore
+git add .comate .vscode Docs Examples Issues Skills "Source Code" Tools AGENTS.md MEMORY.md README*.md .solodotnetharness onboarding.md .editorconfig .gitattributes .gitignore
 git commit -F Temp\commit-message.txt
 git branch dev
 git switch dev
@@ -343,10 +348,10 @@ Serena: сервер в конфиге MCP называется `serena` (`http:
 Первая задача — маленькая и сквозная: каркас результата плюс проверка, что он открывается или запускается.
 Для презентации это может быть один слайд-каркас; для программы — минимальный запускаемый сценарий с тестом.
 
-Главный solution проекта задан в `harness.json`; каталог solution — корень кода. По умолчанию —
+Главный solution проекта задан в `.solodotnetharness/harness.json`; каталог solution — корень кода. По умолчанию —
 `Source Code/Source Code.slnx`, корень `Source Code/`. В шаблоне solution пустой; это нормально.
 Если solution пользователя в своём каталоге (например, `src/Product.slnx`), впишите путь в
-`harness.json`; корень кода станет `src/`, шаблонный `Source Code/` удалите (`git rm -r "Source Code"`)
+`.solodotnetharness/harness.json`; корень кода станет `src/`, шаблонный `Source Code/` удалите (`git rm -r "Source Code"`)
 и уберите ссылки на его README в задачах харнесса. Если проекты остаются в `Source Code/`, каталог
 не удаляйте. Лицензия — один `LICENSE` в корне; персональных шапок в файлах нет,
 настраивать нечего. Пока проектов нет, `worktree start` собирает пустой solution (код 0,
@@ -359,7 +364,7 @@ Serena: сервер в конфиге MCP называется `serena` (`http:
   C# Dev Kit (для `Tools/`); расширение Git удобно, но не обязательно.
 - Терминал: `chcp 65001` для UTF-8. Не измеряй кириллицу через `>` — PowerShell пишет UTF-16.
 - Задачи — `.vscode/tasks.json`: «Serena MCP (9181)» и «Просмотр задач (9180)»; числа берутся из
-  `harness.json`.
+  `.solodotnetharness/harness.json`.
   `runOn: folderOpen` запускает их при открытии папки; вывод — в отдельной панели `Terminal`, не в панели
   `Output`. Если студия не читает `.vscode/tasks.json`, запускай команды из `раздел «Порты проекта»`
   вручную.

@@ -31,7 +31,7 @@ public sealed class PortsCheckTests
     public async Task Missing_ports_fails()
     {
         using var root = ValidRoot();
-        root.Write("harness.json", """{ "solution": "Source Code/Source Code.slnx" }""");
+        root.Write(".solodotnetharness/harness.json", """{ "solution": "Source Code/Source Code.slnx" }""");
 
         var outcome = PortsCheck.Run(root.Path);
 
@@ -81,7 +81,7 @@ public sealed class PortsCheckTests
     public async Task First_port_must_be_next()
     {
         using var root = ValidRoot();
-        root.Write("harness.json", Ports(first: 9183));
+        root.Write(".solodotnetharness/harness.json", Ports(first: 9183));
 
         var outcome = PortsCheck.Run(root.Path);
 
@@ -93,7 +93,7 @@ public sealed class PortsCheckTests
     public async Task Proxy_port_outside_range_fails()
     {
         using var root = ValidRoot();
-        root.Write("harness.json", Ports(proxy: 8080, first: 8081));
+        root.Write(".solodotnetharness/harness.json", Ports(proxy: 8080, first: 8081));
 
         var outcome = PortsCheck.Run(root.Path);
 
@@ -105,7 +105,7 @@ public sealed class PortsCheckTests
     public async Task Ui_port_must_differ_from_proxy()
     {
         using var root = ValidRoot();
-        root.Write("harness.json", Ports(ui: 9181));
+        root.Write(".solodotnetharness/harness.json", Ports(ui: 9181));
 
         var outcome = PortsCheck.Run(root.Path);
 
@@ -116,7 +116,7 @@ public sealed class PortsCheckTests
     static TempRoot ValidRoot()
     {
         var root = new TempRoot();
-        root.Write("harness.json", Ports());
+        root.Write(".solodotnetharness/harness.json", Ports());
         root.Write(
             ".comate/mcp.json",
             """{ "mcpServers": { "serena": { "url": "http://localhost:9181/mcp" } } }""");

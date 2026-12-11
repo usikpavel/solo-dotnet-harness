@@ -4,7 +4,7 @@ using Tools.Common.Repo;
 namespace Check.Features.Run;
 
 /// <summary>
-/// Проверка портов: источник истины — поле `ports` в `harness.json`; `.comate/mcp.json` и
+/// Проверка портов: источник истины — поле `ports` в `.solodotnetharness/harness.json`; `.comate/mcp.json` и
 /// `.vscode/tasks.json` должны с ним совпадать. Ловит расхождение до запуска сервисов.
 /// </summary>
 public static class PortsCheck
@@ -15,8 +15,8 @@ public static class PortsCheck
 
     public static CheckOutcome Run(string repoRoot)
     {
-        if (!File.Exists(Path.Combine(repoRoot, HarnessSettings.FileName)))
-            return new CheckOutcome("ports", true, $"{HarnessSettings.FileName} не найден");
+        if (!File.Exists(HarnessSettings.ConfigPath(repoRoot)))
+            return new CheckOutcome("ports", true, $"{HarnessSettings.RelativePath} не найден");
 
         HarnessPorts? ports;
         try
@@ -54,13 +54,13 @@ public static class PortsCheck
                  })
         {
             if (value is < MinPort or > MaxPort)
-                yield return $"harness.json: {name}={value} вне диапазона {MinPort}–{MaxPort}";
+                yield return $"{HarnessSettings.RelativePath}: {name}={value} вне диапазона {MinPort}–{MaxPort}";
         }
 
         if (ports.IssuesUi == ports.SerenaProxy)
-            yield return "harness.json: issuesUi совпадает с serenaProxy";
+            yield return $"{HarnessSettings.RelativePath}: issuesUi совпадает с serenaProxy";
         if (ports.SerenaFirst != ports.SerenaProxy + 1)
-            yield return $"harness.json: serenaFirst должен быть {ports.SerenaProxy + 1}";
+            yield return $"{HarnessSettings.RelativePath}: serenaFirst должен быть {ports.SerenaProxy + 1}";
     }
 
     static IEnumerable<string> McpProblems(string repoRoot, int proxyPort)

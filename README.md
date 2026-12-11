@@ -6,8 +6,9 @@
 ![OS](https://img.shields.io/badge/OS-Windows%2010%2F11-lightgrey)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![serena-mcp-proxy](https://img.shields.io/badge/serena--mcp--proxy-0.1.3-blueviolet)](https://github.com/usikpavel/serena-mcp-proxy)
+[![issues-mcp](https://img.shields.io/badge/issues--mcp-0.1.2-blueviolet)](https://github.com/usikpavel/issues-mcp)
 
-[Русский](README.ru.md) | [English](README.md)
+[English](README.md) | [Русский](README.ru.md)
 
 **A repository as a workplace for an AI coding agent, built for a solo .NET developer.**
 
@@ -24,6 +25,8 @@ the less you trust the result and the more time you spend checking.
 
 ### What becomes easier
 
+- **The agent saves tokens:** Serena navigates the code instead of grep, repeated commands are collected
+  into tools, and the agent's memory and documentation stay tidy.
 - **A task is a file, not a chat message.** Number, queue, acceptance criteria, subtasks, review gate.
 - **One task — one branch and one worktree.** Parallel work does not interfere; "wrong branch" becomes
   a tool error, not a surprise.
@@ -91,6 +94,10 @@ sets `ISSUES_REPO`. Install: `dotnet tool install -g IssuesMcp`. It can:
 
 Why it helps: work state is visible in git history instead of agent memory; a task is found by number
 from any worktree; submitting for review is a command with an exit code, not an agreement.
+
+[![Issues viewer](assets/issues-ui.png)](assets/issues-ui.png)
+
+*Click the image to open the full-size screenshot.*
 
 ### Branches and worktrees: `Tools/worktree`
 
@@ -190,6 +197,8 @@ It sees tasks from all worktrees and uses an inter-process lock; the CLI remains
 operations outside MCP. It is not enabled in `.comate/mcp.json` by default — add a line if you want to
 manage tasks from the agent.
 
+The tool lives in its own repository: [usikpavel/issues-mcp](https://github.com/usikpavel/issues-mcp).
+
 The `code-navigation` skill explains how to search and edit code through Serena, why `root` is
 required on every call, and what to do when the client refuses.
 
@@ -262,13 +271,3 @@ The dependencies of the `SerenaMcpProxy` package (including Serena.DotNet 0.7.2)
 own `THIRD-PARTY-NOTICES.md`.
 
 There are no AGPL components in this repository.
-
-## Name
-
-`Solo .NET Harness` is the project name; the repository is `solo-dotnet-harness`.
-
-- **Tagline:** Solo-first .NET harness for AI coding agents.
-- **Description:** A repo-level harness for a solo .NET developer working with AI coding agents:
-  rules, skills, C# tools, issue queue and worktrees. Solo-first, not solo-only.
-- **Topics:** `ai-agents`, `agent-harness`, `coding-agent`, `agents-md`, `dotnet`, `csharp`,
-  `issue-driven-development`, `worktree`, `solo-developer`.

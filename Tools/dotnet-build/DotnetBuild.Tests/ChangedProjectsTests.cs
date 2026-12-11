@@ -44,8 +44,9 @@ public sealed class ChangedProjectsTests
 
             var source = Path.Combine(root, "Source Code");
             Directory.CreateDirectory(source);
+            Directory.CreateDirectory(Path.Combine(root, ".solodotnetharness"));
             File.WriteAllText(
-                Path.Combine(root, "harness.json"),
+                Path.Combine(root, ".solodotnetharness", "harness.json"),
                 """{ "solution": "src/Product.slnx" }""");
 
             var solution = Path.Combine(root, "src", "Product.slnx");

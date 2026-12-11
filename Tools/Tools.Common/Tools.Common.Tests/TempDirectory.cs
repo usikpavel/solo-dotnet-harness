@@ -14,9 +14,13 @@ internal sealed class TempDirectory : IDisposable
     public string Write(string name, byte[] content)
     {
         var full = System.IO.Path.Combine(Path, name);
+        Directory.CreateDirectory(System.IO.Path.GetDirectoryName(full)!);
         File.WriteAllBytes(full, content);
         return full;
     }
+
+    public string Write(string name, string content)
+        => Write(name, System.Text.Encoding.UTF8.GetBytes(content));
 
     public void Dispose()
     {

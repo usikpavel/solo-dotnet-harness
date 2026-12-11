@@ -3,7 +3,7 @@
 Сборка и тесты решения «Source Code»: `dotnet build`/`dotnet test` с отфильтрованным выводом, чтобы агент
 видел только ошибки и упавшие тесты. Полный вывод всегда пишется в `.out/<режим>.log` (UTF-8).
 
-Главный solution — путь из `harness.json` (по умолчанию `Source Code/Source Code.slnx`); каталог
+Главный solution — путь из `.solodotnetharness/harness.json` (по умолчанию `Source Code/Source Code.slnx`); каталог
 solution — корень кода для `all`, `test --list` и поиска проектов; `Tools/` исключён.
 
 ## Запуск
@@ -130,7 +130,7 @@ dotnet-build.slnx                      солюшн (saas-платформа)
 global.json                            раннер тестов Microsoft.Testing.Platform (см. стандарт)
 run.cmd                                запуск с автосборкой, ставит DOTNET_BUILD_HOME
 DotnetBuild/Program.cs                 корневая команда, сброс PLATFORM, четыре подкоманды
-DotnetBuild/Common/RepoPaths.cs        каталог инструмента → корень, harness.json/«Source Code», .out
+DotnetBuild/Common/RepoPaths.cs        каталог инструмента → корень, .solodotnetharness/harness.json, «Source Code», .out
 DotnetBuild/Common/DotnetRunner.cs     запуск dotnet, полный лог в файл
 DotnetBuild/Features/Cli/CliOptions.cs общие опции (длинные имена + прежние PS-имена)
 DotnetBuild/Features/Build/            build: разбор целей, сборка, свежесть зависимостей

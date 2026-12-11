@@ -41,6 +41,7 @@ harness assumes one owner and one active agent loop; contributors can join separ
 
 ```
 <repo>/                            # корень git-репозитория
+├── .solodotnetharness/            # harness.json — конфиг; installed.json — состояние раскатки
 ├── AGENTS.md  MEMORY.md            # правила агента и индекс памяти
 ├── Docs/                           # документация (индекс — Docs/README.md)
 ├── Issues/                         # задачи markdown, очереди — «Issues Workflow»
@@ -49,16 +50,20 @@ harness assumes one owner and one active agent loop; contributors can join separ
 ├── RnD/                            # заметки автора: агент не создаёт и не удаляет
 ├── Temp/                           # временные файлы агента, в git не идут
 ├── TestResults/                    # результаты прогонов тестов, в git не идут
-└── Source Code/                    # главный solution (путь в harness.json)
+└── Source Code/                    # главный solution (путь из harness.json)
     ├── Libraries/                  # переиспользуемые библиотеки
     └── <Project>/                  # проекты продукта, появляются по задачам
 ```
 
-Главный solution продукта задан в `harness.json` (поле `solution`); каталог solution — корень кода.
+Главный solution продукта задан в `.solodotnetharness/harness.json` (поле `solution`); каталог solution — корень кода.
 По умолчанию — `Source Code/Source Code.slnx`, корень — `Source Code/`. Проекты — в каталоге solution.
 
 Порты проекта заданы там же, в поле `ports`: `issuesUi`, `serenaProxy`, `serenaFirst`.
 `.vscode/tasks.json` и `.comate/mcp.json` обязаны совпадать; проверка — `Tools/check`, шаг `ports`.
+
+`.solodotnetharness/harness.json` — единственный человеческий конфиг харнесса. Рядом `installed.json` —
+состояние раскатки: его пишет `harness-update`, руками не правим; `project.json` — только
+исключения обновления. Подробности — [Конфигурация харнесса](<Docs/Разработка/Конфигурация харнесса.md>).
 
 Рабочие деревья задач — **вне репозитория**: каталог `.<project> worktrees` на одном уровне с каталогом проекта; дерево задачи — `<NNN>-<slug>` внутри. Корень задаётся в `Tools/worktree` через `--worktrees-root` или `appsettings.Local.json` (не в git); шаблон `appsettings.json` хранит только `BaseBranch`, значение по умолчанию — `.<repo> worktrees`.
 
@@ -358,7 +363,7 @@ overbuilding relative to the request. Стиль, `reuse` и `custom-rules` не
 - **`issues` — глобальный .NET tool `IssuesMcp`:** команда `issues`; `Tools/issues/run.cmd` — обёртка
   с `ISSUES_REPO`, исходников в харнессе нет. Установка — `dotnet tool install -g IssuesMcp`;
   исходники и релизы — [issues-mcp](https://github.com/usikpavel/issues-mcp).
-- **Порты проекта — только в `harness.json`** (поле `ports`: `issuesUi`, `serenaProxy`, `serenaFirst`);
+- **Порты проекта — только в `.solodotnetharness/harness.json`** (поле `ports`: `issuesUi`, `serenaProxy`, `serenaFirst`);
   `.vscode/tasks.json` и `.comate/mcp.json` обязаны совпадать, проверка — `Tools/check`, шаг `ports`.
 - **Первоисточники — через `Tools/fetch-source`** (gzip, кодировка, UTF-8 на выходе); результат читаем из
   файла. Команды с кириллицей — через `Tools/console-utf8` (stdout/stderr в UTF-8-файлы; `suspect` ловит

@@ -1,7 +1,7 @@
 # check
 
 Проверки правил репозитория одной командой: пробелы в диффе, ссылки в markdown, переводы строк,
-frontmatter skills, уведомления о лицензиях, порты из `harness.json`, свежесть бинарников
+frontmatter skills, уведомления о лицензиях, порты из `.solodotnetharness/harness.json`, свежесть бинарников
 инструментов.
 
 ## Зачем
@@ -49,7 +49,7 @@ Comate декодирует stdout дочернего процесса как GB
 | frontmatter skills | `SkillFrontmatterCheck` (встроенная) | не ограничивается |
 | язык скриптов | `ScriptLanguageCheck` (встроенная) | не ограничивается |
 | уведомления о лицензиях | `LicenseNoticesCheck` (встроенная) | не ограничивается |
-| порты проекта | `PortsCheck` (встроенная): `ports` из `harness.json`; `.comate/mcp.json` и `.vscode/tasks.json` совпадают, диапазон 9100–9199, `serenaFirst` = `serenaProxy`+1 | не ограничивается |
+| порты проекта | `PortsCheck` (встроенная): `ports` из `.solodotnetharness/harness.json`; `.comate/mcp.json` и `.vscode/tasks.json` совпадают, диапазон 9100–9199, `serenaFirst` = `serenaProxy`+1 | не ограничивается |
 | сдача в Review | `Tools\issues status --strict` | не ограничивается |
 | свежесть бинарников | `Tools\tool-run --check` по каждому инструменту | предупреждение, не ошибка |
 

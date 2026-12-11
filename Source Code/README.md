@@ -1,6 +1,6 @@
 # Source Code
 
-Главный solution проекта задан в `harness.json` (поле `solution`). Каталог solution — корень кода:
+Главный solution проекта задан в `.solodotnetharness/harness.json` (поле `solution`). Каталог solution — корень кода:
 `Tools/dotnet-build` (`all`, `test --list`, поиск проектов), `Tools/worktree` и `Tools/serena-proxy`
 читают этот путь. По умолчанию — `Source Code/Source Code.slnx`, корень — `Source Code/`.
 
@@ -15,5 +15,5 @@ dotnet sln "Source Code.slnx" add "Source Code/<Проект>/<Проект>.csp
 ```
 
 Если у вас уже есть главный solution в своём каталоге (например, `src/Product.slnx`), впишите путь в
-`harness.json`; корень кода станет `src/`, шаблонный `Source Code/` удалите. Если проекты остаются в
+`.solodotnetharness/harness.json`; корень кода станет `src/`, шаблонный `Source Code/` удалите. Если проекты остаются в
 `Source Code/`, каталог не удаляйте. Не оставляйте второй главный solution рядом.

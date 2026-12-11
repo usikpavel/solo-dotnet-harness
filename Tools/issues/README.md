@@ -29,8 +29,8 @@ Tools\issues\run.cmd mcp
 
 ## Порты
 
-`ui` — 9181 (`ports.issuesUi` в `harness.json`), MCP-сервер по HTTP — `mcp --http --port 9180`,
-прокси Serena — 9182. Смена портов — `harness.json` + `.vscode/tasks.json` + `.comate/mcp.json`,
+`ui` — 9181 (`ports.issuesUi` в `.solodotnetharness/harness.json`), MCP-сервер по HTTP — `mcp --http --port 9180`,
+прокси Serena — 9182. Смена портов — `.solodotnetharness/harness.json` + `.vscode/tasks.json` + `.comate/mcp.json`,
 проверка — `Tools\check`, шаг `ports`.
 
 ## Для разработки инструмента

@@ -11,7 +11,10 @@
 
 По умолчанию ставятся **все** компоненты снимка. Проектные инструменты, которых нет в снимке, не
 трогаются. `AGENTS.md`, `README.md`, `MEMORY.md`, `Docs/README.md`, `Tools/README.md`, `onboarding.md`,
-`.vscode/`, `.comate/mcp.json`, `harness.json` в набор не входят и не перезаписываются.
+`.vscode/`, `.comate/mcp.json`, `.solodotnetharness/harness.json` в набор не входят и не перезаписываются.
+
+`.solodotnetharness/` — состояние раскатки, а не общий конфиг: `installed.json` пишет сам апдейтер,
+`project.json` хранит только исключения. Настройки проекта (`solution`, `ports`) — в `.solodotnetharness/harness.json`. Подробности — [../../Docs/Разработка/Конфигурация харнесса.md](<../../Docs/Разработка/Конфигурация харнесса.md>).
 
 ## Исключения
 

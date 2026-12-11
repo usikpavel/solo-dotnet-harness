@@ -25,8 +25,8 @@ public sealed class HarnessSettingsTests
     public async Task Relative_Path_Resolved_From_Root()
     {
         using var temp = new TempDirectory();
-        File.WriteAllText(
-            Path.Combine(temp.Path, HarnessSettings.FileName),
+        temp.Write(
+            HarnessSettings.RelativePath,
             """{ "solution": "src/Product.slnx" }""");
 
         var path = HarnessSettings.SolutionPath(temp.Path);
@@ -41,8 +41,8 @@ public sealed class HarnessSettingsTests
     {
         using var temp = new TempDirectory();
         var absolute = Path.Combine(temp.Path, "elsewhere", "Product.slnx");
-        File.WriteAllText(
-            Path.Combine(temp.Path, HarnessSettings.FileName),
+        temp.Write(
+            HarnessSettings.RelativePath,
             JsonSerializer.Serialize(new { solution = absolute }));
 
         var path = HarnessSettings.SolutionPath(temp.Path);
@@ -54,8 +54,8 @@ public sealed class HarnessSettingsTests
     public async Task Ports_Read_From_Harness_Json()
     {
         using var temp = new TempDirectory();
-        File.WriteAllText(
-            Path.Combine(temp.Path, HarnessSettings.FileName),
+        temp.Write(
+            HarnessSettings.RelativePath,
             """
             {
               "solution": "src/Product.slnx",
@@ -75,7 +75,7 @@ public sealed class HarnessSettingsTests
     public async Task Empty_Solution_Throws()
     {
         using var temp = new TempDirectory();
-        File.WriteAllText(Path.Combine(temp.Path, HarnessSettings.FileName), "{}");
+        temp.Write(HarnessSettings.RelativePath, "{}");
 
         var thrown = false;
         try
@@ -94,7 +94,7 @@ public sealed class HarnessSettingsTests
     public async Task Broken_Json_Throws()
     {
         using var temp = new TempDirectory();
-        File.WriteAllText(Path.Combine(temp.Path, HarnessSettings.FileName), "{");
+        temp.Write(HarnessSettings.RelativePath, "{");
 
         var thrown = false;
         try
@@ -117,8 +117,8 @@ public sealed class HarnessSettingsTests
             Path.GetTempPath(),
             "harness-outside-" + Guid.NewGuid().ToString("N"),
             "Product.slnx");
-        File.WriteAllText(
-            Path.Combine(temp.Path, HarnessSettings.FileName),
+        temp.Write(
+            HarnessSettings.RelativePath,
             JsonSerializer.Serialize(new { solution = outside }));
 
         var thrown = false;

@@ -31,7 +31,7 @@ public sealed class RepoPathsTests
         try
         {
             File.WriteAllText(
-                Path.Combine(root, "harness.json"),
+                Path.Combine(root, ".solodotnetharness", "harness.json"),
                 """{ "solution": "src/Product.slnx" }""");
             var paths = Paths(root);
 
@@ -51,6 +51,7 @@ public sealed class RepoPathsTests
     {
         var root = Directory.CreateTempSubdirectory("dotnet-build-paths-").FullName;
         Directory.CreateDirectory(Path.Combine(root, "Source Code"));
+        Directory.CreateDirectory(Path.Combine(root, ".solodotnetharness"));
         return root;
     }
 }

@@ -3,20 +3,24 @@ using System.Text.Json;
 namespace Tools.Common.Repo;
 
 /// <summary>
-/// Настройки харнесса из `harness.json` в корне репозитория: путь главного solution и порты проекта.
+/// Настройки харнесса из `.solodotnetharness/harness.json`: путь главного solution и порты проекта.
 /// По умолчанию solution — `Source Code/Source Code.slnx`. Файла нет — канонический default: так
 /// инструменты работают в старых деревьях и тестовых репозиториях; файл есть — он источник истины,
 /// пустое поле и битый JSON — ошибка. Порты необязательны: их проверяет `Tools/check`.
 /// </summary>
 public sealed record HarnessSettings(string Solution, HarnessPorts? Ports = null)
 {
+    public const string DirectoryName = ".solodotnetharness";
     public const string FileName = "harness.json";
+    public const string RelativePath = DirectoryName + "/" + FileName;
+
+    public static string ConfigPath(string repoRoot) => Path.Combine(repoRoot, DirectoryName, FileName);
 
     public static string DefaultSolution => Path.Combine("Source Code", "Source Code.slnx");
 
     public static HarnessSettings Load(string repoRoot)
     {
-        var file = Path.Combine(repoRoot, FileName);
+        var file = ConfigPath(repoRoot);
         if (!File.Exists(file))
         {
             return new HarnessSettings(DefaultSolution);
@@ -32,12 +36,12 @@ public sealed record HarnessSettings(string Solution, HarnessPorts? Ports = null
         catch (JsonException exception)
         {
             throw new InvalidOperationException(
-                $"{FileName}: некорректный JSON — {exception.Message}", exception);
+                $"{RelativePath}: некорректный JSON — {exception.Message}", exception);
         }
 
         if (settings is null || string.IsNullOrWhiteSpace(settings.Solution))
         {
-            throw new InvalidOperationException($"{FileName}: поле solution не задано");
+            throw new InvalidOperationException($"{RelativePath}: поле solution не задано");
         }
 
         return settings;
@@ -55,7 +59,7 @@ public sealed record HarnessSettings(string Solution, HarnessPorts? Ports = null
         if (!resolved.StartsWith(root + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
         {
             throw new InvalidOperationException(
-                $"{FileName}: solution должен быть внутри репозитория — {resolved}");
+                $"{RelativePath}: solution должен быть внутри репозитория — {resolved}");
         }
 
         return resolved;
@@ -64,7 +68,7 @@ public sealed record HarnessSettings(string Solution, HarnessPorts? Ports = null
     /// <summary>Корень кода — каталог главного solution; solution обязан быть внутри репозитория.</summary>
     public static string SourceRootPath(string repoRoot)
         => Path.GetDirectoryName(SolutionPath(repoRoot))
-           ?? throw new InvalidOperationException($"{FileName}: не удалось определить каталог solution");
+           ?? throw new InvalidOperationException($"{RelativePath}: не удалось определить каталог solution");
 }
 
 /// <summary>Порты проекта: просмотрщик задач, точка входа прокси и первый порт пула инстансов.</summary>

@@ -6,8 +6,9 @@
 ![OS](https://img.shields.io/badge/OS-Windows%2010%2F11-lightgrey)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![serena-mcp-proxy](https://img.shields.io/badge/serena--mcp--proxy-0.1.3-blueviolet)](https://github.com/usikpavel/serena-mcp-proxy)
+[![issues-mcp](https://img.shields.io/badge/issues--mcp-0.1.2-blueviolet)](https://github.com/usikpavel/issues-mcp)
 
-[Русский](README.ru.md) | [English](README.md)
+[English](README.md) | [Русский](README.ru.md)
 
 **Репозиторий как рабочее место AI-агента для соло .NET-разработчика.**
 
@@ -25,6 +26,8 @@ Solo .NET Harness — это пакет правил, навыков, C#-инс�
 
 ### Что становится проще
 
+- **Агент экономит токены:** Serena навигирует по коду вместо grep, повторяющиеся команды собраны в
+  инструменты, гигиена памяти агента и документации.
 - **Задача — файл, а не сообщение в чате.** Номер, очередь, критерии приёмки, подзадачи, ревью-гейт.
 - **Одна задача — одна ветка и одно дерево.** Параллельные работы не мешают друг другу, «не та ветка»
   становится ошибкой инструмента, а не сюрпризом.
@@ -93,6 +96,10 @@ Tools\status\run.cmd
 
 Почему это удобно: состояние работы видно по git-истории, а не по памяти агента; задача находится по
 номеру из любого дерева; сдача в ревью — не договорённость, а команда с кодом возврата.
+
+[![Просмотрщик задач](assets/issues-ui.png)](assets/issues-ui.png)
+
+*Нажмите на картинку, чтобы открыть скриншот в полном размере.*
 
 ### Ветки и worktree: `Tools/worktree`
 
@@ -191,6 +198,8 @@ MCP-сервер `project` с `issues_*` и `project_*` (`status`, `worktree_sta
 операций вне MCP. В `.comate/mcp.json` он не включён по умолчанию — добавьте строку, если хотите
 управлять задачами из агента.
 
+Репозиторий инструмента — [usikpavel/issues-mcp](https://github.com/usikpavel/issues-mcp).
+
 Навык `code-navigation` описывает, как искать и править код через Serena, почему `root` обязателен в
 каждом вызове и что делать при отказе клиента.
 
@@ -264,13 +273,3 @@ MIT — см. [LICENSE](LICENSE). Сторонние пакеты и инстр�
 `THIRD-PARTY-NOTICES.md`.
 
 AGPL-компонентов в репозитории нет.
-
-## Имя
-
-`Solo .NET Harness` — имя проекта; репозиторий — `solo-dotnet-harness`.
-
-- **Tagline:** Solo-first .NET harness for AI coding agents.
-- **Description:** A repo-level harness for a solo .NET developer working with AI coding agents:
-  rules, skills, C# tools, issue queue and worktrees. Solo-first, not solo-only.
-- **Topics:** `ai-agents`, `agent-harness`, `coding-agent`, `agents-md`, `dotnet`, `csharp`,
-  `issue-driven-development`, `worktree`, `solo-developer`.
