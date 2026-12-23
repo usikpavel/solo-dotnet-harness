@@ -4,8 +4,8 @@
 
 # Solo .NET Harness
 
-[![version](https://img.shields.io/github/v/release/usikpavel/solo-dotnet-harness?label=version&color=blue)](https://github.com/usikpavel/solo-dotnet-harness/releases)
-![OS](https://img.shields.io/badge/OS-Windows%2010%2F11-lightgrey)
+[![version](https://img.shields.io/github/v/release/usikpavel/solo-dotnet-harness?label=version&color=orange)](https://github.com/usikpavel/solo-dotnet-harness/releases)
+![OS](https://img.shields.io/badge/OS-Windows%2010%2F11-blue)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![serena-mcp-proxy](https://img.shields.io/badge/serena--mcp--proxy-0.1.3-blueviolet)](https://github.com/usikpavel/serena-mcp-proxy)
 [![issues-mcp](https://img.shields.io/badge/issues--mcp-0.1.2-blueviolet)](https://github.com/usikpavel/issues-mcp)
