@@ -18,14 +18,17 @@ Solo .NET Harness is a package of rules, skills, C# tools and a git workflow tha
 into a predictable agent workplace. It is not a prompt collection: a task has a number and a branch,
 a branch has its own worktree, "done" has a green check, and a release has a tag and a clean export.
 
-## Why this package
+## What is Solo .NET Harness?
+
+Solo .NET Harness is a repository-level kit: `AGENTS.md` rules, agent skills, C# tools and the
+`Issues/` workflow live in the repository and move with it.
 
 An agent writes code confidently, but the process around the code usually runs on trust. It forgets
 which task is in progress, edits the wrong branch, runs a stale binary, silently corrupts non-ASCII
 text in the console, and breaks relative links in documentation. The more of these small failures,
 the less you trust the result and the more time you spend checking.
 
-### What becomes easier
+## Key Features
 
 - **The agent saves tokens:** Serena navigates the code instead of grep, repeated commands are collected
   into tools, and the agent's memory and documentation stay tidy.
@@ -44,7 +47,7 @@ the less you trust the result and the more time you spend checking.
 - **Documentation does not drift.** Relative links, `%20` in paths, line endings and diagrams are
   checked by commands.
 
-### When it is not a fit
+## When not to use it
 
 - **You need a shared tracker for people outside the repository.** The queue lives in the repository
   and has no server; for people who never open the code, use GitHub Issues, Jira or a similar service.
