@@ -82,7 +82,7 @@ Tools\dotnet-build\run.cmd all [-Only <подстрока>] [-Exclude <подс�
 `Tools/` (кроме `*.Tests`) **отказывает** с кодом `2` и печатает, какой `run.cmd` нужен:
 
 ```
-[dotnet-build] Tools\worktree\Worktree\Worktree.csproj: Tools/ project - build it with its run.cmd -> Tools\worktree\run.cmd
+[dotnet-build] Tools\example\Example.csproj: Tools/ project - build it with its run.cmd -> Tools\example\run.cmd
 [dotnet-build] The tool builder keeps the exe fresh (code and wwwroot). Use -Force to build here anyway.
 ```
 

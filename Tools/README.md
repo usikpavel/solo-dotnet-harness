@@ -22,12 +22,17 @@
 | [ps-utf8-bom](ps-utf8-bom/README.md) | перезапись файла в UTF-8 с BOM (PowerShell 5.1 иначе читает `.ps1` как ANSI). |
 | [play-done](play-done/README.md) | звук завершения ответа (NAudio). |
 | [issues](issues/README.md) | задачи `Issues/`: глобальный .NET tool `IssuesMcp` из NuGet, `run.cmd` — обёртка с `ISSUES_REPO`; команды `counter`, `find`, `show`, `status`, `move`, `review`, `resume`, `index`, `mcp`, `ui`; шаги — `Skills/issues/SKILL.md`. |
+| [sshjobs](sshjobs/README.md) | SSH-задачи и история: MCP + веб-панель; глобальный .NET tool `SshJobs` из NuGet, `run.cmd` — обёртка с путями проекта; `ssh_exec`/`ssh_start`/`ssh_tail`; backend — Linux (bash) и Windows (PowerShell). |
 | [tool-run](tool-run/README.md) | запускатор инструментов: инструмент по имени, каталогу, `.csproj` или `.exe`; свежесть по `mtime`, замыканию `ProjectReference`, `Content` с `CopyToOutputDirectory` и `<ToolDependency>`, сборка при отставании; через него — все C#-инструменты. |
-| [worktree](worktree/README.md) | рабочие деревья задач: `status`, `start`, `sync`, `merge`/`accept`, `close`, `path`; шаги — `Skills/worktree/SKILL.md`. |
+| [worktree](worktree/README.md) | рабочие деревья задач: глобальный .NET tool `IssueWorktree` из NuGet, `run.cmd` — обёртка с `WORKTREE_REPO`; команды `status`, `start`, `sync`, `merge`/`accept`, `close`, `path`, `prune`, `clean-temp`; шаги — `Skills/worktree/SKILL.md`. |
 | [serena-proxy](serena-proxy/README.md) | обёртка над глобальным пакетом `SerenaMcpProxy`: пул инстансов по `root`, `GET /health`, `serena_health`, команды `status`/`ensure`/`stop`/`prune`; установка — `dotnet tool install -g SerenaMcpProxy`. |
 | [harness-update](harness-update/README.md) | обновление копии харнесса в проекте из снимка: `plan` — показать, `apply` — применить; исключения — `.solodotnetharness/project.json`, миграция старых путей, без автокоммита. |
 | [fetch-source](fetch-source/README.md) | загрузка первоисточников с корректной кодировкой: `run.cmd <url>…` — gzip/deflate, определение кодировки по `meta` и профилям языков (`UTF.Unknown`), `.out` + короткий хеш URL, `--charset`, `--profile`, `--raw`, `--html`; пометка `[!] encoding guessed` — кодировка подобрана, а не подтверждена. |
 | [console-utf8](console-utf8/README.md) | запуск команд с кириллицей: stdout/stderr в UTF-8-файлы, `@<файл>` — командная строка из файла, `decode` — перекодировать файл, `suspect <файл>` — найти строки с признаками порчи кодировки (CJK, рамки CP866, `U+FFFD`), код 1 при находках. |
+
+Если для схемы нужна анимация или живой холст, посмотрите «Когда PlantUML не хватает» в
+[uml/README.md](uml/README.md): там про D2 и Excalidraw. Это внутренние эксперименты, в поставку
+харнесса они не входят.
 
 Навыки агента — `Skills/` (`issues`, `worktree`, `code-navigation`, `build`, `harness-update`,
 `subagent-review-loop`, `analysis-diagnostics`, `analysis-presentation`, `ux-best-practices`, `bb`), у каждого указатель

@@ -1,7 +1,11 @@
 @echo off
-rem worktree: operations on task worktrees (see README.md).
-rem Сборку и актуальность бинарника проверяет Tools\tool-run.
+rem worktree: операции с деревьями задач; глобальный .NET tool IssueWorktree (see README.md).
 setlocal
 for %%I in ("%~dp0..\..") do set "ROOT=%%~fI"
-rem Без call: аргументы не проходят повторный разбор, % в них сохраняется.
-"%ROOT%\Tools\tool-run\run.cmd" "%~dp0." -- %* & call exit /b %%ERRORLEVEL%%
+set "WORKTREE_REPO=%ROOT%"
+where issue-worktree >nul 2>nul
+if errorlevel 1 (
+  echo issue-worktree: глобальный инструмент не найден. Установите: dotnet tool install -g IssueWorktree
+  exit /b 1
+)
+issue-worktree %* & call exit /b %%ERRORLEVEL%%

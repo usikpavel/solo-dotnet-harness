@@ -54,6 +54,19 @@ public sealed class PortsCheckTests
     }
 
     [Test]
+    public async Task Mcp_loopback_url_passes()
+    {
+        using var root = ValidRoot();
+        root.Write(
+            ".comate/mcp.json",
+            """{ "mcpServers": { "serena": { "url": "http://127.0.0.1:9181/mcp" } } }""");
+
+        var outcome = PortsCheck.Run(root.Path);
+
+        await Assert.That(outcome.Failed).IsFalse();
+    }
+
+    [Test]
     public async Task Proxy_task_port_mismatch_fails()
     {
         using var root = ValidRoot();

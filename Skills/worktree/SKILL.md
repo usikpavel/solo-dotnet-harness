@@ -6,8 +6,11 @@ description: >-
 
 # Worktree
 
-Инструмент — `Tools\worktree\run.cmd`; деревья — в `<worktrees-root>` (задаётся `appsettings.Local.json` или `--worktrees-root`); команды и опции —
-`Tools/worktree/README.md`; инварианты — `AGENTS.md`, «Работа над задачей».
+Инструмент — глобальный .NET tool `issue-worktree` (пакет `IssueWorktree` из NuGet), обёртка —
+`Tools\worktree\run.cmd`; деревья — в `<worktrees-root>` (задаётся `appsettings.Local.json` или
+`--worktrees-root`); команды и опции — `Tools/worktree/README.md` и
+[публичный README](https://github.com/usikpavel/issue-worktree); инварианты — `AGENTS.md`,
+«Работа над задачей».
 
 0. **Перед каждым вводом автора** — `worktree sync <NNN>`: изменения `dev` сразу вливаются в рабочую
    ветку (merge, не rebase; `already-up-to-date` — без сборки). Начало или продолжение сессии — без

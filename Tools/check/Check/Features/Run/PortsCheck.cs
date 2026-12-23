@@ -92,14 +92,16 @@ public static class PortsCheck
         using (document!)
         {
             var expected = $"http://localhost:{proxyPort}/mcp";
+            var expectedLoopback = $"http://127.0.0.1:{proxyPort}/mcp";
             if (!TryGetSerenaUrl(document!.RootElement, out var url))
             {
                 yield return ".comate/mcp.json: нет mcpServers.serena.url";
                 yield break;
             }
 
-            if (!string.Equals(url, expected, StringComparison.Ordinal))
-                yield return $".comate/mcp.json: url {url} вместо {expected}";
+            if (!string.Equals(url, expected, StringComparison.Ordinal)
+                && !string.Equals(url, expectedLoopback, StringComparison.Ordinal))
+                yield return $".comate/mcp.json: url {url} вместо {expected} или {expectedLoopback}";
         }
     }
 

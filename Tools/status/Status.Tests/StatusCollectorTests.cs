@@ -144,6 +144,41 @@ public sealed class StatusCollectorTests
     }
 
     [Test]
+    public async Task Collect_allows_build_for_sources()
+    {
+        using var repo = new TempToolRepo();
+        repo.WriteTool("issues", IssuesStatusPayload);
+        repo.WriteTool("worktree", WorktreeStatusPayload);
+
+        var result = await StatusCollector.CollectAsync(
+            repo.Root,
+            "dev",
+            Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance,
+            CancellationToken.None);
+
+        await Assert.That(result.Failed).IsFalse();
+        await AssertBuildAllowedAsync(repo);
+    }
+
+    [Test]
+    public async Task Collect_task_allows_build_for_sources()
+    {
+        using var repo = new TempToolRepo();
+        repo.WriteTool("issues", IssuesStatusPayload, IssuesFoundPayload);
+        repo.WriteTool("worktree", WorktreeStatusPayload);
+
+        var result = await StatusCollector.CollectTaskAsync(
+            repo.Root,
+            "dev",
+            "186.3.8",
+            Microsoft.Extensions.Logging.Abstractions.NullLogger.Instance,
+            CancellationToken.None);
+
+        await Assert.That(result.Task).IsNotNull();
+        await AssertBuildAllowedAsync(repo);
+    }
+
+    [Test]
     public async Task Select_issue_prefers_copy_from_default_tree()
     {
         var found = new List<IssueFoundDto>
@@ -222,6 +257,18 @@ public sealed class StatusCollectorTests
         }
     }
 
+    /// <summary>
+    /// Сводка не должна запрещать сборку источников: на свежем дереве exe `worktree` ещё нет,
+    /// и `TOOLRUN_NOBUILD=1` роняет отчёт.
+    /// </summary>
+    static async Task AssertBuildAllowedAsync(TempToolRepo repo)
+    {
+        var calls = repo.Calls();
+        await Assert.That(calls.Count).IsGreaterThan(0);
+        foreach (var call in calls)
+            await Assert.That(call.Contains("nobuild=1", StringComparison.Ordinal)).IsFalse();
+    }
+
     const string IssuesStatusPayload =
         """{"baseBranch":"dev","currentBranch":"dev","counter":1,"maxIssue":1,"counterStale":false,"inProgress":[],"review":[]}""";
 
@@ -254,7 +301,7 @@ sealed class TempToolRepo : IDisposable
 
         var script = new StringBuilder()
             .AppendLine("@echo off")
-            .AppendLine($">>\"{CallsFile}\" echo {name} %*");
+            .AppendLine($">>\"{CallsFile}\" echo {name} nobuild=%TOOLRUN_NOBUILD% %*");
         if (findPayload is null)
         {
             script.AppendLine($"echo {statusPayload}");

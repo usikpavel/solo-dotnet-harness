@@ -7,6 +7,8 @@
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![serena-mcp-proxy](https://img.shields.io/badge/serena--mcp--proxy-0.1.3-blueviolet)](https://github.com/usikpavel/serena-mcp-proxy)
 [![issues-mcp](https://img.shields.io/badge/issues--mcp-0.1.2-blueviolet)](https://github.com/usikpavel/issues-mcp)
+[![sshjobs](https://img.shields.io/badge/sshjobs-0.1.0-blueviolet)](https://github.com/usikpavel/sshjobs)
+[![issue-worktree](https://img.shields.io/badge/issue--worktree-0.1.0-blueviolet)](https://github.com/usikpavel/issue-worktree)
 
 [English](README.md) | [Русский](README.ru.md)
 
@@ -28,6 +30,10 @@ Solo .NET Harness — это пакет правил, навыков, C#-инс�
 
 - **Агент экономит токены:** Serena навигирует по коду вместо grep, повторяющиеся команды собраны в
   инструменты, гигиена памяти агента и документации.
+
+- **Знания живут в репозитории.** Правила, память, задачи и решения — файлы в git, а не история
+  чата или внешнее хранилище: они не теряются при смене агента.
+
 - **Задача — файл, а не сообщение в чате.** Номер, очередь, критерии приёмки, подзадачи, ревью-гейт.
 - **Одна задача — одна ветка и одно дерево.** Параллельные работы не мешают друг другу, «не та ветка»
   становится ошибкой инструмента, а не сюрпризом.
@@ -107,6 +113,10 @@ Tools\status\run.cmd
 `issue/{NNN}-{slug}` от `dev`. Под каждую задачу создаётся отдельное рабочее дерево **вне репозитория**,
 в каталоге `.<repo> worktrees` (корень настраивается). Одна задача — одно дерево и одна ветка.
 
+Инструмент — глобальный .NET tool `IssueWorktree`; `Tools\worktree\run.cmd` — тонкая обёртка, которая
+задаёт `WORKTREE_REPO`. Установка: `dotnet tool install -g IssueWorktree`. Репозиторий инструмента:
+[usikpavel/issue-worktree](https://github.com/usikpavel/issue-worktree).
+
 ```cmd
 Tools\worktree\run.cmd start NNN --slug readme-value   :: ветка + дерево + файл задачи в In Progress
 Tools\worktree\run.cmd sync 38                        :: влить свежий dev в ветку задачи
@@ -122,7 +132,7 @@ Tools\worktree\run.cmd close 38                       :: снять дерево
 Схема цикла:
 
 ```mermaid
-flowchart LR
+flowchart TD
     A[Задача: файл в Issues/] --> B[worktree start NNN]
     B --> C[ветка issue/NNN-slug<br/>дерево NNN-slug]
     C --> D[работа + Tools/check]
@@ -199,6 +209,13 @@ MCP-сервер `project` с `issues_*` и `project_*` (`status`, `worktree_sta
 управлять задачами из агента.
 
 Репозиторий инструмента — [usikpavel/issues-mcp](https://github.com/usikpavel/issues-mcp).
+
+**По желанию — `sshjobs`.** MCP-сервер, CLI и панель для долгих SSH-задач: команда выполняется на
+удалённой машине и переживает обрыв соединения, агент запускает её, читает лог и ждёт нужную строку
+отдельными вызовами. В набор по умолчанию инструмент не входит — установка:
+`dotnet tool install -g SshJobs`. Харнесс может доставить в проект тонкую обёртку `Tools/sshjobs`;
+проект без SSH-задач её не берёт (`excludeTools` в `.solodotnetharness/project.json`). Репозиторий —
+[usikpavel/sshjobs](https://github.com/usikpavel/sshjobs).
 
 Навык `code-navigation` описывает, как искать и править код через Serena, почему `root` обязателен в
 каждом вызове и что делать при отказе клиента.

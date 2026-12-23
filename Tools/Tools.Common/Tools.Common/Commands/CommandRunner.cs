@@ -74,8 +74,11 @@ public static class CommandRunner
         info.Arguments = $"/d /s /c \"\"{runCmd}\" {string.Join(' ', arguments.Select(Quote))}\"";
 
         // проверки не собирают инструменты: пересборка на ходу ждёт 10 секунд на занятом exe.
-        // Шаг build включает сборку явно — иначе в свежем дереве exe ещё нет.
-        if (!build)
+        // Шаг build включает сборку явно — иначе в свежем дереве exe ещё нет. Наследованный запрет
+        // сборки (например, тесты под Tools\check) снимаем: явный build важнее внешнего режима.
+        if (build)
+            info.Environment.Remove("TOOLRUN_NOBUILD");
+        else
             info.Environment["TOOLRUN_NOBUILD"] = "1";
         return ExecuteAsync(info, cancellationToken, null, null);
     }

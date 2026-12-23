@@ -27,7 +27,8 @@ public static class StatusCollector
         var issuesResult = await CommandRunner.RunToolAsync(
             Path.Combine(repoRoot, "Tools", "issues"),
             ["status", "--json", "--base", baseBranch, "--repo", repoRoot],
-            cancellationToken);
+            cancellationToken,
+            build: true);
         if (issuesResult.ExitCode != 0)
         {
             logger.LogError("issues status: {Error}", ErrorText(issuesResult));
@@ -37,7 +38,8 @@ public static class StatusCollector
         var worktreesResult = await CommandRunner.RunToolAsync(
             Path.Combine(repoRoot, "Tools", "worktree"),
             ["status", "--json", "--base", baseBranch, "--repo", repoRoot],
-            cancellationToken);
+            cancellationToken,
+            build: true);
         if (worktreesResult.ExitCode != 0)
         {
             logger.LogError("worktree status: {Error}", ErrorText(worktreesResult));
@@ -76,7 +78,8 @@ public static class StatusCollector
         var findResult = await CommandRunner.RunToolAsync(
             Path.Combine(repoRoot, "Tools", "issues"),
             ["find", number, "--json", "--repo", repoRoot],
-            cancellationToken);
+            cancellationToken,
+            build: true);
         if (findResult.ExitCode != 0)
         {
             logger.LogError("issues find: {Error}", ErrorText(findResult));
@@ -102,11 +105,13 @@ public static class StatusCollector
         var issuesResult = await CommandRunner.RunToolAsync(
             Path.Combine(repoRoot, "Tools", "issues"),
             ["status", "--json", "--base", baseBranch, "--repo", repoRoot],
-            cancellationToken);
+            cancellationToken,
+            build: true);
         var worktreesResult = await CommandRunner.RunToolAsync(
             Path.Combine(repoRoot, "Tools", "worktree"),
             ["status", "--json", "--base", baseBranch, "--repo", repoRoot],
-            cancellationToken);
+            cancellationToken,
+            build: true);
         if (issuesResult.ExitCode != 0 || worktreesResult.ExitCode != 0)
         {
             logger.LogError(

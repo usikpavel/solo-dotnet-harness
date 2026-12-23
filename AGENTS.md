@@ -63,9 +63,9 @@ harness assumes one owner and one active agent loop; contributors can join separ
 
 `.solodotnetharness/harness.json` — единственный человеческий конфиг харнесса. Рядом `installed.json` —
 состояние раскатки: его пишет `harness-update`, руками не правим; `project.json` — только
-исключения обновления. Подробности — [Конфигурация харнесса](<Docs/Разработка/Конфигурация харнесса.md>).
+исключения обновления. Подробности — [Конфигурация харнесса](<Tools/harness-update/Конфигурация харнесса.md>).
 
-Рабочие деревья задач — **вне репозитория**: каталог `.<project> worktrees` на одном уровне с каталогом проекта; дерево задачи — `<NNN>-<slug>` внутри. Корень задаётся в `Tools/worktree` через `--worktrees-root` или `appsettings.Local.json` (не в git); шаблон `appsettings.json` хранит только `BaseBranch`, значение по умолчанию — `.<repo> worktrees`.
+Рабочие деревья задач — **вне репозитория**: каталог `.<project> worktrees` на одном уровне с каталогом проекта; дерево задачи — `<NNN>-<slug>` внутри. Корень задаётся в глобальном инструменте `issue-worktree` через `--worktrees-root` или `appsettings.Local.json` (`%LOCALAPPDATA%\issue-worktree\appsettings.Local.json` в Windows; не в git); шаблон `appsettings.json` хранит только `BaseBranch`, значение по умолчанию — `.<repo> worktrees`.
 
 ## Code Style & Conventions
 
@@ -160,7 +160,7 @@ overbuilding relative to the request. Стиль, `reuse` и `custom-rules` не
 - Называй сущности явно; обобщения — таблицей, механизм — прозой.
 - Ссылка на файл — markdown-ссылкой; на задачу — issues.ui; на HTTP — markdown.
 - Код — огороженным блоком с тегом языка.
-- Сложное — схемой (Mermaid или PlantUML) по предмету.
+- Сложное — схемой (Mermaid или PlantUML) по предмету; направление — сверху вниз (Mermaid `TD`).
 - Промежуточные сообщения — по ходу работы.
 - Звук завершения — `play-done` последним действием.
 - Полные правила — [Общение агента с владельцем](<Docs/Разработка/Общение агента с владельцем.md>).
@@ -329,11 +329,17 @@ overbuilding relative to the request. Стиль, `reuse` и `custom-rules` не
 - обоснования и поводы → `Docs/Разработка/Принципы харнесса.md`;
 - факты без привязки к задаче → `Docs/` (+ строка в `Docs/README.md`);
 - заметки по задаче → файл в `Issues/`;
-- **внешняя память Comate для проектных сведений не используется** — только кросс-проектное и личное.
+- **внешняя память агента не используется:** все знания по проекту хранятся только в репозитории
+  (`MEMORY.md`, `AGENTS.md`, `Docs/`, `Skills/`, `Issues/`); чат, внешнее хранилище и файлы вне
+  репозитория — не память проекта.
 
 Протокол: правка заметки → правь `MEMORY.md`/`Docs/README.md`/`Tools/README.md` в том же коммите; проверь,
 нет ли уже подходящего раздела; не дублируй `AGENTS.md`; не заводи память на временное; отложенное решение —
 задачей в `Issues/`; один авторитетный источник.
+
+- **Минимум чтений.** Чтобы добавить документ или заметку, смотри только `MEMORY.md`, индекс
+  `Docs/README.md`, один пример документа того же типа и нужный файл-источник; не обходи `Docs/`
+  и соседние документы «для контекста» — их список и назначение уже в индексе.
 
 ## Окружение
 
@@ -363,6 +369,15 @@ overbuilding relative to the request. Стиль, `reuse` и `custom-rules` не
 - **`issues` — глобальный .NET tool `IssuesMcp`:** команда `issues`; `Tools/issues/run.cmd` — обёртка
   с `ISSUES_REPO`, исходников в харнессе нет. Установка — `dotnet tool install -g IssuesMcp`;
   исходники и релизы — [issues-mcp](https://github.com/usikpavel/issues-mcp).
+- **`issue-worktree` — глобальный .NET tool `IssueWorktree`:** команда `issue-worktree`;
+  `Tools/worktree/run.cmd` — обёртка с `WORKTREE_REPO`, исходников в харнессе нет. Установка —
+  `dotnet tool install -g IssueWorktree`; исходники и релизы —
+  [issue-worktree](https://github.com/usikpavel/issue-worktree).
+- **Публикация пакета — по `Docs/Публикация и релизы.md`, §6:** до внешних действий собрать форму
+  пакета и проверки, сразу выдать автору поля NuGet Trusted Publishing и всегда писать точное
+  значение **Glob Patterns and Packages** (точный `PackageId`, без `*`, по одному в строке); секрет
+  `NUGET_USER` и права Actions `Read and write` агент ставит сам через `gh`, если прав хватает;
+  создавать репозиторий, пушить и публиковать — только по команде автора.
 - **Порты проекта — только в `.solodotnetharness/harness.json`** (поле `ports`: `issuesUi`, `serenaProxy`, `serenaFirst`);
   `.vscode/tasks.json` и `.comate/mcp.json` обязаны совпадать, проверка — `Tools/check`, шаг `ports`.
 - **Первоисточники — через `Tools/fetch-source`** (gzip, кодировка, UTF-8 на выходе); результат читаем из
@@ -378,7 +393,9 @@ overbuilding relative to the request. Стиль, `reuse` и `custom-rules` не
 - **Секреты не коммитим и не печатаем:** токены, ключи и пароли — только в локальном конфиге и
   переменных окружения; в отчётах и `Temp/` их нет.
 - **Web API:** минимальный и стабильный.
-- **Author:** владелец репозитория — опытный .NET-разработчик. Не объясняй основы .NET.
+- **Author:** владелец репозитория — опытный .NET-разработчик: основы .NET не объясняй. Интерфейсы
+  внешних сервисов (GitHub, NuGet, MCP Registry) объясняй пошагово, как новичку: это настройка аккаунта
+  или репозитория, точный путь кликов и что выбрать.
 
 ## Правила анализа больших файлов не из кодовой базы проекта
 

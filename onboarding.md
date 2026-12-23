@@ -12,8 +12,14 @@
 `Issues/` (+ `COUNTER.md`), `README.md`, `MEMORY.md`, `onboarding.md`. Опционально: `Docs/`, `RnD/`,
 `Temp/`, `Source Code/`, остальные `Tools/`.
 
-Глобальные .NET-инструменты: `IssuesMcp` (команда `issues`, обёртка `Tools\issues\run.cmd`) и
-`SerenaMcpProxy`; их ставит агент, исходников в харнессе нет.
+Глобальные .NET-инструменты: `IssuesMcp` (команда `issues`, обёртка `Tools\issues\run.cmd`),
+`SerenaMcpProxy` и `IssueWorktree` (команда `issue-worktree`, обёртка `Tools\worktree\run.cmd`); их
+ставит агент, исходников в харнессе нет.
+
+**`sshjobs` — опциональный инструмент, по умолчанию не ставится.** Он нужен, если пользователь гоняет
+долгие SSH-команды и хочет MCP-инструменты и панель: `dotnet tool install -g SshJobs`. Без явной просьбы
+пользователя в онбординге его не устанавливай. Конфиг (`hosts.json`, ключи, `known_hosts`) — проектный,
+в git не попадает.
 
 **Что заменить в первую очередь:**
 
@@ -22,7 +28,7 @@
 | `AGENTS.md` | «Project Identity», стек, решение о worktrees |
 | `.solodotnetharness/harness.json` | путь к главному solution и порты проекта (`ports`) |
 | `.solodotnetharness/` | `harness.json` — настройки проекта; `installed.json` — чек раскатки, его пишет `harness-update`, руками не правим |
-| `Tools/worktree/Worktree/appsettings.Local.json` | корень рабочих деревьев (не в git) |
+| `%LOCALAPPDATA%\issue-worktree\appsettings.Local.json` | корень рабочих деревьев (не в git; Linux — `$XDG_CONFIG_HOME/issue-worktree/`) |
 | `.comate/mcp.json` | порт Serena |
 | `README.md`, `MEMORY.md` | описание проекта и индекс памяти |
 | `Docs/README.md` | индекс документов |
@@ -131,7 +137,7 @@ Windows, не запускай `.cmd` и не притворяйся, что с�
 
 | Где | Что менять |
 |---|---|
-| `Tools/worktree/Worktree/appsettings.Local.json` | `WorktreesRoot` → `<родитель>\.<проект> worktrees`; файл не в git, `appsettings.json` остаётся шаблоном |
+| `%LOCALAPPDATA%\issue-worktree\appsettings.Local.json` | `WorktreesRoot` → `<родитель>\.<проект> worktrees`; файл не в git, шаблон `appsettings.json` в пакете остаётся шаблоном |
 | `Skills/worktree/SKILL.md` | путь к рабочим деревьям |
 | `.comate/rules/serena-root.mdr` | пример `root="<каталог проекта>"` |
 | `.comate/mcp.json` | адрес Serena; порт проекта из `.solodotnetharness/harness.json` (`ports.serenaProxy`) |
@@ -165,6 +171,7 @@ Windows, не запускай `.cmd` и не притворяйся, что с�
 
 Правила:
 
+- **Порты не подбирай сам:** спроси пользователя, какой блок назначить, или предложи дефолтный свободный блок (например, 9180–9189: UI 9180, прокси 9181, инстансы с 9182) и получи подтверждение. Не сканируй соседние проекты и Get-NetTCPConnection для поиска свободных портов без запроса;
 - порт — в диапазоне 9100–9199;
 - `serenaFirst = serenaProxy + 1`;
 - `issuesUi` не совпадает с `serenaProxy`;
@@ -224,7 +231,7 @@ dotnet tool update -g SerenaMcpProxy
 Проверка одного файла:
 
 ```cmd
-git check-ignore -v Tools\worktree\Worktree\bin\Release\net10.0\appsettings.json
+git check-ignore -v Temp\example.txt
 ```
 
 ## 5. Создай git-репозиторий
@@ -311,6 +318,7 @@ Tools\issues\run.cmd counter set 0
 | C# Dev Kit (опционально) | `code --list-extensions` | `code --install-extension ms-dotnettools.csdevkit` |
 | Serena MCP | `curl.exe -s http://localhost:9182/health` | `.comate/mcp.json` + `.vscode/tasks.json`; агент создаёт и проверяет |
 | IssuesMcp (`issues`) | `issues --version` | `dotnet tool install -g IssuesMcp --version 0.1.0`; обёртка — `Tools\issues\run.cmd` с `ISSUES_REPO` |
+| IssueWorktree (`issue-worktree`) | `issue-worktree --version` | `dotnet tool install -g IssueWorktree --version 0.1.0`; обёртка — `Tools\worktree\run.cmd` с `WORKTREE_REPO` |
 
 Node.js нужен только для JS-теста `node --test tests/Issues.Tests/view-model.test.js`; для работы
 харнесса не обязателен. После установки перезапусти терминал: PATH обновляется только в новом процессе.
@@ -325,6 +333,7 @@ Node.js нужен только для JS-теста `node --test tests/Issues.T
 | состояние | `Tools\status\run.cmd` | очереди, деревья, предупреждения |
 | счётчик | `Tools\issues\run.cmd counter get` | число и следующий номер |
 | глобальный инструмент issues | `issues --version` | `0.1.0` |
+| глобальный инструмент worktree | `issue-worktree --version` | `0.1.0` |
 | звук (опционально) | `Tools\play-done\run.cmd` | звук завершения, если инструмент есть в копии |
 
 В Comate stdout дочернего процесса декодируется как GBK и кириллица ломается. Запускай проверки через
@@ -392,7 +401,7 @@ Serena: сервер в конфиге MCP называется `serena` (`http:
 - [ ] Ответы пользователя записаны в `README.md` и `AGENTS.md`.
 - [ ] `Docs/<Проект>.md` создан, `MEMORY.md` и `Docs/README.md` на него ссылаются.
 - [ ] Старое имя проекта и старые пути не встречаются в рабочих настройках.
-- [ ] `Tools/worktree/.../appsettings.Local.json` указывает на новый корень деревьев (файл не в git).
+- [ ] `%LOCALAPPDATA%\issue-worktree\appsettings.Local.json` указывает на новый корень деревьев (файл не в git).
 - [ ] `.gitignore` закрывает `bin`, `obj`, `Temp`, секреты.
 - [ ] Все обязательные инструменты проверены: git, .NET 10 SDK, winget, VS Code/студия; отсутствующие
   установлены агентом.

@@ -7,6 +7,10 @@ public static class Migration
     [
         "Tools/serena-dotnet",
         "Tools/add-copyright",
+        "Tools/worktree/Worktree",
+        "Tools/worktree/Worktree.Tests",
+        "Tools/worktree/worktree.slnx",
+        "Tools/worktree/global.json",
         ".config/dotnet-tools.json",
     ];
 

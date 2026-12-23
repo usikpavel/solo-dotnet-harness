@@ -7,6 +7,8 @@
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![serena-mcp-proxy](https://img.shields.io/badge/serena--mcp--proxy-0.1.3-blueviolet)](https://github.com/usikpavel/serena-mcp-proxy)
 [![issues-mcp](https://img.shields.io/badge/issues--mcp-0.1.2-blueviolet)](https://github.com/usikpavel/issues-mcp)
+[![sshjobs](https://img.shields.io/badge/sshjobs-0.1.0-blueviolet)](https://github.com/usikpavel/sshjobs)
+[![issue-worktree](https://img.shields.io/badge/issue--worktree-0.1.0-blueviolet)](https://github.com/usikpavel/issue-worktree)
 
 [English](README.md) | [Русский](README.ru.md)
 
@@ -27,6 +29,10 @@ the less you trust the result and the more time you spend checking.
 
 - **The agent saves tokens:** Serena navigates the code instead of grep, repeated commands are collected
   into tools, and the agent's memory and documentation stay tidy.
+
+- **Knowledge lives in the repository.** Rules, memory, tasks and decisions are files in git, not chat
+  history or external storage: they are not lost when the agent changes.
+
 - **A task is a file, not a chat message.** Number, queue, acceptance criteria, subtasks, review gate.
 - **One task — one branch and one worktree.** Parallel work does not interfere; "wrong branch" becomes
   a tool error, not a surprise.
@@ -105,6 +111,10 @@ Branches: `main` is the stable line and only receives `dev`; `dev` is developmen
 `issue/{NNN}-{slug}` from `dev`. Every task gets its own worktree **outside the repository**, in
 `.<repo> worktrees` (the root is configurable). One task — one worktree and one branch.
 
+The tool is the global `IssueWorktree` .NET tool; `Tools\worktree\run.cmd` is a thin wrapper that
+sets `WORKTREE_REPO`. Install: `dotnet tool install -g IssueWorktree`. The tool lives in its own
+repository: [usikpavel/issue-worktree](https://github.com/usikpavel/issue-worktree).
+
 ```cmd
 Tools\worktree\run.cmd start NNN --slug readme-value   :: branch + worktree + task file in In Progress
 Tools\worktree\run.cmd sync 38                        :: merge fresh dev into the task branch
@@ -120,7 +130,7 @@ parse. Before removing a worktree it stops that root's Serena instance.
 The cycle:
 
 ```mermaid
-flowchart LR
+flowchart TD
     A[Task: file in Issues/] --> B[worktree start NNN]
     B --> C[branch issue/NNN-slug<br/>worktree NNN-slug]
     C --> D[work + Tools/check]
@@ -198,6 +208,13 @@ operations outside MCP. It is not enabled in `.comate/mcp.json` by default — a
 manage tasks from the agent.
 
 The tool lives in its own repository: [usikpavel/issues-mcp](https://github.com/usikpavel/issues-mcp).
+
+**Optional: `sshjobs`.** An MCP server, CLI and dashboard for long-running SSH jobs: a command runs on a
+remote machine and survives a dropped connection, and an agent starts it, reads the log and waits for a
+line in separate calls. The tool is not part of the default set — install it with
+`dotnet tool install -g SshJobs`. The harness can deliver a thin `Tools/sshjobs` wrapper to a project
+that works with remote hosts; a project without SSH jobs leaves it out (`excludeTools` in
+`.solodotnetharness/project.json`). Repository: [usikpavel/sshjobs](https://github.com/usikpavel/sshjobs).
 
 The `code-navigation` skill explains how to search and edit code through Serena, why `root` is
 required on every call, and what to do when the client refuses.

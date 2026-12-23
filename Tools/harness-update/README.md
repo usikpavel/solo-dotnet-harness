@@ -14,7 +14,7 @@
 `.vscode/`, `.comate/mcp.json`, `.solodotnetharness/harness.json` в набор не входят и не перезаписываются.
 
 `.solodotnetharness/` — состояние раскатки, а не общий конфиг: `installed.json` пишет сам апдейтер,
-`project.json` хранит только исключения. Настройки проекта (`solution`, `ports`) — в `.solodotnetharness/harness.json`. Подробности — [../../Docs/Разработка/Конфигурация харнесса.md](<../../Docs/Разработка/Конфигурация харнесса.md>).
+`project.json` хранит только исключения. Настройки проекта (`solution`, `ports`) — в `.solodotnetharness/harness.json`. Подробности — [Конфигурация харнесса.md](Конфигурация харнесса.md).
 
 ## Исключения
 
@@ -58,6 +58,9 @@ Tools\harness-update\run.cmd apply --source "<снимок>" --project "<кат�
 
 - `Tools/serena-dotnet` — вендоренный бэкенд;
 - `Tools/add-copyright` — удалённый инструмент;
+- `Tools/worktree/Worktree`, `Tools/worktree/Worktree.Tests` — исходники worktree до глобального
+  `IssueWorktree` (каталоги удаляются рекурсивно, вместе с `bin`/`obj`);
+- `Tools/worktree/worktree.slnx`, `Tools/worktree/global.json` — файлы старой сборки worktree;
 - `.config/dotnet-tools.json` — локальный манифест старого прокси.
 
 Старые исходники `Tools/serena-proxy` удаляются обычным обновлением: в снимке остаются только
@@ -65,13 +68,13 @@ Tools\harness-update\run.cmd apply --source "<снимок>" --project "<кат�
 
 ## Корень деревьев после обновления
 
-`Tools/worktree` по умолчанию использует `.<репозиторий> worktrees`. Если в проекте деревья лежат
+`issue-worktree` по умолчанию использует `.<репозиторий> worktrees`. Если в проекте деревья лежат
 в старом `<репозиторий> worktrees`, после `apply` они станут `foreign`: новые деревья уйдут в новый
 корень, старые не найдутся. Обновитель деревья не переносит.
 
-Два пути — оставить старый корень через `WorktreesRoot` в `appsettings.Local.json` или переселить
-деревья командой `git worktree move` — описаны в [`../worktree/README.md`](../worktree/README.md),
-раздел «Переезд корня деревьев».
+Два пути — оставить старый корень через `WorktreesRoot` в `%LOCALAPPDATA%\issue-worktree\appsettings.Local.json`
+(Linux — `$XDG_CONFIG_HOME/issue-worktree/appsettings.Local.json`) или переселить деревья командой
+`git worktree move`; подробности — в публичном README `issue-worktree`.
 
 ## Состояние
 

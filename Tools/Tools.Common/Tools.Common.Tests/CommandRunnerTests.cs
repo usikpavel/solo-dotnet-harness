@@ -7,7 +7,7 @@ namespace Tools.Common.Tests;
 
 /// <summary>
 /// Пороги внешней команды: молчание гасится по бездействию, живой прогресс — по общему пределу; вывод
-/// идёт построчно, stdin закрыт, ошибка несёт последние строки.
+/// идёт построчно, stdin закрыт, ошибка несёт последние строки; `RunToolAsync` управляет запретом сборки.
 /// </summary>
 public sealed class CommandRunnerTests
 {
@@ -99,5 +99,42 @@ public sealed class CommandRunnerTests
             "cmd.exe", ["/d", "/c", "set /p value=prompt:"], temp.Path, CancellationToken.None, limits);
 
         await Assert.That(clock.Elapsed).IsLessThan(TimeSpan.FromSeconds(5));
+    }
+
+    [Test]
+    public async Task RunTool_without_build_forbids_building()
+    {
+        using var temp = new TempDirectory();
+        temp.Write(@"fake\run.cmd", "@echo off\r\necho nobuild=%TOOLRUN_NOBUILD%\r\n");
+
+        var result = await CommandRunner.RunToolAsync(
+            System.IO.Path.Combine(temp.Path, "fake"), [], CancellationToken.None);
+
+        await Assert.That(result.Succeeded).IsTrue();
+        await Assert.That(result.StandardOutput.Trim()).IsEqualTo("nobuild=1");
+    }
+
+    [Test]
+    [NotInParallel]
+    public async Task RunTool_with_build_removes_inherited_nobuild()
+    {
+        var previous = Environment.GetEnvironmentVariable("TOOLRUN_NOBUILD");
+        Environment.SetEnvironmentVariable("TOOLRUN_NOBUILD", "1");
+        try
+        {
+            using var temp = new TempDirectory();
+            temp.Write(@"fake\run.cmd", "@echo off\r\necho nobuild=%TOOLRUN_NOBUILD%\r\n");
+
+            // наследованный запрет (так тесты запускает Tools\check) не отменяет явный шаг build
+            var result = await CommandRunner.RunToolAsync(
+                System.IO.Path.Combine(temp.Path, "fake"), [], CancellationToken.None, build: true);
+
+            await Assert.That(result.Succeeded).IsTrue();
+            await Assert.That(result.StandardOutput.Trim()).IsEqualTo("nobuild=");
+        }
+        finally
+        {
+            Environment.SetEnvironmentVariable("TOOLRUN_NOBUILD", previous);
+        }
     }
 }
