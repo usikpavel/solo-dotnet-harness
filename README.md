@@ -1,5 +1,7 @@
 ![Solo .NET Harness](Brand/logo3_horizontal_banner.jpg)
 
+![How Solo .NET Harness works: tasks, worktrees, git branches and one Serena MCP Proxy for every task tree](assets/layout.svg)
+
 # Solo .NET Harness
 
 [![version](https://img.shields.io/github/v/release/usikpavel/solo-dotnet-harness?label=version&color=blue)](https://github.com/usikpavel/solo-dotnet-harness/releases)
