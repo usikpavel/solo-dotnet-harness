@@ -1,0 +1,11 @@
+<Solution>
+  <Configurations>
+    <Platform Name="saas" />
+  </Configurations>
+  <Project Path="Crosslinks.Tests/Crosslinks.Tests.csproj">
+    <Platform Project="Any CPU" />
+  </Project>
+  <Project Path="Crosslinks/Crosslinks.csproj">
+    <Platform Project="Any CPU" />
+  </Project>
+</Solution>

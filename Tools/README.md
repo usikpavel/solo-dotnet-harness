@@ -16,6 +16,7 @@
 | [text](text/README.md) | один вход для текстовых инструментов: `run.cmd <eol\|bom\|decode\|suspect> [аргументы]` — передаёт вызов `text-eol`, `ps-utf8-bom`, `console-utf8`. |
 | [dotnet-build](dotnet-build/README.md) | сборка и тесты решения (C#): `run.cmd build [<цель>…]`, `run.cmd test <цель>`, `run.cmd all [-Only …]`; длинные имена и прежние PS-имена (`-Filter`, `-NoBuildRefs`) эквивалентны. |
 | [check](check/README.md) | проверки правил одной командой: `run.cmd [--changed] [--base dev] [--tools]` — `git diff --check`, ссылки (`md links`), переводы строк (`text-eol --check`), уведомления о лицензиях (`THIRD-PARTY-NOTICES.md`), свежесть инструментов; код 1 при находке. |
+| [crosslinks](crosslinks/README.md) | кросс-ссылки публичных README: пары из реестра, плашки с актуальной версией, обратные строки «Used by»; блокирует публикацию при находках. |
 | [status](status/README.md) | состояние одной командой: `run.cmd [--json] [--base dev]` — задачи и счётчик (`issues status --json`), деревья и Serena (`worktree status --json`), предупреждения (отставшие деревья, `Temp`, счётчик, задачи без коммитов). |
 | [ctx](ctx/README.md) | замер постоянного контекста агента: `run.cmd [--json] [--check --budget N]` — байты и ~токены `AGENTS.md`, `.comate/rules/*.mdr`, `Skills/*/SKILL.md`, `MEMORY.md`, поиск дублей строк между ними. |
 | [text-eol](text-eol/README.md) | приведение переводов строк к одному виду: `run.cmd <файл\|каталог> […] [-Eol crlf\|lf] [-List] [-Check]`; служебные каталоги и бинарные файлы пропускаются, кодировка и BOM сохраняются. |
