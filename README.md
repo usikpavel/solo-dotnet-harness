@@ -108,8 +108,6 @@ from any worktree; submitting for review is a command with an exit code, not an 
 
 [![Issues viewer](assets/issues-ui.png)](assets/issues-ui.png)
 
-*Click the image to open the full-size screenshot.*
-
 ### Branches and worktrees: `Tools/worktree`
 
 Branches: `main` is the stable line and only receives `dev`; `dev` is development; a task is a branch

@@ -110,8 +110,6 @@ Tools\status\run.cmd
 
 [![Просмотрщик задач](assets/issues-ui.png)](assets/issues-ui.png)
 
-*Нажмите на картинку, чтобы открыть скриншот в полном размере.*
-
 ### Ветки и worktree: `Tools/worktree`
 
 Ветки: `main` — стабильная линия, только вливание `dev`; `dev` — разработка; задача — ветка
