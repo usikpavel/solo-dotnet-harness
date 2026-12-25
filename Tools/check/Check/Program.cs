@@ -26,10 +26,9 @@ var repoOption = new Option<string?>("--repo")
 {
     Description = "Корень репозитория (по умолчанию — вверх от каталога exe до AGENTS.md).",
 };
-var baseOption = new Option<string>("--base", "-b")
+var baseOption = new Option<string?>("--base", "-b")
 {
-    Description = "База для --changed (по умолчанию dev).",
-    DefaultValueFactory = _ => "dev",
+    Description = "База для --changed и review (по умолчанию — baseBranch из harness.json, иначе dev).",
 };
 var changedOption = new Option<bool>("--changed")
 {
@@ -58,7 +57,7 @@ root.Options.Add(logOption);
 root.Options.Add(logLevelOption);
 root.SetAction(parse => RunAsync(
     parse.GetValue(repoOption),
-    parse.GetValue(baseOption) ?? "dev",
+    parse.GetValue(baseOption),
     parse.GetValue(changedOption),
     parse.GetValue(toolsOption),
     logger));
@@ -74,7 +73,7 @@ catch (Exception exception)
     return 1;
 }
 
-static async Task<int> RunAsync(string? repo, string baseBranch, bool changed, bool tools, ILogger logger)
+static async Task<int> RunAsync(string? repo, string? baseOptionValue, bool changed, bool tools, ILogger logger)
 {
     var repoRoot = repo ?? RepoLocator.FindFromExe();
     if (repoRoot is null)
@@ -83,9 +82,11 @@ static async Task<int> RunAsync(string? repo, string baseBranch, bool changed, b
         return 1;
     }
 
+    var baseBranch = BaseBranchResolver.Default;
     IReadOnlyList<CheckOutcome> outcomes;
     try
     {
+        baseBranch = BaseBranchResolver.Resolve(repoRoot, baseOptionValue);
         outcomes = await CheckRunner.RunAsync(repoRoot, baseBranch, changed, tools, CancellationToken.None, logger);
     }
     catch (Exception exception) when (exception is IOException or InvalidOperationException)

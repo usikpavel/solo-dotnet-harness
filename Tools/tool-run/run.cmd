@@ -1,7 +1,7 @@
 @echo off
 chcp 65001 >nul
 setlocal DisableDelayedExpansion
-rem merge может заменить этот файл, пока он работает: дальше исполняется временная копия.
+rem merge может заменить этот файл, пока он работает (задача 20): дальше исполняется временная копия.
 if "%TOOLRUN_SELF_COPY%"=="1" goto launcher
 rem Корень считаем до копирования: у копии %~dp0 — это %TEMP%.
 for %%I in ("%~dp0..\..") do set "TOOLRUN_SELF_COPY_ROOT=%%~fI"
@@ -35,8 +35,9 @@ rem Без call: аргументы не проходят повторный р�
 
 :launcher
 rem Запускатор собирает сам себя: exe нет — собрать; exe есть, но отстал от исходников — тоже собрать.
-rem Если пересобрать не удалось (файл занят старым процессом), запускаем существующий exe.
-rem Самосборка идёт под lock-каталогом в %TEMP%: два одновременных запуска — задачи
+rem Если пересобрать не удалось (файл занят долгоживущим процессом, ошибка сборки) — явная ошибка и код 1:
+rem старую сборку не запускаем (задача 49).
+rem Самосборка идёт под lock-каталогом в %TEMP% (задача 17): два одновременных запуска — задачи
 rem «Serena MCP» и «Просмотр задач» при старте студии — не собирают tool-run параллельно.
 set "PLATFORM="
 set "ROOT=%TOOLRUN_SELF_COPY_ROOT%"
@@ -44,7 +45,7 @@ if not defined ROOT for %%I in ("%~dp0..\..") do set "ROOT=%%~fI"
 set "PROJ=%ROOT%\Tools\tool-run\ToolRun\ToolRun.csproj"
 set "EXE=%ROOT%\Tools\tool-run\ToolRun\bin\Release\net10.0\tool-run.exe"
 rem Проверки запускают инструменты с TOOLRUN_NOBUILD=1: самосборка запускатора им не нужна
-rem и опасна — сборка поверх работающего tool-run ждёт занятый Tools.Common.dll.
+rem и опасна — сборка поверх работающего tool-run ждёт занятый Tools.Common.dll (задача 186.3.6.5.1).
 if "%TOOLRUN_NOBUILD%"=="1" goto run
 if exist "%EXE%" (
   "%EXE%" self-check >nul 2>&1
@@ -74,8 +75,8 @@ if %WAITED% lss 30 goto wait_loop
 if not exist "%EXE%" goto wait_missing
 "%EXE%" self-check >nul 2>&1
 if not errorlevel 1 goto run
-echo [tool-run] сборка в другом процессе идёт дольше 30 с - запускаю существующий exe
-goto run
+echo [tool-run] сборка в другом процессе идёт дольше 30 с - exe устарел, запуск остановлен, повторите позже
+exit /b 1
 :wait_missing
 rem exe нет — запускать нечего: ждём, пока lock не снимет сторожевой таймаут
 ping -n 2 127.0.0.1 >nul
@@ -95,20 +96,22 @@ goto run
 :build_now
 if exist "%EXE%" echo [tool-run] exe устарел - пересобираю
 if not exist "%EXE%" echo [tool-run] not built - building...
-dotnet build "%PROJ%" -c Release -nologo -v:q
+dotnet build "%PROJ%" -c Release -nologo -v:q -p:CopyRetryCount=0
 set "BUILD_CODE=%ERRORLEVEL%"
 call :release_lock
 if "%BUILD_CODE%"=="0" goto run
-if not exist "%EXE%" exit /b 1
-echo [tool-run] пересобрать не удалось - файл занят? запускаю существующий exe
-goto run
+:build_failed
+echo [tool-run] пересобрать не удалось (код %BUILD_CODE%) - exe устарел, запуск остановлен
+exit /b 1
 
 :build_unlocked
-rem lock создать нельзя (длинный путь, права) — прежнее поведение без сериализации
+rem lock создать нельзя (длинный путь, права) — собираем без сериализации
 echo [tool-run] lock недоступен - собираю без него
 if exist "%EXE%" echo [tool-run] exe устарел - пересобираю
 if not exist "%EXE%" echo [tool-run] not built - building...
-dotnet build "%PROJ%" -c Release -nologo -v:q || exit /b 1
+dotnet build "%PROJ%" -c Release -nologo -v:q -p:CopyRetryCount=0
+set "BUILD_CODE=%ERRORLEVEL%"
+if not "%BUILD_CODE%"=="0" goto build_failed
 goto run
 
 :take_lock

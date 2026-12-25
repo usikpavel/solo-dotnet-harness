@@ -298,20 +298,213 @@ public sealed class UpdateTests
         await Assert.That(root.GetProperty("excludedRules").EnumerateArray().Select(item => item.GetString() ?? "").ToArray()).Contains("x.mdr");
     }
 
+    [Test]
+    public async Task Busy_file_stops_apply_before_changes()
+    {
+        using var source = new TempRoot();
+        using var project = new TempRoot();
+        source.Write("Tools/aaa/run.cmd", "run");
+        source.Write("Tools/aaa/a.txt", "new-a");
+        source.Write("Tools/zzz/run.cmd", "run");
+        source.Write("Tools/zzz/busy.txt", "new-busy");
+        project.Write("Tools/aaa/run.cmd", "run");
+        project.Write("Tools/aaa/a.txt", "old-a");
+        project.Write("Tools/zzz/run.cmd", "run");
+        project.Write("Tools/zzz/busy.txt", "old-busy");
+
+        var plan = Planner.Build(source.Path, project.Path, ProjectConfig.Empty);
+
+        using (new FileStream(project.FullPath("Tools/zzz/busy.txt"), FileMode.Open, FileAccess.ReadWrite, FileShare.None))
+        {
+            var exception = await Assert.ThrowsAsync<IOException>(() =>
+            {
+                Applier.Apply(source.Path, source.Path, project.Path, plan, ProjectConfig.Empty);
+                return Task.CompletedTask;
+            });
+
+            await Assert.That(exception?.Message ?? "").Contains("Tools/zzz/busy.txt");
+            await Assert.That(project.Read("Tools/aaa/a.txt")).IsEqualTo("old-a");
+            await Assert.That(project.Exists(".solodotnetharness/installed.json")).IsFalse();
+        }
+
+        await Assert.That(project.Read("Tools/zzz/busy.txt")).IsEqualTo("old-busy");
+
+        Applier.Apply(source.Path, source.Path, project.Path, plan, ProjectConfig.Empty);
+
+        await Assert.That(project.Read("Tools/aaa/a.txt")).IsEqualTo("new-a");
+        await Assert.That(project.Read("Tools/zzz/busy.txt")).IsEqualTo("new-busy");
+        await Assert.That(project.Exists(".solodotnetharness/installed.json")).IsTrue();
+    }
+
+    [Test]
+    public async Task Busy_migration_file_stops_apply_before_changes()
+    {
+        using var source = new TempRoot();
+        using var project = new TempRoot();
+        source.Write("Tools/foo/run.cmd", "run");
+        source.Write("Tools/foo/a.txt", "new-a");
+        project.Write("Tools/foo/run.cmd", "run");
+        project.Write("Tools/foo/a.txt", "old-a");
+        project.Write("Tools/serena-dotnet/vendor.txt", "old");
+
+        var plan = Planner.Build(source.Path, project.Path, ProjectConfig.Empty);
+
+        using (new FileStream(project.FullPath("Tools/serena-dotnet/vendor.txt"), FileMode.Open, FileAccess.ReadWrite, FileShare.None))
+        {
+            var exception = await Assert.ThrowsAsync<IOException>(() =>
+            {
+                Applier.Apply(source.Path, source.Path, project.Path, plan, ProjectConfig.Empty);
+                return Task.CompletedTask;
+            });
+
+            await Assert.That(exception?.Message ?? "").Contains("Tools/serena-dotnet/vendor.txt");
+            await Assert.That(project.Read("Tools/foo/a.txt")).IsEqualTo("old-a");
+        }
+
+        Applier.Apply(source.Path, source.Path, project.Path, plan, ProjectConfig.Empty);
+
+        await Assert.That(project.Read("Tools/foo/a.txt")).IsEqualTo("new-a");
+        await Assert.That(project.Exists("Tools/serena-dotnet")).IsFalse();
+    }
+
+    const string HookExample = """
+        {
+          "hooks": {
+            "Stop": [
+              {
+                "hooks": [
+                  {
+                    "type": "command",
+                    "command": "if exist \"%WORKSPACE_DIR%\\Tools\\play-done\\run.cmd\" call \"%WORKSPACE_DIR%\\Tools\\play-done\\run.cmd\" --hook & exit /b 0",
+                    "timeout": 60
+                  }
+                ]
+              }
+            ]
+          }
+        }
+        """;
+
+    [Test]
+    public async Task Sound_hook_installs_hook_and_updates_old_agents_rule()
+    {
+        using var source = new TempRoot();
+        using var project = new TempRoot();
+        source.Write("Tools/play-done/hooks.example.json", HookExample);
+        project.Write(".solodotnetharness/harness.json", """{"sound":"hook"}""");
+        project.Write("AGENTS.md", "- Звук завершения — `play-done` последним действием.\n");
+
+        var plan = Planner.Build(source.Path, project.Path, ProjectConfig.Empty);
+        Applier.Apply(source.Path, source.Path, project.Path, plan, ProjectConfig.Empty);
+
+        await Assert.That(plan.SoundChanges.Any(action => action.Kind == SoundActionKind.InstallHook)).IsTrue();
+        await Assert.That(plan.SoundChanges.Any(action => action.Kind == SoundActionKind.UpdateAgents)).IsTrue();
+        await Assert.That(project.Exists(".comate/hooks.json")).IsTrue();
+        await Assert.That(project.Read(".comate/hooks.json")).Contains("play-done");
+        await Assert.That(project.Read("AGENTS.md")).Contains("sound");
+        await Assert.That(project.Read("AGENTS.md")).DoesNotContain(SoundSetup.OldAgentsLine);
+        await Assert.That(Planner.Build(source.Path, project.Path, ProjectConfig.Empty).IsEmpty).IsTrue();
+    }
+
+    [Test]
+    public async Task Sound_hook_merges_existing_hooks()
+    {
+        using var source = new TempRoot();
+        using var project = new TempRoot();
+        source.Write("Tools/play-done/hooks.example.json", HookExample);
+        project.Write(".solodotnetharness/harness.json", """{"sound":"hook"}""");
+        project.Write("AGENTS.md", "Звук: sound в .solodotnetharness/harness.json\n");
+        project.Write(".comate/hooks.json", """{"hooks":{"PreToolUse":[{"hooks":[{"type":"command","command":"echo pre"}]}]}}""");
+
+        var plan = Planner.Build(source.Path, project.Path, ProjectConfig.Empty);
+        Applier.Apply(source.Path, source.Path, project.Path, plan, ProjectConfig.Empty);
+
+        var hooks = project.Read(".comate/hooks.json");
+        await Assert.That(hooks).Contains("PreToolUse");
+        await Assert.That(hooks).Contains("play-done");
+        await Assert.That(Planner.Build(source.Path, project.Path, ProjectConfig.Empty).IsEmpty).IsTrue();
+    }
+
+    [Test]
+    public async Task Sound_hook_reports_followup_for_invalid_hooks_json()
+    {
+        using var source = new TempRoot();
+        using var project = new TempRoot();
+        source.Write("Tools/play-done/hooks.example.json", HookExample);
+        project.Write(".solodotnetharness/harness.json", """{"sound":"hook"}""");
+        project.Write("AGENTS.md", "Звук: sound в .solodotnetharness/harness.json\n");
+        project.Write(".comate/hooks.json", "{ invalid");
+
+        var plan = Planner.Build(source.Path, project.Path, ProjectConfig.Empty);
+
+        await Assert.That(plan.FollowUps.Any(message => message.Contains(".comate/hooks.json"))).IsTrue();
+        await Assert.That(plan.SoundChanges.Any(action => action.Kind == SoundActionKind.InstallHook)).IsFalse();
+        await Assert.That(project.Read(".comate/hooks.json")).IsEqualTo("{ invalid");
+    }
+
+    [Test]
+    public async Task Sound_missing_reports_followup_and_changes_nothing()
+    {
+        using var source = new TempRoot();
+        using var project = new TempRoot();
+        project.Write(".solodotnetharness/harness.json", """{"solution":"Source Code/Source Code.slnx"}""");
+
+        var plan = Planner.Build(source.Path, project.Path, ProjectConfig.Empty);
+
+        await Assert.That(plan.FollowUps.Any(message => message.Contains("sound"))).IsTrue();
+        await Assert.That(plan.IsEmpty).IsTrue();
+        await Assert.That(project.Exists(".comate/hooks.json")).IsFalse();
+    }
+
+    [Test]
+    public async Task Sound_agent_removes_play_done_hook()
+    {
+        using var source = new TempRoot();
+        using var project = new TempRoot();
+        source.Write("Tools/play-done/hooks.example.json", HookExample);
+        project.Write(".solodotnetharness/harness.json", """{"sound":"agent"}""");
+        project.Write(".comate/hooks.json", HookExample);
+
+        var plan = Planner.Build(source.Path, project.Path, ProjectConfig.Empty);
+        Applier.Apply(source.Path, source.Path, project.Path, plan, ProjectConfig.Empty);
+
+        await Assert.That(plan.SoundChanges.Any(action => action.Kind == SoundActionKind.RemoveHook)).IsTrue();
+        await Assert.That(project.Read(".comate/hooks.json")).DoesNotContain("play-done");
+        await Assert.That(Planner.Build(source.Path, project.Path, ProjectConfig.Empty).IsEmpty).IsTrue();
+    }
+
+    [Test]
+    public async Task Sound_off_removes_play_done_hook()
+    {
+        using var source = new TempRoot();
+        using var project = new TempRoot();
+        source.Write("Tools/play-done/hooks.example.json", HookExample);
+        project.Write(".solodotnetharness/harness.json", """{"sound":"off"}""");
+        project.Write(".comate/hooks.json", HookExample);
+
+        var plan = Planner.Build(source.Path, project.Path, ProjectConfig.Empty);
+        Applier.Apply(source.Path, source.Path, project.Path, plan, ProjectConfig.Empty);
+
+        await Assert.That(project.Read(".comate/hooks.json")).DoesNotContain("play-done");
+    }
+
     sealed class TempRoot : IDisposable
     {
         public string Path { get; } = Directory.CreateTempSubdirectory("harness-update-").FullName;
 
+        public string FullPath(string relative)
+            => System.IO.Path.Combine(Path, relative.Replace('/', System.IO.Path.DirectorySeparatorChar));
+
         public string Write(string relative, string content)
         {
-            var path = System.IO.Path.Combine(Path, relative.Replace('/', System.IO.Path.DirectorySeparatorChar));
+            var path = FullPath(relative);
             Directory.CreateDirectory(System.IO.Path.GetDirectoryName(path)!);
             File.WriteAllText(path, content);
             return path;
         }
 
         public string Read(string relative)
-            => File.ReadAllText(System.IO.Path.Combine(Path, relative.Replace('/', System.IO.Path.DirectorySeparatorChar)));
+            => File.ReadAllText(FullPath(relative));
 
         public string CreateZip()
         {

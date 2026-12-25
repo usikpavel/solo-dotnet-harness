@@ -31,8 +31,11 @@ Tools\status\run.cmd --base master
 | Ключ | Что делает |
 |---|---|
 | `--repo <путь>` | корень репозитория (по умолчанию — вверх от каталога exe до `AGENTS.md`) |
-| `--base <ветка>`, `-b` | база для «влито» и `behind` (по умолчанию `dev`) |
+| `--base <ветка>`, `-b` | база для «влито» и `behind` (по умолчанию — `baseBranch` из `harness.json`, иначе `dev`) |
 | `--json` | машинный отчёт: задачи, деревья, Serena, предупреждения |
+
+Если в `.solodotnetharness/harness.json` задано поле `baseBranch`, ключ `--base` не нужен: в проекте с
+`master` инструмент сам берёт `master`. `--base` — разовое переопределение.
 
 Своей логики очередей и деревьев у инструмента нет: он вызывает `Tools\issues\run.cmd status --json` и
 `Tools\worktree\run.cmd status --json` и собирает ответ. Корень передаётся источникам явно (`--repo`),

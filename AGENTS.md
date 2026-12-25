@@ -61,6 +61,10 @@ harness assumes one owner and one active agent loop; contributors can join separ
 Порты проекта заданы там же, в поле `ports`: `issuesUi`, `serenaProxy`, `serenaFirst`.
 `.vscode/tasks.json` и `.comate/mcp.json` обязаны совпадать; проверка — `Tools/check`, шаг `ports`.
 
+Ветка — база задач и сравнения изменений — задана там же, в поле `baseBranch`; нет поля — `dev`.
+`--base` в командной строке перекрывает настройку; проекты с основной веткой не `dev` (например,
+`master`) указывают поле явно.
+
 `.solodotnetharness/harness.json` — единственный человеческий конфиг харнесса. Рядом `installed.json` —
 состояние раскатки: его пишет `harness-update`, руками не правим; `project.json` — только
 исключения обновления. Подробности — [Конфигурация харнесса](<Tools/harness-update/Конфигурация харнесса.md>).
@@ -162,9 +166,9 @@ overbuilding relative to the request. Стиль, `reuse` и `custom-rules` не
 - Называй сущности явно; обобщения — таблицей, механизм — прозой.
 - Ссылка на файл — markdown-ссылкой; на задачу — issues.ui; на HTTP — markdown.
 - Код — огороженным блоком с тегом языка.
-- Сложное — схемой (Mermaid или PlantUML) по предмету; направление — сверху вниз (Mermaid `TD`).
+- Сложное — схемой (Mermaid или PlantUML) по предмету; диаграммы — вертикальные, не горизонтальные (`flowchart TD`/`TB`), `LR` и другие горизонтальные раскладки — только по прямой просьбе автора.
 - Промежуточные сообщения — по ходу работы.
-- Звук завершения — `play-done` последним действием.
+- Звук завершения — по полю `sound` в `.solodotnetharness/harness.json`: `hook` — Stop-хук Comate, `agent` — агент вызывает `play-done` последним действием, `off` — выключен. Подробности — `Tools/play-done/README.md`.
 - Полные правила — [Общение агента с владельцем](<Docs/Разработка/Общение агента с владельцем.md>).
 
 ## Автономность и принятие решений

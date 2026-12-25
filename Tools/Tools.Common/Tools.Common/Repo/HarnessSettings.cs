@@ -3,12 +3,13 @@ using System.Text.Json;
 namespace Tools.Common.Repo;
 
 /// <summary>
-/// Настройки харнесса из `.solodotnetharness/harness.json`: путь главного solution и порты проекта.
-/// По умолчанию solution — `Source Code/Source Code.slnx`. Файла нет — канонический default: так
-/// инструменты работают в старых деревьях и тестовых репозиториях; файл есть — он источник истины,
-/// пустое поле и битый JSON — ошибка. Порты необязательны: их проверяет `Tools/check`.
+/// Настройки харнесса из `.solodotnetharness/harness.json`: путь главного solution, порты и ветка
+/// по умолчанию для задач. По умолчанию solution — `Source Code/Source Code.slnx`. Файла нет —
+/// канонический default: так инструменты работают в старых деревьях и тестовых репозиториях; файл есть —
+/// он источник истины, пустое поле и битый JSON — ошибка. Порты и ветка необязательны: порты проверяет
+/// `Tools/check`, ветку читают инструменты через `BaseBranchResolver`.
 /// </summary>
-public sealed record HarnessSettings(string Solution, HarnessPorts? Ports = null)
+public sealed record HarnessSettings(string Solution, HarnessPorts? Ports = null, string? BaseBranch = null)
 {
     public const string DirectoryName = ".solodotnetharness";
     public const string FileName = "harness.json";
@@ -42,6 +43,11 @@ public sealed record HarnessSettings(string Solution, HarnessPorts? Ports = null
         if (settings is null || string.IsNullOrWhiteSpace(settings.Solution))
         {
             throw new InvalidOperationException($"{RelativePath}: поле solution не задано");
+        }
+
+        if (settings.BaseBranch is not null && string.IsNullOrWhiteSpace(settings.BaseBranch))
+        {
+            throw new InvalidOperationException($"{RelativePath}: поле baseBranch не задано");
         }
 
         return settings;

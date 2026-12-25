@@ -33,7 +33,7 @@ internal static class ToolBuilder
   public static BuildOutcome Build(ToolProject project)
   {
     // Мьютекс один на все инструменты: у них общий Tools.Common, и две параллельные сборки
-    // (прокси и UI при старте студии) валят друг другу CSC — CS2012.
+    // (прокси и UI при старте студии) валят друг другу CSC — CS2012 (задача 214.9).
     using var mutex = new Mutex(false, BuildMutexName);
     try
     {
@@ -67,6 +67,8 @@ internal static class ToolBuilder
       startInfo.ArgumentList.Add("-nologo");
       startInfo.ArgumentList.Add("-v:q");
       startInfo.ArgumentList.Add("-maxcpucount:" + MaxCpuCount.ToString());
+      // занятый файл — ошибка сразу, без десяти повторов копирования по секунде (задача 49)
+      startInfo.ArgumentList.Add("-p:CopyRetryCount=0");
       startInfo.Environment.Remove("PLATFORM");
 
       using var process = Process.Start(startInfo)
@@ -92,7 +94,7 @@ internal static class ToolBuilder
   }
 
   /// <summary>
-  /// Взять контейнер дерева, не вступая в него: держит его прокси, а сборка лишь кладёт туда
+  /// Взять контейнер дерева (задача 204), не вступая в него: держит его прокси, а сборка лишь кладёт туда
   /// себя (`TryAssign`). Контейнера нет (прокси не запущен) — создаём и держим до конца сборки: узлы MSBuild
   /// умирают вместе с ним, запускатор и запускаемый следом инструмент остаются снаружи.
   /// </summary>
@@ -112,7 +114,7 @@ internal static class ToolBuilder
     return job;
   }
 
-  /// <summary>Сборка упала на занятом файле — можно работать существующим exe.</summary>
+  /// <summary>Сборка упала на занятом файле — запускатор останавливается с явной ошибкой (задача 49).</summary>
   internal static bool LockedFiles(string output)
   {
     foreach (var marker in LockMarkers)

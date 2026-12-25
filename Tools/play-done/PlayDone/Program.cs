@@ -1,20 +1,44 @@
 using System.CommandLine;
-using System.Text;
 using NAudio.Wave;
+using PlayDone.Features.Hook;
 using Tools.Common.Text;
 
-    ConsoleOutput.Utf8();
+ConsoleOutput.Utf8();
 
 var soundArgument = new Argument<FileInfo>("sound")
 {
     Description = "Путь к mp3-файлу (обычно Tools/Done.mp3).",
+    Arity = ArgumentArity.ZeroOrOne,
+};
+var hookOption = new Option<bool>("--hook")
+{
+    Description = "Режим Stop-хука Comate: без ожидания звука и с проверкой Temp/play-done.mute.",
 };
 
 var root = new RootCommand("play-done — проиграть звук завершения ответа агента.");
 root.Arguments.Add(soundArgument);
+root.Options.Add(hookOption);
 root.SetAction(parseResult =>
 {
     var file = parseResult.GetValue(soundArgument);
+    if (parseResult.GetValue(hookOption))
+    {
+        string? stdin = null;
+        if (Console.IsInputRedirected)
+        {
+            try
+            {
+                stdin = Console.In.ReadToEnd();
+            }
+            catch
+            {
+                // Битый или закрытый stdin не должен ломать Stop-хук.
+            }
+        }
+
+        return HookMode.Run(file?.FullName, stdin);
+    }
+
     if (file is null || !file.Exists)
     {
         Console.Error.WriteLine($"sound file not found: {file?.FullName ?? "(не задан)"}");

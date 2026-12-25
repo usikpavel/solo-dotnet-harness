@@ -15,10 +15,9 @@ var repoOption = new Option<string?>("--repo")
 {
     Description = "Корень репозитория (по умолчанию — вверх от каталога exe до AGENTS.md).",
 };
-var baseOption = new Option<string>("--base", "-b")
+var baseOption = new Option<string?>("--base", "-b")
 {
-    Description = "Ветка, относительно которой считается «влито» (по умолчанию dev).",
-    DefaultValueFactory = _ => "dev",
+    Description = "Ветка, относительно которой считается «влито» (по умолчанию — baseBranch из harness.json, иначе dev).",
 };
 var jsonOption = new Option<bool>("--json")
 {
@@ -38,7 +37,7 @@ root.Options.Add(baseOption);
 root.Options.Add(jsonOption);
 root.SetAction(parse => RunAsync(
     parse.GetValue(repoOption),
-    parse.GetValue(baseOption) ?? "dev",
+    parse.GetValue(baseOption),
     parse.GetValue(numberArgument),
     parse.GetValue(jsonOption),
     logger));
@@ -54,7 +53,7 @@ catch (Exception exception)
     return 1;
 }
 
-static async Task<int> RunAsync(string? repo, string baseBranch, string? number, bool json, ILogger logger)
+static async Task<int> RunAsync(string? repo, string? baseOptionValue, string? number, bool json, ILogger logger)
 {
     var repoRoot = RepoLocator.Resolve(repo, AppContext.BaseDirectory);
     if (repoRoot is null)
@@ -62,6 +61,8 @@ static async Task<int> RunAsync(string? repo, string baseBranch, string? number,
         logger.LogError("Не найден корень репозитория (AGENTS.md). Укажите --repo.");
         return 1;
     }
+
+    var baseBranch = BaseBranchResolver.Resolve(repoRoot, baseOptionValue);
 
     if (number is { Length: > 0 })
     {

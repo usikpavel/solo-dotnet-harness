@@ -12,6 +12,14 @@ dotnet tool update -g IssuesMcp
 
 Проверка: `issues --version`. Исходники и полная документация — [usikpavel/issues-mcp](https://github.com/usikpavel/issues-mcp).
 
+Пока работает долгоживущий процесс инструмента — просмотр задач (`issues ui`, в том числе задача VS Code
+«Просмотр задач») или MCP-сервер (`issues mcp`, `issues mcp --http`), — пакет в
+`%USERPROFILE%\.dotnet\tools\.store` занят, и `dotnet tool update -g IssuesMcp` падает с
+`Access to the path ... is denied`. Перед обновлением остановите такие процессы (закройте задачу или
+снимите их: `Get-Process issues -ErrorAction SilentlyContinue | Stop-Process -Force`), после — запустите
+снова. Короткие команды (`show`, `status`, `move` и другие) просто дождитесь: пока они идут, обновлять
+не нужно.
+
 ## Обёртка
 
 `run.cmd` ставит `ISSUES_REPO` в корень этого репозитория и вызывает `issues %*`. Глобальный инструмент
@@ -26,6 +34,12 @@ Tools\issues\run.cmd mcp
 
 Команды (`counter`, `find`, `show`, `status`, `move`, `review`, `resume`, `index`, `mcp`, `ui`) и
 опции — в публичном README. Шаги и инварианты — `Skills/issues/SKILL.md`, `AGENTS.md`.
+
+## Ветка
+
+База задач — поле `baseBranch` в `.solodotnetharness/harness.json`; нет поля — `dev`. От неё зависят
+`status`, `review`, `resume` и команды `counter`: счётчик меняется в основном дереве на этой ветке.
+Ключ `--base` (где он есть у команды) перекрывает настройку.
 
 ## Порты
 

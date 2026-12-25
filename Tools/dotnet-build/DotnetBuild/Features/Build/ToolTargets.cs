@@ -4,7 +4,7 @@ namespace DotnetBuild.Features.Build;
 
 /// <summary>
 /// Проекты инструментов (`Tools/**`, кроме `*.Tests`) собирает их `run.cmd` через `Tools/tool-run`:
-/// он учитывает статику `wwwroot/**` и собирает Release. Здесь такие цели отклоняются.
+/// он учитывает статику `wwwroot/**` и собирает Release. Здесь такие цели отклоняются (задача `196`).
 /// </summary>
 public static class ToolTargets
 {

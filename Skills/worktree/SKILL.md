@@ -12,6 +12,9 @@ description: >-
 [публичный README](https://github.com/usikpavel/issue-worktree); инварианты — `AGENTS.md`,
 «Работа над задачей».
 
+База задач — `--base`, иначе `baseBranch` из `.solodotnetharness/harness.json`, иначе `BaseBranch` из
+`appsettings` (по умолчанию `dev`).
+
 0. **Перед каждым вводом автора** — `worktree sync <NNN>`: изменения `dev` сразу вливаются в рабочую
    ветку (merge, не rebase; `already-up-to-date` — без сборки). Начало или продолжение сессии — без
    разницы. Грязное дерево — отказ, не форсировать. Затем `Tools\status\run.cmd`: очереди, деревья,
@@ -24,7 +27,9 @@ description: >-
 3. **Serena** — `root="<путь дерева>"` в каждом вызове; первый вызов — холодный старт, повтори.
 4. **Готово к ревью** — `Tools\check\run.cmd` зелёный, файл задачи в `Issues/Review/`; в `dev` не вливать.
 5. **После ревью** — `accept <NNN> --done` (merge `--no-ff`, снятие дерева, файл в `Issues/Done`);
-   `Done` ведёт автор — `--done` только явным флагом.
+   `Done` ведёт автор — `--done` только явным флагом. Если merge и дерево сняты, а `git mv` упал
+   с `Permission denied` (кратковременная блокировка файла) — перенести файл вручную:
+   `Tools\issues\run.cmd move <NNN> --tree default --to Done`.
 
 `close <NNN>` снимает дерево и ветку.
 

@@ -29,7 +29,7 @@ public sealed class StatusCollectorTests
         [],
         false,
         "прокси не отвечает",
-        ["дерево  отстало от dev на 7 коммит(ов)"]);
+        ["дерево задачи 181 отстало от dev на 7 коммит(ов)"]);
 
     [Test]
     public async Task Collects_counter_commits_worktree_and_serena_warnings()
@@ -38,7 +38,7 @@ public sealed class StatusCollectorTests
 
         await Assert.That(warnings.Count).IsEqualTo(4);
         await Assert.That(warnings[0]).Contains("counter sync");
-        await Assert.That(warnings[1]).Contains(");
+        await Assert.That(warnings[1]).Contains("задача 199");
         await Assert.That(warnings[2]).Contains("отстало");
         await Assert.That(warnings[3]).Contains("Serena недоступна");
     }
@@ -259,7 +259,7 @@ public sealed class StatusCollectorTests
 
     /// <summary>
     /// Сводка не должна запрещать сборку источников: на свежем дереве exe `worktree` ещё нет,
-    /// и `TOOLRUN_NOBUILD=1` роняет отчёт.
+    /// и `TOOLRUN_NOBUILD=1` роняет отчёт (задача 78).
     /// </summary>
     static async Task AssertBuildAllowedAsync(TempToolRepo repo)
     {

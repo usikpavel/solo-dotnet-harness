@@ -4,6 +4,7 @@ using DotnetBuild.Features.Build;
 using DotnetBuild.Features.Changed;
 using DotnetBuild.Features.Cli;
 using DotnetBuild.Features.Output;
+using Tools.Common.Repo;
 
 namespace DotnetBuild.Features.Tests;
 
@@ -30,7 +31,7 @@ public static class TestCommand
         var noStaleCheckOption = CliOptions.NoStaleCheck();
         var forceOption = CliOptions.Force();
         var changedOption = new Option<bool>("--changed") { Description = "Гнать тестовые проекты, затронутые изменениями относительно базы." };
-        var baseOption = new Option<string>("--base", "-b") { Description = "База для --changed (по умолчанию dev).", DefaultValueFactory = _ => "dev" };
+        var baseOption = new Option<string?>("--base", "-b") { Description = "База для --changed (по умолчанию — baseBranch из harness.json, иначе dev)." };
         var listOption = new Option<bool>("--list") { Description = "Показать тестовые проекты решения и выйти." };
 
         var command = new Command("test", "Прогон тестов одного проекта или затронутых изменениями");
@@ -61,7 +62,7 @@ public static class TestCommand
             parse.GetValue(maxLinesOption),
             parse.GetValue(changedOption),
             parse.GetValue(listOption),
-            parse.GetValue(baseOption)!,
+            parse.GetValue(baseOption),
             cancellationToken));
 
         return command;
@@ -81,7 +82,7 @@ public static class TestCommand
         int maxLines,
         bool changed,
         bool list,
-        string baseBranch,
+        string? baseOptionValue,
         CancellationToken cancellationToken)
     {
         if (list)
@@ -95,7 +96,8 @@ public static class TestCommand
 
         if (changed)
         {
-            var change = await ChangedProjects.ResolveAsync(paths, baseBranch, cancellationToken);
+            var change = await ChangedProjects.ResolveAsync(
+                paths, BaseBranchResolver.Resolve(paths.Root, baseOptionValue), cancellationToken);
             if (change.ToolProjects.Count > 0)
             {
                 Console.WriteLine(

@@ -14,6 +14,10 @@ dotnet tool update -g IssueWorktree
 Проверка: `issue-worktree --version`. Версии и изменения — в
 [CHANGELOG](https://github.com/usikpavel/issue-worktree/blob/main/CHANGELOG.md).
 
+Долгоживущих процессов у инструмента нет: каждая команда завершается сама. Перед
+`dotnet tool update -g IssueWorktree` достаточно дождаться конца текущей команды (например, `start` или
+`sync` со сборкой дерева); специально останавливать ничего не нужно.
+
 ## Обёртка
 
 `run.cmd` ставит `WORKTREE_REPO` в корень этого репозитория и вызывает `issue-worktree %*`.
@@ -30,6 +34,9 @@ dotnet tool update -g IssueWorktree
 сильнее файлов настроек. Шаблон `appsettings.json` лежит в пакете, локальные настройки — вне пакета:
 `%LOCALAPPDATA%\issue-worktree\appsettings.Local.json` на Windows,
 `$XDG_CONFIG_HOME/issue-worktree/appsettings.Local.json` (или `~/.config/issue-worktree/…`) на Linux.
+
+База задач — `--base`, иначе `baseBranch` из `.solodotnetharness/harness.json`, иначе `BaseBranch` из
+`appsettings` (по умолчанию `dev`).
 
 Язык и нужна ли сборка дерева инструмент определяет по маркерам; каталог можно описать явно в
 `worktree.projects` в `.solodotnetharness/harness.json` (поля `path`, `language`, `build`).

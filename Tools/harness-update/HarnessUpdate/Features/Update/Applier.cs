@@ -8,6 +8,10 @@ public static class Applier
 {
     public static void Apply(string sourceRoot, string sourceOrigin, string projectRoot, UpdatePlan plan, ProjectConfig config)
     {
+        var busy = BusyPaths(projectRoot, plan);
+        if (busy.Count > 0)
+            throw new IOException("файлы заняты или недоступны для записи — закройте процессы и повторите: " + string.Join("; ", busy));
+
         foreach (var componentPlan in plan.Components)
         {
             foreach (var change in componentPlan.Changes)
@@ -41,7 +45,75 @@ public static class Applier
                 File.Delete(path);
         }
 
+        SoundSetup.Apply(sourceRoot, projectRoot, plan.SoundActions);
         WriteState(sourceRoot, sourceOrigin, projectRoot, plan, config);
+    }
+
+    static List<string> BusyPaths(string projectRoot, UpdatePlan plan)
+    {
+        var busy = new List<string>();
+
+        foreach (var componentPlan in plan.Components)
+        {
+            foreach (var change in componentPlan.Changes)
+            {
+                if (change.Kind == ChangeKind.Add)
+                    continue;
+                var target = Path.Combine(projectRoot, Planner.ToSystem(change.RelativePath));
+                if (IsBusy(target))
+                    busy.Add(change.RelativePath);
+            }
+        }
+
+        foreach (var relative in plan.MigrationRemovals)
+        {
+            var path = Path.Combine(projectRoot, Planner.ToSystem(relative));
+            if (Directory.Exists(path))
+            {
+                foreach (var file in Directory.EnumerateFiles(path, "*", SearchOption.AllDirectories))
+                {
+                    if (IsBusy(file))
+                        busy.Add(Relative(projectRoot, file));
+                }
+            }
+            else if (File.Exists(path) && IsBusy(path))
+            {
+                busy.Add(relative);
+            }
+        }
+
+        foreach (var action in plan.SoundChanges)
+        {
+            var target = Path.Combine(projectRoot, Planner.ToSystem(action.RelativePath));
+            if (File.Exists(target) && IsBusy(target))
+                busy.Add(action.RelativePath);
+        }
+
+        var state = Path.Combine(projectRoot, ".solodotnetharness", "installed.json");
+        if (File.Exists(state) && IsBusy(state))
+            busy.Add(".solodotnetharness/installed.json");
+
+        return busy;
+    }
+
+    static string Relative(string root, string path)
+        => Path.GetRelativePath(root, path).Replace('\\', '/');
+
+    static bool IsBusy(string path)
+    {
+        try
+        {
+            using (new FileStream(path, FileMode.Open, FileAccess.ReadWrite, FileShare.None))
+                return false;
+        }
+        catch (IOException)
+        {
+            return true;
+        }
+        catch (UnauthorizedAccessException)
+        {
+            return true;
+        }
     }
 
     static void RemoveEmptyDirectories(string root)

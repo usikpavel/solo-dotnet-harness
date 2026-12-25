@@ -9,7 +9,7 @@ solution — корень кода для `all`, `test --list` и поиска �
 ## Запуск
 
 ```
-Tools\dotnet-build\run.cmd build [<цель>… | --changed [--base dev]] [-c Debug|Release|Tests] [-Warnings] [-NoRestore] [-NoBuildRefs] [-NoStaleCheck] [-MaxLines N]
+Tools\dotnet-build\run.cmd build [<цель>… | --changed [--base <ветка>]] [-c Debug|Release|Tests] [-Warnings] [-NoRestore] [-NoBuildRefs] [-NoStaleCheck] [-MaxLines N]
 Tools\dotnet-build\run.cmd test <цель | --changed | --list> [-Filter <подстрока>] [-Exclude <подстрока>] [-NoBuild] [те же ключи]
 Tools\dotnet-build\run.cmd all [-Only <подстрока>] [-Exclude <подстрока> …] [-Warnings] [-NoRebuild] [-c …] [-MaxLines N]
 ```
@@ -21,7 +21,8 @@ Tools\dotnet-build\run.cmd all [-Only <подстрока>] [-Exclude <подс�
 ближайший `.csproj`; для `test --changed` — тестовые проекты, которые прямо или транзитивно ссылаются на
 затронутые. `Tools/**` в цели не входят: их бинарники собирает свой `run.cmd` (печатается `note`). Изменение
 корневого `global.json`, `Directory.Build.*`, `.editorconfig` или решения переключает на всё решение.
-`test --list` показывает тестовые проекты решения.
+`test --list` показывает тестовые проекты решения. База для `--changed` — `--base`, иначе `baseBranch`
+из `.solodotnetharness/harness.json`, иначе `dev`.
 
 `run.cmd` сам собирает бинарник при первом запуске (`dotnet build … -c Release`).
 

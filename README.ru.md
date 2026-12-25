@@ -7,10 +7,10 @@
 [![version](https://img.shields.io/github/v/release/usikpavel/solo-dotnet-harness?label=version&color=orange)](https://github.com/usikpavel/solo-dotnet-harness/releases)
 ![OS](https://img.shields.io/badge/OS-Windows%2010%2F11-blue)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![serena-mcp-proxy](https://img.shields.io/badge/serena--mcp--proxy-0.1.3-blueviolet)](https://github.com/usikpavel/serena-mcp-proxy)
-[![issues-mcp](https://img.shields.io/badge/issues--mcp-0.1.3-blueviolet)](https://github.com/usikpavel/issues-mcp)
-[![sshjobs](https://img.shields.io/badge/sshjobs-0.1.1-blueviolet)](https://github.com/usikpavel/sshjobs)
-[![issue-worktree](https://img.shields.io/badge/issue--worktree-0.1.0-blueviolet)](https://github.com/usikpavel/issue-worktree)
+[![serena-mcp-proxy](https://img.shields.io/badge/serena--mcp--proxy-0.1.6-blueviolet)](https://github.com/usikpavel/serena-mcp-proxy)
+[![issues-mcp](https://img.shields.io/badge/issues--mcp-0.1.4-blueviolet)](https://github.com/usikpavel/issues-mcp)
+[![sshjobs](https://img.shields.io/badge/sshjobs-0.1.5-blueviolet)](https://github.com/usikpavel/sshjobs)
+[![issue-worktree](https://img.shields.io/badge/issue--worktree-0.1.2-blueviolet)](https://github.com/usikpavel/issue-worktree)
 
 [English](README.md) | [Русский](README.ru.md)
 

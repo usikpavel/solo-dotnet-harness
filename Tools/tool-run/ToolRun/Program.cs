@@ -51,9 +51,11 @@ try
 
     Console.WriteLine($"[tool-run] {dependency.Project.AssemblyName}: зависимость устарела — сборка");
     var dependencyOutcome = ToolBuilder.Build(dependency.Project);
-    if (dependencyOutcome.ExitCode != 0
-        && !FallBackToExisting(dependencyOutcome, dependency.Executable, dependency.Project.AssemblyName))
+    if (dependencyOutcome.ExitCode != 0)
+    {
+      ReportLockedBuild(dependencyOutcome, dependency.Executable, dependency.Project.AssemblyName);
       return dependencyOutcome.ExitCode;
+    }
   }
 
   if (stale)
@@ -64,21 +66,21 @@ try
     }
     else if (executable is not null && IsLocked(executable))
     {
-      // сборку поверх запущенного exe делать бессмысленно: MSBuild будет 10 раз ждать по секунде
-      Console.Error.WriteLine($"[tool-run] {project.AssemblyName}: exe занят запущенным процессом — работаю на старой сборке");
+      // сборку поверх запущенного exe делать бессмысленно — явная ошибка вместо старой сборки
+      Console.Error.WriteLine(
+        $"[tool-run] {project.AssemblyName}: exe занят запущенным процессом — сборка невозможна, остановите процесс и повторите");
+      return 1;
     }
     else
     {
       var outcome = ToolBuilder.Build(project);
       if (outcome.ExitCode != 0)
       {
-        if (!FallBackToExisting(outcome, executable, project.AssemblyName))
-          return outcome.ExitCode;
+        ReportLockedBuild(outcome, executable, project.AssemblyName);
+        return outcome.ExitCode;
       }
-      else
-      {
-        executable = ExecutableLocator.Require(project);
-      }
+
+      executable = ExecutableLocator.Require(project);
     }
   }
 
@@ -129,16 +131,14 @@ static IReadOnlyList<ToolProject> DependencyClosure(ToolProject project)
   return order;
 }
 
-// Сборка упала на занятом exe (MSB3026/MSB3027): работаем существующим бинарником, как `run.cmd`,
-// но предупреждаем явно — версия может быть старой (, решение A).
-static bool FallBackToExisting(BuildOutcome outcome, string? executable, string assemblyName)
+// Сборка упала на занятом exe (MSB3026/MSB3027): старый бинарник не запускаем — явная ошибка (задача 49).
+static void ReportLockedBuild(BuildOutcome outcome, string? executable, string assemblyName)
 {
   if (!outcome.LockedFiles || executable is null)
-    return false;
+    return;
 
   Console.Error.WriteLine(
-    $"[tool-run] {assemblyName}: exe занят другим процессом — сборка не обновилась, запускаю существующий exe");
-  return true;
+    $"[tool-run] {assemblyName}: exe занят другим процессом — сборка не обновилась, запуск остановлен");
 }
 
 static void PrintCheck(

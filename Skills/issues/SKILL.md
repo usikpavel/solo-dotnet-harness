@@ -9,6 +9,9 @@ description: >-
 Инструмент — `Tools\issues\run.cmd` (обёртка над глобальным `issues` из `IssuesMcp`, задаёт `ISSUES_REPO`); команды и опции — `Tools/issues/README.md`; инварианты — `AGENTS.md`,
 «Issues Workflow».
 
+База задач — поле `baseBranch` в `.solodotnetharness/harness.json`, иначе `dev`; ключ `--base`
+перекрывает настройку.
+
 1. **Прочитать** — `show <NNN[.M]>` (`--path-only` — **абсолютный** путь). **Любой агент, включая
    основной:** номер задачи в запросе — сразу `show`; `Glob`, Serena и `Read` по угаданному пути для
    `Issues/**` не используем. Перед `Edit`/`Write` существующего файла — один `Read` по пути из

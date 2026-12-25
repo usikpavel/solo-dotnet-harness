@@ -72,6 +72,45 @@ public sealed class HarnessSettingsTests
     }
 
     [Test]
+    public async Task Base_branch_read_from_harness_json()
+    {
+        using var temp = new TempDirectory();
+        temp.Write(
+            HarnessSettings.RelativePath,
+            """
+            {
+              "solution": "src/Product.slnx",
+              "baseBranch": "master"
+            }
+            """);
+
+        var settings = HarnessSettings.Load(temp.Path);
+
+        await Assert.That(settings.BaseBranch).IsEqualTo("master");
+    }
+
+    [Test]
+    public async Task Empty_base_branch_throws()
+    {
+        using var temp = new TempDirectory();
+        temp.Write(
+            HarnessSettings.RelativePath,
+            """{ "solution": "src/Product.slnx", "baseBranch": "" }""");
+
+        var thrown = false;
+        try
+        {
+            HarnessSettings.Load(temp.Path);
+        }
+        catch (InvalidOperationException)
+        {
+            thrown = true;
+        }
+
+        await Assert.That(thrown).IsTrue();
+    }
+
+    [Test]
     public async Task Empty_Solution_Throws()
     {
         using var temp = new TempDirectory();

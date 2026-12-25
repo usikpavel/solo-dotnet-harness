@@ -12,7 +12,8 @@ public static class Planner
         var (components, excluded) = ComponentScanner.Scan(sourceRoot, config);
         var plans = components.Select(component => PlanComponent(sourceRoot, projectRoot, component)).ToList();
         var migrations = Migration.Paths(projectRoot).ToList();
-        return new UpdatePlan(plans, excluded, migrations);
+        var soundActions = SoundSetup.Plan(sourceRoot, projectRoot, config);
+        return new UpdatePlan(plans, excluded, migrations, soundActions);
     }
 
     static ComponentPlan PlanComponent(string sourceRoot, string projectRoot, Component component)

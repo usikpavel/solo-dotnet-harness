@@ -125,7 +125,7 @@ public sealed class CommandRunnerTests
             using var temp = new TempDirectory();
             temp.Write(@"fake\run.cmd", "@echo off\r\necho nobuild=%TOOLRUN_NOBUILD%\r\n");
 
-            // наследованный запрет (так тесты запускает Tools\check) не отменяет явный шаг build
+            // наследованный запрет (так тесты запускает Tools\check) не отменяет явный шаг build (задача 78)
             var result = await CommandRunner.RunToolAsync(
                 System.IO.Path.Combine(temp.Path, "fake"), [], CancellationToken.None, build: true);
 

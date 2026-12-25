@@ -5,17 +5,31 @@
 
 ## Установка и обновление
 
+Установка:
+
 ```powershell
 dotnet tool install -g SerenaMcpProxy
+serena-mcp-proxy --version
+```
+
+Обновление — сначала остановите прокси и его инстансы Serena, иначе старый пакет занят:
+
+```powershell
+serena-mcp-proxy stop --all
+Get-Process serena-mcp-proxy -ErrorAction SilentlyContinue | Stop-Process -Force
 dotnet tool update -g SerenaMcpProxy
 serena-mcp-proxy --version
 ```
 
+Пока запущен процесс `serena-mcp-proxy` или инстанс Serena, `dotnet tool update -g` падает с
+`Failed to uninstall tool package 'serenamcpproxy': Access to the path '<профиль>\.dotnet\tools\.store\serenamcpproxy\<версия>' is denied`.
+`stop --all` гасит все инстансы Serena на машине, включая чужие деревья; процесс прокси закрывает
+задача VS Code «Serena MCP» или команда выше. После обновления запустите прокси снова: задача
+`runOn: folderOpen` поднимает его при открытии окна, либо запустите вручную по команде из раздела
+«Запуск». Работающий процесс остаётся старой версии до перезапуска.
+
 Пакет: [SerenaMcpProxy](https://www.nuget.org/packages/SerenaMcpProxy)
 Исходники и MCP Registry — по ссылкам со страницы пакета.
-
-После обновления перезапустите прокси: `serena-mcp-proxy stop --all`, затем снова задачу VS Code —
-работающий процесс остаётся старой версии.
 
 ## Запуск
 

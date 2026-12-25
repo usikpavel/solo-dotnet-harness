@@ -26,7 +26,7 @@
 | Где | Что |
 |---|---|
 | `AGENTS.md` | «Project Identity», стек, решение о worktrees |
-| `.solodotnetharness/harness.json` | путь к главному solution и порты проекта (`ports`) |
+| `.solodotnetharness/harness.json` | путь к главному solution, порты проекта (`ports`), ветка задач (`baseBranch`, по умолчанию `dev`) и режим звука (`sound`) |
 | `.solodotnetharness/` | `harness.json` — настройки проекта; `installed.json` — чек раскатки, его пишет `harness-update`, руками не правим |
 | `%LOCALAPPDATA%\issue-worktree\appsettings.Local.json` | корень рабочих деревьев (не в git; Linux — `$XDG_CONFIG_HOME/issue-worktree/`) |
 | `.comate/mcp.json` | порт Serena |
@@ -58,6 +58,9 @@
 6. Что делать не нужно — обозначим сразу некоторые границы, чтобы сузить scope ответственности.
 7. (опционально) Нужна ли политика публикации и релизов? Если да — куда попадает готовый результат
    (локально, в репозиторий, архив) и как нумеруются версии. Ответ «да» — документ о публикации пишется из слов пользователя; «нет» — документа нет.
+8. (опционально) Нужен ли звук завершения ответа? Если да — как: `Stop`-хук Comate (рекомендуется)
+   или правило в `AGENTS.md` (как раньше)? Ответ запиши в `.solodotnetharness/harness.json`, поле `sound`:
+   `hook`, `agent` или `off`.
 
 Ответы — в `README.md` (короткая шапка) и в `AGENTS.md`, раздел «Project Identity». Формулируй
 бизнес-словами; технические детали — только если пользователь их назвал.
@@ -214,11 +217,17 @@ Tools\serena-proxy\run.cmd --transport http --port <serenaProxy> --first-port <s
 
 ```powershell
 dotnet tool install -g SerenaMcpProxy
-dotnet tool update -g SerenaMcpProxy
 ```
 
+Перед обновлением (`dotnet tool update -g SerenaMcpProxy`) погасите прокси и его инстансы:
+`serena-mcp-proxy stop --all` и остановите процессы `serena-mcp-proxy`. Пока прокси работает, пакет
+занят и обновление падает с `Access to the path ... is denied`. Порядок и команды —
+`Tools/serena-proxy/README.md`, «Установка и обновление».
+
 `root` обязателен в каждом `tools/call` и служит ключом инстанса. Обёртка — `Tools\serena-proxy\run.cmd`,
-конфиг клиента — `.comate/mcp.json`.
+конфиг клиента — `.comate/mcp.json`. Перед обновлением тула остановите инстансы и старые процессы
+прокси, после — поднимите задачи VS Code (не вручную); порядок — `Tools/serena-proxy/README.md`,
+«Установка и обновление».
 
 ## 4. Проверь `.gitignore`
 
@@ -320,6 +329,42 @@ Tools\issues\run.cmd counter set 0
 | IssuesMcp (`issues`) | `issues --version` | `dotnet tool install -g IssuesMcp --version 0.1.0`; обёртка — `Tools\issues\run.cmd` с `ISSUES_REPO` |
 | IssueWorktree (`issue-worktree`) | `issue-worktree --version` | `dotnet tool install -g IssueWorktree --version 0.1.0`; обёртка — `Tools\worktree\run.cmd` с `WORKTREE_REPO` |
 
+### Звук завершения ответа
+
+Спроси пользователя (вопрос 8 шага 0), нужен ли звук завершения ответа, и выбери режим. Запиши его в
+`.solodotnetharness/harness.json`, поле `sound`:
+
+| `sound` | Что делает |
+|---|---|
+| `hook` | Звук играет `Stop`-хук Comate после завершения хода; агент `play-done` не запускает. Рекомендуется для Comate 4.17+. |
+| `agent` | Агент запускает `Tools\play-done\run.cmd` последним действием хода — как было до хуков. |
+| `off` | Звук не нужен. |
+
+Если поля нет, считается `agent` (старые проекты).
+
+**Режим `hook`:**
+
+1. Добавь `Stop`-хук из `Tools/play-done/hooks.example.json` в `.comate/hooks.json` (если файл уже есть —
+   добавь событие `Stop`, не затирая другие хуки). Используется проектный файл; личный
+   `~/.comate/hooks.json` не добавляйте — иначе звук прозвучит дважды и `harness-update` добавит проектный хук.
+2. В `AGENTS.md` строка про звук должна ссылаться на `sound` (в шаблоне она уже такая; если осталась
+   старая «`play-done` последним действием» — замени).
+3. Проверь: `Tools\play-done\run.cmd` играет звук; в Comate отправь сообщение — звук должен прозвучать
+   один раз после ответа. Если хук не срабатывает, проверь `.comate/hooks.json` и перезапусти окно.
+
+**Режим `agent`:** оставь строку в `AGENTS.md` про вызов `play-done` последним действием; `Stop`-хук
+`play-done` не добавляй (если он уже есть — убери, иначе два звука).
+
+**Режим `off`:** убери `Stop`-хук `play-done` из `.comate/hooks.json`, если он есть.
+
+`harness-update` читает поле `sound`: при `hook` он сам добавляет `Stop`-хук в `.comate/hooks.json` и
+поправляет старую строку в `AGENTS.md`; если поля нет — печатает задание агенту выбрать режим.
+
+Перед обновлением глобальных тулов (`dotnet tool update -g ...`) остановите их долгоживущие процессы:
+у `SerenaMcpProxy` — прокси и инстансы Serena, у `IssuesMcp` — `issues ui` и `issues mcp`; у
+`IssueWorktree` таких процессов нет. Команды и порядок — в README инструментов (`Tools/serena-proxy`,
+`Tools/issues`, `Tools/worktree`).
+
 Node.js нужен только для JS-теста `node --test tests/Issues.Tests/view-model.test.js`; для работы
 харнесса не обязателен. После установки перезапусти терминал: PATH обновляется только в новом процессе.
 
@@ -334,7 +379,7 @@ Node.js нужен только для JS-теста `node --test tests/Issues.T
 | счётчик | `Tools\issues\run.cmd counter get` | число и следующий номер |
 | глобальный инструмент issues | `issues --version` | `0.1.0` |
 | глобальный инструмент worktree | `issue-worktree --version` | `0.1.0` |
-| звук (опционально) | `Tools\play-done\run.cmd` | звук завершения, если инструмент есть в копии |
+| звук (опционально) | `Tools\play-done\run.cmd` | звук завершения; режим — `sound` в `harness.json` (`hook`/`agent`/`off`) |
 
 В Comate stdout дочернего процесса декодируется как GBK и кириллица ломается. Запускай проверки через
 `Tools\console-utf8\run.cmd Tools\check\run.cmd` и читай `.out/stdout.txt`.
@@ -377,8 +422,9 @@ Serena: сервер в конфиге MCP называется `serena` (`http:
   `runOn: folderOpen` запускает их при открытии папки; вывод — в отдельной панели `Terminal`, не в панели
   `Output`. Если студия не читает `.vscode/tasks.json`, запускай команды из `раздел «Порты проекта»`
   вручную.
-- Если прокси уже запущен вручную, авто-задача на том же порту покажет ошибку занятого порта; лишний
-  процесс нужно закрыть.
+- Если прокси уже запущен вручную, авто-задача не поднимется: она падает на занятом логе
+  `Tools\serena-proxy\.out\serena-proxy.log` (или показывает ошибку занятого порта); лишний процесс
+  нужно закрыть и запустить задачу заново.
 - Переводы строк не меняй вручную: `.gitattributes` и `.editorconfig` задают CRLF, проверка — `Tools\text-eol`.
 - MCP: `.comate/mcp.json` — для Comate. Другое расширение VS Code читает свой файл (например,
   `.vscode/mcp.json`); сервер тот же — `serena` по адресу `http://localhost:9182/mcp`.
@@ -407,6 +453,7 @@ Serena: сервер в конфиге MCP называется `serena` (`http:
   установлены агентом.
 - [ ] Репозиторий создан, ветки `main` и `dev` есть, текущая — `dev`.
 - [ ] `Tools\check\run.cmd` зелёный, `Tools\status\run.cmd` строится.
+- [ ] Режим звука выбран и записан в `.solodotnetharness/harness.json` (`sound`); для `hook` Stop-хук добавлен, для `agent`/`off` хук `play-done` не активен.
 - [ ] Serena настроена и отвечает (`serena_health`); если нет — блокер зафиксирован, а не обойдён молча.
 - [ ] `LICENSE` и уведомления о зависимостях сохранены; лицензия проекта пользователя добавлена отдельно.
 - [ ] Первая задача заведена и взята в работу через `worktree start`.

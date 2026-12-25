@@ -7,7 +7,7 @@ namespace ConsoleUtf8.Tests;
 
 /// <summary>
 /// Запуск через batch-обёртку: аргументы с метасимволами cmd (`%`, `|`) должны доходить до команды
-/// без потерь. Проверяет цепочку run.cmd → tool-run → console-utf8 → cmd.exe.
+/// без потерь. Проверяет цепочку run.cmd → tool-run → console-utf8 → cmd.exe (задача 016).
 /// </summary>
 public sealed class LauncherTests
 {

@@ -117,6 +117,12 @@ static void Print(UpdatePlan plan, string source, string projectRoot, bool apply
             Console.WriteLine($"  ... ещё {componentPlan.Changes.Count - 20}");
     }
 
+    foreach (var action in plan.SoundChanges)
+        Console.WriteLine($"[sound] {SoundKind(action.Kind)} {action.RelativePath}");
+
+    foreach (var followUp in plan.FollowUps)
+        Console.WriteLine($"agent-followup: {followUp}");
+
     if (plan.Excluded.Count > 0)
         Console.WriteLine($"excluded: {string.Join(", ", plan.Excluded)}");
 
@@ -132,5 +138,14 @@ static string Kind(ComponentKind kind) => kind switch
     ComponentKind.Tool => "tool",
     ComponentKind.Skill => "skill",
     ComponentKind.Rule => "rule",
+    _ => kind.ToString(),
+};
+
+static string SoundKind(SoundActionKind kind) => kind switch
+{
+    SoundActionKind.InstallHook => "install-hook",
+    SoundActionKind.RemoveHook => "remove-hook",
+    SoundActionKind.UpdateAgents => "update-agents",
+    SoundActionKind.FollowUp => "follow-up",
     _ => kind.ToString(),
 };

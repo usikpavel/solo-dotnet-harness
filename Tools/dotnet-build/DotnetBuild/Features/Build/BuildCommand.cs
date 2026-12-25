@@ -3,6 +3,7 @@ using DotnetBuild.Common;
 using DotnetBuild.Features.Changed;
 using DotnetBuild.Features.Cli;
 using DotnetBuild.Features.Output;
+using Tools.Common.Repo;
 
 namespace DotnetBuild.Features.Build;
 
@@ -27,7 +28,7 @@ public static class BuildCommand
         var noStaleCheckOption = CliOptions.NoStaleCheck();
         var forceOption = CliOptions.Force();
         var changedOption = new Option<bool>("--changed") { Description = "Собрать только проекты, затронутые изменениями относительно базы." };
-        var baseOption = new Option<string>("--base", "-b") { Description = "База для --changed (по умолчанию dev).", DefaultValueFactory = _ => "dev" };
+        var baseOption = new Option<string?>("--base", "-b") { Description = "База для --changed (по умолчанию — baseBranch из harness.json, иначе dev)." };
 
         var command = new Command("build", "Сборка решения или указанных целей");
         command.Arguments.Add(targetsArgument);
@@ -51,7 +52,7 @@ public static class BuildCommand
             parse.GetValue(forceOption),
             parse.GetValue(maxLinesOption),
             parse.GetValue(changedOption),
-            parse.GetValue(baseOption)!,
+            parse.GetValue(baseOption),
             cancellationToken));
 
         return command;
@@ -68,11 +69,12 @@ public static class BuildCommand
         bool force,
         int maxLines,
         bool changed,
-        string baseBranch,
+        string? baseOptionValue,
         CancellationToken cancellationToken)
     {
         var resolved = changed
-            ? await ChangedProjects.ResolveTargetsAsync(paths, baseBranch, cancellationToken)
+            ? await ChangedProjects.ResolveTargetsAsync(
+                paths, BaseBranchResolver.Resolve(paths.Root, baseOptionValue), cancellationToken)
             : TargetResolver.Resolve(paths, targets);
         if (resolved.Count == 0)
             return 0;
