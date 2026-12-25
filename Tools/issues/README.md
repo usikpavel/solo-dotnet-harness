@@ -28,18 +28,27 @@ dotnet tool update -g IssuesMcp
 ```cmd
 Tools\issues\run.cmd show 61
 Tools\issues\run.cmd status --strict
+Tools\issues\run.cmd cleanup --dry-run
 Tools\issues\run.cmd ui --port 9181
 Tools\issues\run.cmd mcp
 ```
 
-Команды (`counter`, `find`, `show`, `status`, `move`, `review`, `resume`, `index`, `mcp`, `ui`) и
-опции — в публичном README. Шаги и инварианты — `Skills/issues/SKILL.md`, `AGENTS.md`.
+Команды (`counter`, `find`, `show`, `status`, `move`, `review`, `cleanup`, `resume`, `index`, `mcp`,
+`ui`) и опции — в публичном README. Шаги и инварианты — `Skills/issues/SKILL.md`, `AGENTS.md`.
 
 ## Ветка
 
 База задач — поле `baseBranch` в `.solodotnetharness/harness.json`; нет поля — `dev`. От неё зависят
 `status`, `review`, `resume` и команды `counter`: счётчик меняется в основном дереве на этой ветке.
 Ключ `--base` (где он есть у команды) перекрывает настройку.
+
+## Очистка пустых каталогов
+
+`git mv` не удаляет опустевший каталог задачи. После переноса последнего файла `move`, `review`,
+`worktree start` и `accept --done` убирают пустые числовые каталоги задач (`NNN`, `NNN.M`) во всех
+очередях дерева; каталоги с файлами (вложения, материалы) и каталоги очередей не трогаются.
+Накопленные остатки убирает `issues cleanup [--tree <дерево>] [--dry-run]`: без `--tree` — основное
+дерево, `--dry-run` только показывает список.
 
 ## Порты
 

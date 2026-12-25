@@ -2,7 +2,18 @@
 
 Инструмент агента: выполняет команду и отдаёт её вывод (stdout/stderr) **UTF-8-файлами**, которые агент
 читает встроенным чтением. Нужен потому, что кириллицу невозможно провести через stdout консоли агента
-ни в одной кодировке.
+ни в одной кодировке. Тонкая обёртка над `textkit decode|suspect|run` — глобальным .NET tool `TextKit`;
+тот же вход — `Tools\text\run.cmd decode|suspect|run …`.
+
+## Установка и обновление
+
+```cmd
+dotnet tool install -g TextKit --version 0.1.0
+dotnet tool update -g TextKit
+```
+
+Проверка: `textkit --version`. Исходники и полная документация —
+[usikpavel/textkit](https://github.com/usikpavel/textkit).
 
 ## Почему нельзя просто напечатать кириллицу (диагноз 14.10.2026)
 
@@ -40,6 +51,9 @@ Tools\console-utf8\run.cmd @<файл-UTF8>
 Tools\console-utf8\run.cmd decode <файл> [<кодировка>] [<выход>]
 Tools\console-utf8\run.cmd suspect <файл>
 ```
+
+Обёртка передаёт вызов глобальному `textkit` и добавляет `--out-dir Tools\console-utf8\.out`, если он не
+задан; без подкоманды — режим `run`, `--help`/`-h`/`help` — справка `textkit`.
 
 - `run` — выполняет команду (через `cmd.exe`), пишет stdout в `.out/stdout.txt`, stderr в `.out/stderr.txt`
   (UTF-8 без BOM), печатает ASCII-строку `run: exit=… enc=… out=… err=…` и возвращает код команды.
@@ -129,30 +143,6 @@ Tools\console-utf8\run.cmd suspect Tools\console-utf8\.out\stdout.txt
 3. Сомневаешься, не померещилось ли — `suspect`: он ловит порчу механически.
 4. `git status --porcelain` отдаёт кириллические пути октальными эскейпами — снимай
    `-c core.quotepath=false`.
-
-## Устройство
-
-```
-console-utf8.slnx                     солюшн (saas-платформа)
-global.json                           раннер тестов Microsoft.Testing.Platform (см. стандарт)
-run.cmd                               запуск с автосборкой
-ConsoleUtf8/Program.cs                разбор своих команд (decode, suspect), остальное — чужая строка
-ConsoleUtf8/Features/Capture/
-  Encodings.cs                        имена кодировок и определение по байтам
-  OutputWriter.cs                     запись UTF-8 без BOM, каталог .out
-  ProcessCapture.cs                   запуск cmd.exe с захватом байтов stdout/stderr
-  Cli/RunCommand.cs                   режим run, --enc, @файл
-  Cli/CommandLine.cs                  сборка командной строки cmd.exe: кавычки для аргументов с пробелом и метасимволами
-  Cli/DecodeCommand.cs                режим decode
-ConsoleUtf8/Features/Suspect/
-  SuspectProfile.cs                   профиль: диапазоны Unicode, кодировка, загрузка JSON
-  MojibakeDetector.cs                 проверка символов по профилю
-  Cli/SuspectCommand.cs               режим suspect, отчёт в .out/suspect.txt
-ConsoleUtf8.Tests/                    TUnit-тесты (25), свой run.cmd — dotnet test
-```
-
-Каталог `.out` инструмент берёт из переменной `CONSOLE_UTF8_HOME` (её ставит `run.cmd`); без неё —
-поднимается на четыре уровня от `bin\Release\net10.0`.
 
 ## Границы
 

@@ -4,6 +4,7 @@ using System.Text.RegularExpressions;
 using Microsoft.Extensions.Logging;
 using Tools.Common.Commands;
 using Tools.Common.Text;
+using Tools.Harness;
 
 namespace Status.Features.Report;
 
@@ -24,7 +25,7 @@ public static class StatusCollector
         ILogger logger,
         CancellationToken cancellationToken)
     {
-        var issuesResult = await CommandRunner.RunToolAsync(
+        var issuesResult = await HarnessToolRunner.RunToolAsync(
             Path.Combine(repoRoot, "Tools", "issues"),
             ["status", "--json", "--base", baseBranch, "--repo", repoRoot],
             cancellationToken,
@@ -35,7 +36,7 @@ public static class StatusCollector
             return new CollectionResult(null, true);
         }
 
-        var worktreesResult = await CommandRunner.RunToolAsync(
+        var worktreesResult = await HarnessToolRunner.RunToolAsync(
             Path.Combine(repoRoot, "Tools", "worktree"),
             ["status", "--json", "--base", baseBranch, "--repo", repoRoot],
             cancellationToken,
@@ -75,7 +76,7 @@ public static class StatusCollector
         ILogger logger,
         CancellationToken cancellationToken)
     {
-        var findResult = await CommandRunner.RunToolAsync(
+        var findResult = await HarnessToolRunner.RunToolAsync(
             Path.Combine(repoRoot, "Tools", "issues"),
             ["find", number, "--json", "--repo", repoRoot],
             cancellationToken,
@@ -102,12 +103,12 @@ public static class StatusCollector
             .Select(item => new TaskCopyDto(item.TreeId, item.Queue, item.Path))
             .ToList();
 
-        var issuesResult = await CommandRunner.RunToolAsync(
+        var issuesResult = await HarnessToolRunner.RunToolAsync(
             Path.Combine(repoRoot, "Tools", "issues"),
             ["status", "--json", "--base", baseBranch, "--repo", repoRoot],
             cancellationToken,
             build: true);
-        var worktreesResult = await CommandRunner.RunToolAsync(
+        var worktreesResult = await HarnessToolRunner.RunToolAsync(
             Path.Combine(repoRoot, "Tools", "worktree"),
             ["status", "--json", "--base", baseBranch, "--repo", repoRoot],
             cancellationToken,

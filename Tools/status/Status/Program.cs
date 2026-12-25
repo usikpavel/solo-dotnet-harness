@@ -1,7 +1,7 @@
 using System.CommandLine;
 using Microsoft.Extensions.Logging;
 using Status.Features.Report;
-using Tools.Common.Repo;
+using Tools.Harness;
 using Tools.Common.Text;
 
 ConsoleOutput.Utf8();
@@ -55,7 +55,7 @@ catch (Exception exception)
 
 static async Task<int> RunAsync(string? repo, string? baseOptionValue, string? number, bool json, ILogger logger)
 {
-    var repoRoot = RepoLocator.Resolve(repo, AppContext.BaseDirectory);
+    var repoRoot = HarnessRepo.Resolve(repo, AppContext.BaseDirectory);
     if (repoRoot is null)
     {
         logger.LogError("Не найден корень репозитория (AGENTS.md). Укажите --repo.");

@@ -42,6 +42,12 @@ rem «Serena MCP» и «Просмотр задач» при старте сту
 set "PLATFORM="
 set "ROOT=%TOOLRUN_SELF_COPY_ROOT%"
 if not defined ROOT for %%I in ("%~dp0..\..") do set "ROOT=%%~fI"
+rem Переменные копии-запускателя не наследуем дочерним процессам (задача 95.8): иначе запускатор
+rem другого дерева (экспорт, тест) примет себя за копию и возьмёт чужой корень.
+set "TOOLRUN_SELF_COPY="
+set "TOOLRUN_SELF_COPY_ROOT="
+set "TOOLRUN_STAMP="
+set "TOOLRUN_SELF_COPY_FILE="
 set "PROJ=%ROOT%\Tools\tool-run\ToolRun\ToolRun.csproj"
 set "EXE=%ROOT%\Tools\tool-run\ToolRun\bin\Release\net10.0\tool-run.exe"
 rem Проверки запускают инструменты с TOOLRUN_NOBUILD=1: самосборка запускатора им не нужна

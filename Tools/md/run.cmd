@@ -1,7 +1,5 @@
 @echo off
-rem md: работа с markdown-документацией — links (ссылки), see README.md.
-rem Сборку и актуальность бинарника проверяет Tools\tool-run.
+rem md -> textkit md (совместимость, see README.md).
+rem Соглашения харнесса (корень дерева, архивные каталоги) передаёт Tools\text\run.cmd.
 setlocal
-for %%I in ("%~dp0..\..") do set "ROOT=%%~fI"
-rem Без call: аргументы не проходят повторный разбор, % в них сохраняется.
-"%ROOT%\Tools\tool-run\run.cmd" "%~dp0." -- %* & call exit /b %%ERRORLEVEL%%
+"%~dp0..\text\run.cmd" md %* & call exit /b %%ERRORLEVEL%%

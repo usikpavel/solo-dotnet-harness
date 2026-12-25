@@ -4,7 +4,7 @@ using DotnetBuild.Features.Build;
 using DotnetBuild.Features.Changed;
 using DotnetBuild.Features.Cli;
 using DotnetBuild.Features.Output;
-using Tools.Common.Repo;
+using Tools.Harness;
 
 namespace DotnetBuild.Features.Tests;
 

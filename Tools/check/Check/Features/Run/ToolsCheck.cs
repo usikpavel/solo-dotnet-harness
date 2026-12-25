@@ -1,4 +1,5 @@
 using Tools.Common.Commands;
+using Tools.Harness;
 
 namespace Check.Features.Run;
 
@@ -28,7 +29,7 @@ public static class ToolsCheck
         foreach (var runCmd in TestRunners(toolsRoot))
         {
             var directory = Path.GetDirectoryName(runCmd)!;
-            var result = await CommandRunner.RunToolAsync(directory, [], cancellationToken);
+            var result = await HarnessToolRunner.RunToolAsync(directory, [], cancellationToken);
             outcomes.Add(Outcome($"tests:{Path.GetFileName(directory)}", result));
         }
 

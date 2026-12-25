@@ -2,6 +2,7 @@ using System.Diagnostics;
 using Microsoft.Extensions.Logging;
 using Tools.Common.Commands;
 using Tools.Common.Repo;
+using Tools.Harness;
 
 namespace Check.Features.Run;
 
@@ -22,7 +23,7 @@ public static class CheckRunner
         ".ps1", ".cmd", ".yml", ".yaml", ".txt", ".editorconfig", ".gitattributes",
     };
 
-    /// <summary>Инструменты, которые запускают шаги проверок: в свежем дереве их надо собрать до прогона.</summary>
+    /// <summary>Инструменты, которые запускают шаги проверок: шаг build проверяет, что они запускаются (`--help`).</summary>
     static readonly string[] RequiredTools = ["md", "issues", "text-eol"];
 
     public static async Task<IReadOnlyList<CheckOutcome>> RunAsync(
@@ -95,8 +96,9 @@ public static class CheckRunner
             .ToArray();
 
     /// <summary>
-    /// Свежее дерево: инструменты проверок собираются до прогона. `--help` — самый дешёвый запуск:
-    /// `run.cmd` соберёт инструмент и выйдет с кодом 0, сами проверки пойдут уже с `--no-build`.
+    /// Инструменты проверок должны запускаться до прогона: `--help` — самый дешёвый запуск.
+    /// `run.cmd` соберёт C#-инструмент или проверит глобальный (`textkit`, `issues`) и выйдет с кодом 0;
+    /// сами проверки пойдут уже с `--no-build`.
     /// </summary>
     static async Task<CheckOutcome> BuildToolsAsync(string repoRoot, CancellationToken cancellationToken)
     {
@@ -109,7 +111,7 @@ public static class CheckRunner
                 continue;
             }
 
-            var result = await CommandRunner.RunToolAsync(
+            var result = await HarnessToolRunner.RunToolAsync(
                 toolRoot, ["--help"], cancellationToken, repoRoot, build: true);
             if (!result.Succeeded)
             {
@@ -118,8 +120,8 @@ public static class CheckRunner
         }
 
         return failed.Count == 0
-            ? new CheckOutcome("build", false, "инструменты собраны")
-            : new CheckOutcome("build", true, $"не собрались: {string.Join(", ", failed)}");
+            ? new CheckOutcome("build", false, "инструменты готовы")
+            : new CheckOutcome("build", true, $"не запустились: {string.Join(", ", failed)}");
     }
 
     static async Task<CheckOutcome> GitWhitespaceAsync(string repoRoot, CancellationToken cancellationToken)
@@ -143,7 +145,7 @@ public static class CheckRunner
         if (!File.Exists(Path.Combine(toolRoot, "run.cmd")))
             return new CheckOutcome(name, false, "инструмент не установлен");
 
-        var result = await CommandRunner.RunToolAsync(
+        var result = await HarnessToolRunner.RunToolAsync(
             toolRoot,
             arguments,
             cancellationToken,
@@ -178,7 +180,7 @@ public static class CheckRunner
         foreach (var chunk in existing.Chunk(20))
         {
             logger?.LogInformation("check: eol — порция: {Targets}", string.Join(", ", chunk));
-            var result = await CommandRunner.RunToolAsync(
+            var result = await HarnessToolRunner.RunToolAsync(
                 Path.Combine(repoRoot, "Tools", "text-eol"),
                 [.. chunk, "--check"],
                 cancellationToken,
@@ -202,7 +204,7 @@ public static class CheckRunner
                 continue;
 
             logger?.LogDebug("check: freshness — {Tool}", Path.GetFileName(directory));
-            var result = await CommandRunner.RunToolAsync(
+            var result = await HarnessToolRunner.RunToolAsync(
                 Path.Combine(toolsRoot, "tool-run"),
                 [directory, "--check"],
                 cancellationToken,

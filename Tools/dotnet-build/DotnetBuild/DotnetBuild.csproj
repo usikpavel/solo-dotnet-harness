@@ -19,6 +19,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\Tools.Common\Harness\Tools.Harness.csproj" />
     <ProjectReference Include="..\..\Tools.Common\Tools.Common\Tools.Common.csproj" />
   </ItemGroup>
 

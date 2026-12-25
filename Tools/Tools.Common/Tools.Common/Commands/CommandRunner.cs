@@ -56,34 +56,7 @@ public static class CommandRunner
         return await ExecuteAsync(info, cancellationToken, limits, onLine);
     }
 
-    /// <summary>Запуск `run.cmd` инструмента из `Tools/`.</summary>
-    public static Task<ToolResult> RunToolAsync(
-        string toolDirectory,
-        IReadOnlyList<string> arguments,
-        CancellationToken cancellationToken,
-        string? workingDirectory = null,
-        bool build = false)
-    {
-        var runCmd = Path.Combine(toolDirectory, "run.cmd");
-        if (!File.Exists(runCmd))
-            throw new FileNotFoundException($"не найден {runCmd}");
-
-        // `/s /c` с явной кавычковой строкой: ArgumentList экранирует кавычки обратным слэшем,
-        // а cmd.exe такого экранирования не понимает и рвёт путь с пробелами.
-        var info = Create("cmd.exe", workingDirectory);
-        info.Arguments = $"/d /s /c \"\"{runCmd}\" {string.Join(' ', arguments.Select(Quote))}\"";
-
-        // проверки не собирают инструменты: пересборка на ходу ждёт 10 секунд на занятом exe (задача 214.8).
-        // Шаг build включает сборку явно — иначе в свежем дереве exe ещё нет. Наследованный запрет
-        // сборки (например, тесты под Tools\check) снимаем: явный build важнее внешнего режима (задача 78).
-        if (build)
-            info.Environment.Remove("TOOLRUN_NOBUILD");
-        else
-            info.Environment["TOOLRUN_NOBUILD"] = "1";
-        return ExecuteAsync(info, cancellationToken, null, null);
-    }
-
-    static ProcessStartInfo Create(string fileName, string? workingDirectory)
+    internal static ProcessStartInfo Create(string fileName, string? workingDirectory)
     {
         var info = new ProcessStartInfo(fileName)
         {
@@ -99,14 +72,14 @@ public static class CommandRunner
         return info;
     }
 
-    static async Task<ToolResult> ExecuteAsync(
+    internal static async Task<ToolResult> ExecuteAsync(
         ProcessStartInfo info,
         CancellationToken cancellationToken,
         CommandLimits? limits,
         Action<string>? onLine)
     {
         using var process = Process.Start(info)
-            ?? throw new InvalidOperationException($"не удалось запустить {info.FileName}");
+            ?? throw new InvalidOperationException($"failed to start {info.FileName}");
         process.StandardInput.Close();
 
         var activity = new ActivityClock();
@@ -127,8 +100,8 @@ public static class CommandRunner
         {
             var lastLines = LastLines(stdout, stderr);
             throw new CommandTimeoutException(
-                $"команда {info.FileName} {Describe(kind, limits)}; дерево процессов погашено. "
-                + $"Последние строки вывода:{Environment.NewLine}{lastLines}",
+                $"command {info.FileName} {Describe(kind, limits)}; process tree killed. "
+                + $"Last output lines:{Environment.NewLine}{lastLines}",
                 kind,
                 lastLines);
         }
@@ -230,16 +203,14 @@ public static class CommandRunner
         var lines = (stdout.ToString() + stderr.ToString())
             .Split(['\r', '\n'], StringSplitOptions.RemoveEmptyEntries);
         return lines.Length == 0
-            ? "(вывода не было)"
+            ? "(no output)"
             : string.Join(Environment.NewLine, lines.TakeLast(LastLinesLimit));
     }
 
     static string Describe(CommandTimeoutKind kind, CommandLimits limits)
         => kind == CommandTimeoutKind.Idle
-            ? $"молчала {limits.IdleTimeout.TotalSeconds:F0} с (предел бездействия)"
-            : $"превысила общий предел {limits.TotalTimeout.TotalSeconds:F0} с";
-
-    static string Quote(string value) => $"\"{value}\"";
+            ? $"was silent for {limits.IdleTimeout.TotalSeconds:F0} s (idle timeout)"
+            : $"exceeded total timeout of {limits.TotalTimeout.TotalSeconds:F0} s";
 
     sealed class ActivityClock
     {

@@ -1,6 +1,6 @@
 using System.Text.Json;
 using Microsoft.Extensions.Logging;
-using Tools.Common.Repo;
+using Tools.Harness;
 
 namespace Ctx.Features.Context.Cli;
 
@@ -32,7 +32,7 @@ public static class ReportCommand
             return 1;
         }
 
-        var root = repo ?? RepoLocator.FindFromExe();
+        var root = repo ?? HarnessRepo.FindFromExe();
         if (root is null)
         {
             logger.LogError("Не найден корень репозитория (AGENTS.md). Укажите --repo.");

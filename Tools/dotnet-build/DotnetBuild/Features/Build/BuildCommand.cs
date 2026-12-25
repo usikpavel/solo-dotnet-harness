@@ -3,7 +3,7 @@ using DotnetBuild.Common;
 using DotnetBuild.Features.Changed;
 using DotnetBuild.Features.Cli;
 using DotnetBuild.Features.Output;
-using Tools.Common.Repo;
+using Tools.Harness;
 
 namespace DotnetBuild.Features.Build;
 

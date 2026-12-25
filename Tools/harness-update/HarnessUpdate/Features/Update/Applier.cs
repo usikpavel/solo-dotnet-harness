@@ -24,6 +24,10 @@ public static class Applier
                     case ChangeKind.Update:
                         Directory.CreateDirectory(Path.GetDirectoryName(target)!);
                         File.Copy(source, target, overwrite: true);
+                        // File.Copy сохраняет mtime снимка: он может быть старше бинарника инструмента
+                        // в проекте, и tool-run считает бинарник свежим (задача 99). Файл только что
+                        // записан — ставим текущее время изменения.
+                        File.SetLastWriteTimeUtc(target, DateTime.UtcNow);
                         break;
                     case ChangeKind.Delete:
                         if (File.Exists(target))

@@ -52,6 +52,27 @@ public sealed class CrosslinksCheckerTests
     }
 
     [Test]
+    public async Task Dependency_consumer_badge_is_reported()
+    {
+        using var fixture = new CrosslinksFixture();
+        await fixture.CreateAsync();
+        await fixture.WriteDependencyReadmeAsync("README.md", """
+            [![solo-dotnet-harness](https://img.shields.io/badge/solo--dotnet--harness-0.3.1-blueviolet)](https://github.com/usikpavel/solo-dotnet-harness)
+
+            > **Used by [Solo .NET Harness](https://github.com/usikpavel/solo-dotnet-harness).**
+            """);
+
+        var result = await CheckAsync(fixture);
+
+        await Assert.That(result.Ok).IsFalse();
+        await Assert.That(result.Findings.Any(finding =>
+            finding.Repository == "issues-mcp"
+            && finding.File == "README.md"
+            && finding.Line == 1
+            && finding.Message.Contains("плашка solo-dotnet-harness"))).IsTrue();
+    }
+
+    [Test]
     public async Task Missing_second_readme_is_reported()
     {
         using var fixture = new CrosslinksFixture();

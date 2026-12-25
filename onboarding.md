@@ -13,7 +13,8 @@
 `Temp/`, `Source Code/`, остальные `Tools/`.
 
 Глобальные .NET-инструменты: `IssuesMcp` (команда `issues`, обёртка `Tools\issues\run.cmd`),
-`SerenaMcpProxy` и `IssueWorktree` (команда `issue-worktree`, обёртка `Tools\worktree\run.cmd`); их
+`SerenaMcpProxy`, `IssueWorktree` (команда `issue-worktree`, обёртка `Tools\worktree\run.cmd`) и
+`TextKit` (команда `textkit`, обёртки `Tools\text\run.cmd` и текстовые инструменты); их
 ставит агент, исходников в харнессе нет.
 
 **`sshjobs` — опциональный инструмент, по умолчанию не ставится.** Он нужен, если пользователь гоняет
@@ -328,6 +329,7 @@ Tools\issues\run.cmd counter set 0
 | Serena MCP | `curl.exe -s http://localhost:9182/health` | `.comate/mcp.json` + `.vscode/tasks.json`; агент создаёт и проверяет |
 | IssuesMcp (`issues`) | `issues --version` | `dotnet tool install -g IssuesMcp --version 0.1.0`; обёртка — `Tools\issues\run.cmd` с `ISSUES_REPO` |
 | IssueWorktree (`issue-worktree`) | `issue-worktree --version` | `dotnet tool install -g IssueWorktree --version 0.1.0`; обёртка — `Tools\worktree\run.cmd` с `WORKTREE_REPO` |
+| TextKit (`textkit`) | `textkit --version` | `dotnet tool install -g TextKit --version 0.1.0`; обёртки — `Tools\text\run.cmd`, `Tools\md\run.cmd`, `Tools\text-eol\run.cmd` и другие текстовые |
 
 ### Звук завершения ответа
 
@@ -361,9 +363,9 @@ Tools\issues\run.cmd counter set 0
 поправляет старую строку в `AGENTS.md`; если поля нет — печатает задание агенту выбрать режим.
 
 Перед обновлением глобальных тулов (`dotnet tool update -g ...`) остановите их долгоживущие процессы:
-у `SerenaMcpProxy` — прокси и инстансы Serena, у `IssuesMcp` — `issues ui` и `issues mcp`; у
-`IssueWorktree` таких процессов нет. Команды и порядок — в README инструментов (`Tools/serena-proxy`,
-`Tools/issues`, `Tools/worktree`).
+у `SerenaMcpProxy` — прокси и инстансы Serena, у `IssuesMcp` — `issues ui` и `issues mcp`, у `TextKit` —
+`textkit mcp`; у `IssueWorktree` таких процессов нет. Команды и порядок — в README инструментов
+(`Tools/serena-proxy`, `Tools/issues`, `Tools/worktree`, `Tools/text`).
 
 Node.js нужен только для JS-теста `node --test tests/Issues.Tests/view-model.test.js`; для работы
 харнесса не обязателен. После установки перезапусти терминал: PATH обновляется только в новом процессе.

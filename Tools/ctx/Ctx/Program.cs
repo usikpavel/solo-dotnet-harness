@@ -1,7 +1,6 @@
 using System.CommandLine;
 using Ctx.Features.Context.Cli;
 using Microsoft.Extensions.Logging;
-using Tools.Common.Repo;
 using Tools.Common.Text;
 
 ConsoleOutput.Utf8();

@@ -2,7 +2,7 @@ using System.CommandLine;
 using Crosslinks.Features.Check;
 using Microsoft.Extensions.Logging;
 using Tools.Common.Logging;
-using Tools.Common.Repo;
+using Tools.Harness;
 using Tools.Common.Text;
 
 ConsoleOutput.Utf8();
@@ -72,7 +72,7 @@ static async Task<int> RunAsync(
     string? clones,
     ILogger logger)
 {
-    var repoRoot = repo ?? RepoLocator.FindFromExe();
+    var repoRoot = repo ?? HarnessRepo.FindFromExe();
     if (repoRoot is null)
     {
         logger.LogError("Не найден корень репозитория (AGENTS.md). Укажите --repo.");

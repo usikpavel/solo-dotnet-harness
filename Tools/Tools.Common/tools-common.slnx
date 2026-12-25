@@ -2,6 +2,12 @@
   <Configurations>
     <Platform Name="saas" />
   </Configurations>
+  <Project Path="Harness.Tests/Tools.Harness.Tests.csproj">
+    <Platform Project="Any CPU" />
+  </Project>
+  <Project Path="Harness/Tools.Harness.csproj">
+    <Platform Project="Any CPU" />
+  </Project>
   <Project Path="Tools.Common.Tests/Tools.Common.Tests.csproj">
     <Platform Project="Any CPU" />
   </Project>

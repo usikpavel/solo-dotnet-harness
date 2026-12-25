@@ -1,5 +1,5 @@
 using ToolRun.Services;
-using Tools.Common.Repo;
+using Tools.Harness;
 using Tools.Common.Text;
 
 ConsoleOutput.Utf8();
@@ -20,7 +20,7 @@ catch (ArgumentException exception)
 
 try
 {
-  var repositoryRoot = RepoLocator.Find(Directory.GetCurrentDirectory())
+  var repositoryRoot = HarnessRepo.FindFromExe()
     ?? throw new InvalidOperationException("корень репозитория не найден — запускатор должен стоять в дереве репозитория");
   var project = ToolProjectLocator.Resolve(options.Tool, repositoryRoot);
   var executable = ExecutableLocator.Find(project);

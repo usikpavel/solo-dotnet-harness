@@ -18,7 +18,7 @@ own solution and dependency set.
 | IssuesMcp (`issues`) | 0.1.0 | MIT | Global tool, not in the repository | Installed with `dotnet tool install -g IssuesMcp`; `Tools/issues/run.cmd` is a thin wrapper with `ISSUES_REPO` |
 | PlantUML native build | 1.2026.10 | GPL | Downloaded at runtime by `Tools/uml` | Not distributed with this repository; runs locally |
 | roslyn-language-server | current | MIT | Installed at runtime by the `SerenaMcpProxy` package | Not distributed with this repository |
-| UTF.Unknown | 2.8.0 | MPL-1.1 | NuGet dependency of `Tools/fetch-source` | Weak copyleft: the library files remain under MPL-1.1; used unmodified; source at https://github.com/CharsetDetector/UTF-unknown |
+| UTF.Unknown | 2.8.0 | MPL-1.1 | NuGet dependency of the global tool TextKit (`textkit`) | Weak copyleft: the library files remain under MPL-1.1; used unmodified; source at https://github.com/CharsetDetector/UTF-unknown |
 
 ## NuGet packages
 
@@ -69,7 +69,6 @@ own solution and dependency set.
 | TUnit.Assertions | 1.75.0 | MIT | test |
 | TUnit.Core | 1.75.0 | MIT | test |
 | TUnit.Engine | 1.75.0 | MIT | test |
-| UTF.Unknown | 2.8.0 | MPL-1.1 | runtime |
 
 Scope: `runtime` — used by a shipped tool; `test` — test-only. Test-only packages are part of the
 source distribution and are listed for completeness.

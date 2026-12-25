@@ -4,7 +4,7 @@ namespace Tools.Common.Text;
 
 /// <summary>Файл не в UTF-8 (или в UTF-16/UTF-32) — читать его как текст нельзя.</summary>
 public sealed class TextEncodingException(string path, string reason)
-    : Exception($"{path}: {reason}; ожидается UTF-8 (с BOM или без)")
+    : Exception($"{path}: {reason}; expected UTF-8 (with or without BOM)")
 {
     public string Path { get; } = path;
 }
@@ -23,7 +23,7 @@ public static class Utf8TextFile
     {
         var bytes = File.ReadAllBytes(path);
         if (HasUtf16Or32Bom(bytes))
-            throw new TextEncodingException(path, "файл в UTF-16/UTF-32");
+            throw new TextEncodingException(path, "file is UTF-16/UTF-32");
 
         var hasBom = bytes.Length >= 3 && bytes[0] == Bom[0] && bytes[1] == Bom[1] && bytes[2] == Bom[2];
         var offset = hasBom ? 3 : 0;
@@ -35,7 +35,7 @@ public static class Utf8TextFile
         {
             throw new TextEncodingException(
                 path,
-                "невалидный UTF-8 (похоже на однобайтовую кодировку, например CP1251)");
+                "invalid UTF-8 (looks like a single-byte encoding such as CP1251)");
         }
     }
 

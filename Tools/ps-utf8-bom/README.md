@@ -1,7 +1,18 @@
 # ps-utf8-bom
 
 Переводит текстовые файлы в UTF-8 **с BOM** — из той кодировки, которая определена по содержимому.
-По умолчанию обходит `*.ps1` в каталоге.
+По умолчанию обходит `*.ps1` в каталоге. Тонкая обёртка над `textkit bom` — глобальным .NET tool
+`TextKit`; тот же вход — `Tools\text\run.cmd bom …`.
+
+## Установка и обновление
+
+```cmd
+dotnet tool install -g TextKit --version 0.1.0
+dotnet tool update -g TextKit
+```
+
+Проверка: `textkit --version`. Исходники и полная документация —
+[usikpavel/textkit](https://github.com/usikpavel/textkit).
 
 ## Зачем
 
@@ -14,8 +25,6 @@ Windows PowerShell 5.1 читает `.ps1` **без BOM** как ANSI: русс�
 особенность окружения, не только этого инструмента.
 
 ## Запуск
-
-`run.cmd` при первом запуске сам собирает проект.
 
 ```cmd
 run.cmd "Temp/script.ps1"                     :: один файл
@@ -56,28 +65,6 @@ run.cmd "Tools" --log Tools/ps-utf8-bom/.out/run.log --log-level Debug
 
 Файлы в неизвестной кодировке и бинарные в `-Check` нарушением **не** считаются: пакетный прогон
 по каталогу не должен падать из-за одного не текстового файла.
-
-## Устройство
-
-C#/.NET 10, solution-каталог:
-
-- `ps-utf8-bom.slnx` — solution;
-- `PsUtf8Bom/` — основной проект: `Program.cs` (System.CommandLine), `Common/Logging/`
-  (лог в файл), `Features/Conversion/` — `EncodingDetector` (определение кодировки),
-  `BomConverter` (чтение → запись), `FileTargets` (файл или каталог по шаблону),
-  `Cli/ConvertCommand` (обход и отчёт);
-- `PsUtf8Bom.Tests/` — тесты TUnit.
-
-Сборка и тесты:
-
-```powershell
-dotnet build .\Tools\ps-utf8-bom\ps-utf8-bom.slnx -c Release
-dotnet run --project .\Tools\ps-utf8-bom\PsUtf8Bom.Tests\PsUtf8Bom.Tests.csproj -c Release
-```
-
-Тесты — TUnit на Microsoft Testing Platform: `dotnet test` для такого проекта на .NET 10 требует
-opt-in в `global.json`, которого в репозитории нет (он переключил бы и NUnit-проекты), поэтому
-запускаем проект тестов напрямую.
 
 ## Ограничения
 

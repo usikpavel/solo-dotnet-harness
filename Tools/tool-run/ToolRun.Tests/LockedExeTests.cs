@@ -93,6 +93,7 @@ public sealed class LockedExeTests
   static bool IsToolRunOutput(string name) =>
     name.StartsWith("tool-run.", StringComparison.OrdinalIgnoreCase)
     || name.StartsWith("Tools.Common.", StringComparison.OrdinalIgnoreCase)
+    || name.StartsWith("Tools.Harness.", StringComparison.OrdinalIgnoreCase)
     || name.StartsWith("Microsoft.Extensions.", StringComparison.OrdinalIgnoreCase);
 
   static string RepoRoot()

@@ -97,6 +97,22 @@ public sealed class LinkCheckerTests
     }
 
     [Test]
+    public async Task Dependency_with_consumer_badge_reports_problem()
+    {
+        const string text = """
+            [![solo-dotnet-harness](https://img.shields.io/badge/solo--dotnet--harness-0.3.1-blueviolet)](https://github.com/usikpavel/solo-dotnet-harness)
+
+            > **Used by [Solo .NET Harness](https://github.com/usikpavel/solo-dotnet-harness).**
+            """;
+
+        var problems = LinkChecker.CheckDependency(text, "solo-dotnet-harness", ConsumerUrl, russian: false);
+
+        await Assert.That(problems.Count).IsEqualTo(1);
+        await Assert.That(problems[0].Line).IsEqualTo(1);
+        await Assert.That(problems[0].Message).Contains("плашка solo-dotnet-harness");
+    }
+
+    [Test]
     public async Task Dependency_with_other_phrase_reports_problem()
     {
         const string text =

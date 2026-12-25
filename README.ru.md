@@ -8,9 +8,10 @@
 ![OS](https://img.shields.io/badge/OS-Windows%2010%2F11-blue)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![serena-mcp-proxy](https://img.shields.io/badge/serena--mcp--proxy-0.1.6-blueviolet)](https://github.com/usikpavel/serena-mcp-proxy)
-[![issues-mcp](https://img.shields.io/badge/issues--mcp-0.1.4-blueviolet)](https://github.com/usikpavel/issues-mcp)
+[![issues-mcp](https://img.shields.io/badge/issues--mcp-0.1.5-blueviolet)](https://github.com/usikpavel/issues-mcp)
 [![sshjobs](https://img.shields.io/badge/sshjobs-0.1.5-blueviolet)](https://github.com/usikpavel/sshjobs)
-[![issue-worktree](https://img.shields.io/badge/issue--worktree-0.1.2-blueviolet)](https://github.com/usikpavel/issue-worktree)
+[![issue-worktree](https://img.shields.io/badge/issue--worktree-0.1.3-blueviolet)](https://github.com/usikpavel/issue-worktree)
+[![textkit](https://img.shields.io/badge/textkit-0.1.0-blueviolet)](https://github.com/usikpavel/textkit)
 
 [English](README.md) | [Русский](README.ru.md)
 
@@ -165,7 +166,7 @@ flowchart TD
 | `Tools/md` | `links check` — битые относительные ссылки на `.md` и `%20` в путях; `links fix` — починить. Ссылки в документации — живые символы, а не URL-кодирование. |
 | `Tools/uml` | PlantUML: `ensure` — скачать закреплённую native-сборку и сверить SHA-256, `render` — `.puml` → `.svg`/`.png`, `check` — синтаксис. Mermaid — для задач и заметок, PlantUML — для архитектуры. |
 | `Tools/text-eol` | Привести переводы строк к одному виду: рабочая копия — CRLF, репозиторий — LF; кодировка и BOM не трогаются. Убирает «файл изменён, хотя содержимое то же». |
-| `Tools/text` | Один вход для текстовых инструментов: `eol`, `bom`, `decode`, `suspect` — не надо выбирать между тремя утилитами. |
+| `Tools/text` | Один вход для текстовых инструментов: `eol`, `bom`, `decode`, `suspect`, `md`, `fetch`, `run` — тонкая обёртка над глобальным `TextKit`. |
 | `Tools/ps-utf8-bom` | Перезаписать `.ps1` в UTF-8 с BOM: PowerShell 5.1 иначе читает его как ANSI и ломает кириллицу. |
 
 Правила ссылок — в `AGENTS.md`: относительные ссылки от самого файла, единый индекс `Docs/README.md`,
@@ -180,6 +181,12 @@ Windows-консоль и агентский транспорт молча по�
 |---|---|
 | `Tools/console-utf8` | Запускает команду и пишет stdout/stderr в UTF-8-файлы; `@file` безопасно передаёт не-ASCII аргументы; `suspect` ищет признаки порчи по профилю языка (CJK, рамки CP866, `U+FFFD`), код `1` — есть подозрения. |
 | `Tools/fetch-source` | Скачивает первоисточник, распаковывает gzip/deflate, определяет кодировку по BOM, `meta`, профилю или `--charset`; отдаёт UTF-8 и помечает `[!] encoding guessed`, если кодировка подобрана, а не подтверждена. |
+
+Текстовые утилиты собраны в один публичный пакет `TextKit`: `eol`, `bom`, `decode`, `suspect`, `md links`,
+`fetch` и MCP-инструменты. Репозиторий: [usikpavel/textkit](https://github.com/usikpavel/textkit).
+Обёртки харнесса (`Tools/md`, `Tools/text`, `Tools/text-eol`, `Tools/ps-utf8-bom`, `Tools/console-utf8`,
+`Tools/fetch-source`) — тонкие: вызывают глобальный инструмент и передают соглашения харнесса (`--root`
+и архивные каталоги для `md`, `.out` для `fetch` и `console-utf8`). Установка: `dotnet tool install -g TextKit`.
 
 Короткая проверка — японская страница в Shift_JIS:
 
@@ -285,9 +292,10 @@ MIT — см. [LICENSE](LICENSE). Сторонние пакеты и инстр�
 
 Один компонент требует пояснения:
 
-- `Tools/fetch-source` использует `UTF.Unknown` под MPL-1.1: это слабый копилефт — обязательства
-  касаются только файлов самой библиотеки, она используется без изменений. Уведомление и ссылка на
-  исходники — в [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+- Пакет `TextKit` (его вызывают обёртки текстовых инструментов харнесса) включает `UTF.Unknown` под
+  MPL-1.1: это слабый копилефт — обязательства касаются только файлов самой библиотеки, она
+  используется без изменений. Уведомление и ссылка на исходники — в
+  [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 Зависимости пакета `SerenaMcpProxy` (включая `Serena.DotNet` 0.7.2) перечислены в его
 `THIRD-PARTY-NOTICES.md`.

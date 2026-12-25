@@ -54,7 +54,8 @@ Tools\harness-update\run.cmd apply --source "<каталог или zip>"
 
 `--project <каталог>` — корень проекта, по умолчанию текущий каталог. `plan` ничего не пишет;
 `apply` требует чистое дерево git (кроме `.solodotnetharness/`) и сам не коммитит. После `apply`
-автор смотрит `git diff` и коммитит.
+автор смотрит `git diff` и коммитит. Скопированные файлы получают текущее время изменения: `tool-run`
+в проекте видит обновлённый инструмент как устаревший и собирает новый бинарник.
 
 Снимок — чистый шаблон харнесса без личных путей и author-only инструментов. Это каталог экспорта
 или zip-архив из GitHub Release: архив распаковывается во временный каталог и удаляется после
@@ -86,7 +87,11 @@ Tools\harness-update\run.cmd apply --source "<снимок>" --project "<кат�
 - `Tools/worktree/Worktree`, `Tools/worktree/Worktree.Tests` — исходники worktree до глобального
   `IssueWorktree` (каталоги удаляются рекурсивно, вместе с `bin`/`obj`);
 - `Tools/worktree/worktree.slnx`, `Tools/worktree/global.json` — файлы старой сборки worktree;
-- `.config/dotnet-tools.json` — локальный манифест старого прокси.
+- `.config/dotnet-tools.json` — локальный манифест старого прокси;
+- `Tools/md/Md`, `Tools/md/Md.Tests`, `Tools/md/md.slnx`, `Tools/md/global.json` — исходники `md` до
+  глобального `TextKit`; так же исходники и файлы старой сборки у `text-eol` (`TextEol`), `ps-utf8-bom`
+  (`PsUtf8Bom`), `console-utf8` (`ConsoleUtf8`), `fetch-source` (`FetchSource`). Каталоги удаляются
+  рекурсивно, `run.cmd` и `README.md` остаются.
 
 Старые исходники `Tools/serena-proxy` удаляются обычным обновлением: в снимке остаются только
 `run.cmd` и `README.md`.
@@ -114,4 +119,4 @@ Tools\harness-update\HarnessUpdate.Tests\run.cmd
 ```
 
 Проверки: набор компонентов, исключения, добавление/обновление/удаление, миграции, идемпотентность,
-занятые файлы.
+занятые файлы, время изменения скопированных файлов.

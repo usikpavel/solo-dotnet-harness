@@ -27,7 +27,7 @@ description: >-
 
 Тест инструмента — не `.ps1`, а TUnit-проект `<Имя>.Tests` рядом с его `.csproj`: `global.json` с
 `"test": { "runner": "Microsoft.Testing.Platform" }`, `run.cmd` с `cd /d "%~dp0"` и
-`dotnet test <Имя>.Tests.csproj -c Release`. Шаблон — `Tools/text-eol/TextEol.Tests`. `.ps1`/`.cmd` — только
+`dotnet test <Имя>.Tests.csproj -c Release`. Шаблон — `Tools/status/Status.Tests`. `.ps1`/`.cmd` — только
 разведка и разовая диагностика; в набор тестов они не идут. Подробности — `Docs/Разработка/Стандарт
 разработки инструментов (Tools).md`.
 

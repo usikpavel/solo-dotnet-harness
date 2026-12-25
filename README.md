@@ -8,9 +8,10 @@
 ![OS](https://img.shields.io/badge/OS-Windows%2010%2F11-blue)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![serena-mcp-proxy](https://img.shields.io/badge/serena--mcp--proxy-0.1.6-blueviolet)](https://github.com/usikpavel/serena-mcp-proxy)
-[![issues-mcp](https://img.shields.io/badge/issues--mcp-0.1.4-blueviolet)](https://github.com/usikpavel/issues-mcp)
+[![issues-mcp](https://img.shields.io/badge/issues--mcp-0.1.5-blueviolet)](https://github.com/usikpavel/issues-mcp)
 [![sshjobs](https://img.shields.io/badge/sshjobs-0.1.5-blueviolet)](https://github.com/usikpavel/sshjobs)
-[![issue-worktree](https://img.shields.io/badge/issue--worktree-0.1.2-blueviolet)](https://github.com/usikpavel/issue-worktree)
+[![issue-worktree](https://img.shields.io/badge/issue--worktree-0.1.3-blueviolet)](https://github.com/usikpavel/issue-worktree)
+[![textkit](https://img.shields.io/badge/textkit-0.1.0-blueviolet)](https://github.com/usikpavel/textkit)
 
 [English](README.md) | [Русский](README.ru.md)
 
@@ -163,7 +164,7 @@ The `build` skill describes what to build first, which tests to run and in what 
 | `Tools/md` | `links check` finds broken relative links to `.md` and `%20` in paths; `links fix` repairs them. Documentation links are live symbols, not URL encoding. |
 | `Tools/uml` | PlantUML: `ensure` downloads a pinned native build and verifies SHA-256, `render` turns `.puml` into `.svg`/`.png`, `check` validates syntax. Mermaid is for tasks and notes; PlantUML is for architecture. |
 | `Tools/text-eol` | Normalizes line endings: working copy CRLF, repository LF; encoding and BOM are untouched. Removes "file changed although the content is the same". |
-| `Tools/text` | One entry point for text tools: `eol`, `bom`, `decode`, `suspect` — no choosing between three utilities. |
+| `Tools/text` | One entry point for text tools: `eol`, `bom`, `decode`, `suspect`, `md`, `fetch`, `run` — a thin wrapper over the global `TextKit` tool. |
 | `Tools/ps-utf8-bom` | Rewrites a `.ps1` file as UTF-8 with BOM: otherwise PowerShell 5.1 reads it as ANSI and corrupts Cyrillic. |
 
 Link rules live in `AGENTS.md`: relative links from the file itself, a single index at
@@ -179,6 +180,12 @@ UTF-16 from `>`, stdout decoded as GBK. These tools make the problem visible and
 |---|---|
 | `Tools/console-utf8` | Runs a command and writes stdout/stderr to UTF-8 files; `@file` passes non-ASCII arguments safely; `suspect` looks for corruption signs by language profile (CJK, CP866 box drawing, `U+FFFD`), exit code `1` means suspicions. |
 | `Tools/fetch-source` | Downloads a primary source, unwraps gzip/deflate, detects the charset from BOM, `meta`, a profile or `--charset`; outputs UTF-8 and marks `[!] encoding guessed` when the charset was guessed rather than confirmed. |
+
+The text utilities are collected into one public package, `TextKit`: `eol`, `bom`, `decode`, `suspect`,
+`md links`, `fetch` and MCP tools. Repository: [usikpavel/textkit](https://github.com/usikpavel/textkit).
+The harness wrappers (`Tools/md`, `Tools/text`, `Tools/text-eol`, `Tools/ps-utf8-bom`, `Tools/console-utf8`,
+`Tools/fetch-source`) are thin: they call the global tool and pass harness conventions (`--root` and
+archive excludes for `md`, `.out` for `fetch` and `console-utf8`). Install: `dotnet tool install -g TextKit`.
 
 A short check — a Japanese page in Shift_JIS:
 
@@ -283,9 +290,9 @@ MIT — see [LICENSE](LICENSE). Third-party packages and tools are listed in
 
 One component needs a note:
 
-- `Tools/fetch-source` uses `UTF.Unknown` under MPL-1.1: weak copyleft — the obligations apply only to
-  the library's own files, which are used unmodified. The notice and source link are in
-  [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+- The `TextKit` package (the harness text wrappers call it) includes `UTF.Unknown` under MPL-1.1: weak
+  copyleft — the obligations apply only to the library's own files, which are used unmodified. The
+  notice and source link are in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 The dependencies of the `SerenaMcpProxy` package (including Serena.DotNet 0.7.2) are listed in its
 own `THIRD-PARTY-NOTICES.md`.

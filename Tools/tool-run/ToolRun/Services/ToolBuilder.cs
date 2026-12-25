@@ -1,7 +1,6 @@
 using System.Diagnostics;
 using System.Text;
-using Tools.Common.Processes;
-using Tools.Common.Repo;
+using Tools.Harness;
 
 namespace ToolRun.Services;
 
@@ -100,7 +99,7 @@ internal static class ToolBuilder
   /// </summary>
   static TreeJob? HoldTreeJob(ToolProject project)
   {
-    var root = RepoLocator.Find(project.Directory);
+    var root = HarnessRepo.Find(project.Directory);
     if (root is null)
     {
       Console.WriteLine($"[tool-run] {project.AssemblyName}: корень дерева не найден — узлы сборки останутся в системе");

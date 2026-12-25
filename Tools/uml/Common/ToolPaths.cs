@@ -1,4 +1,4 @@
-using Tools.Common.Repo;
+using Tools.Harness;
 
 namespace Uml.Common;
 
@@ -10,7 +10,7 @@ public static class ToolPaths
 {
     public static string ToolDirectory()
     {
-        var root = RepoLocator.FindFromExe()
+        var root = HarnessRepo.FindFromExe()
             ?? throw new InvalidOperationException("корень репозитория не найден: выше exe нет AGENTS.md");
         return Path.Combine(root, "Tools", "uml");
     }

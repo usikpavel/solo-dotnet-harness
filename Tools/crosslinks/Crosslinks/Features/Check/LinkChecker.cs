@@ -7,7 +7,8 @@ public sealed record ReadmeProblem(int? Line, string Message);
 
 /// <summary>
 /// Проверка одного README на кросс-ссылку: у потребителя — плашка с версией и ссылка в тексте,
-/// у зависимости — строка «Used by …» или «Используется в …» со ссылкой на потребителя.
+/// у зависимости — строка «Used by …» или «Используется в …» со ссылкой на потребителя и без плашки
+/// потребителя: плашки ставятся только на зависимости, которые репозиторий использует.
 /// </summary>
 public static class LinkChecker
 {
@@ -80,15 +81,23 @@ public static class LinkChecker
         string consumerUrl,
         bool russian)
     {
+        var problems = new List<ReadmeProblem>();
+
         var phrase = russian ? UsedByRussian : UsedByEnglish;
-        foreach (var line in text.Split('\n'))
+        if (!text.Split('\n').Any(line => phrase.IsMatch(line) && HasLink(line, consumerUrl)))
         {
-            if (phrase.IsMatch(line) && HasLink(line, consumerUrl))
-                return [];
+            var expected = russian ? "«Используется в …»" : "«Used by …»";
+            problems.Add(new ReadmeProblem(null, $"нет строки {expected} со ссылкой на {consumer} ({consumerUrl})"));
         }
 
-        var expected = russian ? "«Используется в …»" : "«Used by …»";
-        return [new ReadmeProblem(null, $"нет строки {expected} со ссылкой на {consumer} ({consumerUrl})")];
+        foreach (var badge in BadgePattern.Matches(text).Where(match => PointsTo(match.Groups["link"].Value, consumerUrl)))
+        {
+            problems.Add(new ReadmeProblem(
+                LineAt(text, badge.Index),
+                $"плашка {consumer}: у зависимости плашки потребителя не должно быть — только текстовая ссылка"));
+        }
+
+        return problems;
     }
 
     static string? ParseBadgeVersion(string imageUrl, string dependency)

@@ -1,8 +1,5 @@
 @echo off
-rem fetch-source: загрузка первоисточников с корректной кодировкой (see README.md).
-rem Сборку и актуальность бинарника проверяет Tools\tool-run.
+rem fetch-source -> textkit fetch (совместимость, see README.md).
+rem Каталог .out по умолчанию задаёт Tools\text\run.cmd.
 setlocal
-for %%I in ("%~dp0..\..") do set "ROOT=%%~fI"
-set "FETCH_SOURCE_HOME=%ROOT%\Tools\fetch-source"
-rem Без call: аргументы не проходят повторный разбор, % в них сохраняется.
-"%ROOT%\Tools\tool-run\run.cmd" "%~dp0." -- %* & call exit /b %%ERRORLEVEL%%
+"%~dp0..\text\run.cmd" fetch %* & call exit /b %%ERRORLEVEL%%

@@ -1,7 +1,18 @@
 # fetch-source
 
 Загрузка первоисточников (законы, статьи, порталы) с корректной кодировкой: скачивает URL, распаковывает
-gzip/deflate, определяет кодировку и пишет результат в UTF-8-файл.
+gzip/deflate, определяет кодировку и пишет результат в UTF-8-файл. Тонкая обёртка над `textkit fetch` —
+глобальным .NET tool `TextKit`; тот же вход — `Tools\text\run.cmd fetch …`.
+
+## Установка и обновление
+
+```cmd
+dotnet tool install -g TextKit --version 0.1.0
+dotnet tool update -g TextKit
+```
+
+Проверка: `textkit --version`. Исходники и полная документация —
+[usikpavel/textkit](https://github.com/usikpavel/textkit).
 
 ## Запуск
 
@@ -14,10 +25,14 @@ Tools\fetch-source\run.cmd <url> --raw
 Tools\fetch-source\run.cmd <url> --html
 ```
 
-Опции: `-o/--out` — файл (для одного URL) или каталог; `--charset` — принудительная кодировка;
-`--profile` — принудительный языковой профиль (см. таблицу ниже); `--raw` — сохранить байты после
-распаковки; `--html` — не вырезать разметку; `--timeout` — секунды (по умолчанию 60). Без `-o` файлы
-ложатся в `.out`, имя — из URL плюс короткий хеш (разные URL не перетирают друг друга).
+Опции: `-o/--out` — файл для одного URL; `--out-dir` — каталог (для одного или нескольких URL);
+`--charset` — принудительная кодировка; `--profile` — принудительный языковой профиль (см. таблицу
+ниже); `--raw` — сохранить байты после распаковки; `--html` — не вырезать разметку; `--timeout` —
+секунды (по умолчанию 60). Без `--out` и `--out-dir` файлы ложатся в текущий каталог, а в обёртке —
+в `Tools\fetch-source\.out`; имя — из URL плюс короткий хеш (разные URL не перетирают друг друга).
+
+Обёртка `Tools\fetch-source\run.cmd` добавляет `--out-dir Tools\fetch-source\.out`, если не заданы
+`-o`/`--out`/`--out-dir`.
 
 Печатается только ASCII-безопасный отчёт (русский текст в консоли Comate портится):
 
@@ -63,21 +78,7 @@ ERR  url=<url> error=HttpRequestException
 
 Таблица «источник → кодировка» — в README прежних версий и в `Docs/Законодательство/Источники/Каналы и приёмы.md`.
 
-## Устройство
-
-```
-fetch-source.slnx                      солюшн (saas-платформа)
-global.json                            раннер тестов Microsoft.Testing.Platform (см. стандарт)
-run.cmd                                запуск через Tools\tool-run, ставит FETCH_SOURCE_HOME
-FetchSource/Program.cs                 аргументы, регистрация кодовых страниц
-FetchSource/Common/OutputPaths.cs      каталог `.out`
-FetchSource/Features/Charset/          профили языков, детектор кодировки и оценка
-FetchSource/Features/Text/             HTML → текст
-FetchSource/Features/Fetch/            HTTP, распаковка gzip/deflate, имя файла, отчёт
-FetchSource.Tests/                     TUnit-тесты; TestSamples — реальные страницы-фикстуры
-```
-
-Внешняя зависимость — `UTF.Unknown` (MPL-1.1, см. `THIRD-PARTY-NOTICES.md`).
+Внешняя зависимость `UTF.Unknown` (MPL-1.1) входит в пакет `TextKit` (см. `THIRD-PARTY-NOTICES.md`).
 
 ## Оговорки
 

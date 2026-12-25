@@ -379,6 +379,10 @@ overbuilding relative to the request. Стиль, `reuse` и `custom-rules` не
   `Tools/worktree/run.cmd` — обёртка с `WORKTREE_REPO`, исходников в харнессе нет. Установка —
   `dotnet tool install -g IssueWorktree`; исходники и релизы —
   [issue-worktree](https://github.com/usikpavel/issue-worktree).
+- **`textkit` — глобальный .NET tool `TextKit`:** команда `textkit`; `Tools/text/run.cmd` и обёртки
+  `Tools/md`, `Tools/text-eol`, `Tools/ps-utf8-bom`, `Tools/console-utf8`, `Tools/fetch-source` —
+  тонкие обёртки с соглашениями харнесса, исходников в харнессе нет. Установка —
+  `dotnet tool install -g TextKit`; исходники и релизы — [textkit](https://github.com/usikpavel/textkit).
 - **Публикация пакета — по `Docs/Публикация и релизы.md`, §6:** до внешних действий собрать форму
   пакета и проверки, проверить кросс-ссылки со связанными репозиториями в обе стороны (README EN и RU),
   сразу выдать автору поля NuGet Trusted Publishing и всегда писать точное

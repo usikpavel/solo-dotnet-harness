@@ -5,13 +5,15 @@
     "serena-mcp-proxy": { "url": "https://github.com/usikpavel/serena-mcp-proxy" },
     "issues-mcp": { "url": "https://github.com/usikpavel/issues-mcp" },
     "sshjobs": { "url": "https://github.com/usikpavel/sshjobs" },
-    "issue-worktree": { "url": "https://github.com/usikpavel/issue-worktree" }
+    "issue-worktree": { "url": "https://github.com/usikpavel/issue-worktree" },
+    "textkit": { "url": "https://github.com/usikpavel/textkit" }
   },
   "links": [
     { "consumer": "solo-dotnet-harness", "dependency": "serena-mcp-proxy" },
     { "consumer": "solo-dotnet-harness", "dependency": "issues-mcp" },
     { "consumer": "solo-dotnet-harness", "dependency": "sshjobs" },
     { "consumer": "solo-dotnet-harness", "dependency": "issue-worktree" },
+    { "consumer": "solo-dotnet-harness", "dependency": "textkit" },
     { "consumer": "issue-worktree", "dependency": "issues-mcp" }
   ]
 }

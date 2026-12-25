@@ -1,7 +1,4 @@
 @echo off
-rem text-eol: приведение переводов строк к одному виду (see README.md).
-rem Сборку и актуальность бинарника проверяет Tools\tool-run.
+rem text-eol -> textkit eol (совместимость, see README.md).
 setlocal
-for %%I in ("%~dp0..\..") do set "ROOT=%%~fI"
-rem Без call: аргументы не проходят повторный разбор, % в них сохраняется.
-"%ROOT%\Tools\tool-run\run.cmd" "%~dp0." -- %* & call exit /b %%ERRORLEVEL%%
+"%~dp0..\text\run.cmd" eol %* & call exit /b %%ERRORLEVEL%%

@@ -110,6 +110,51 @@ public sealed class UpdateTests
     }
 
     [Test]
+    public async Task Migration_removes_old_text_tool_sources_and_keeps_wrappers()
+    {
+        using var source = new TempRoot();
+        using var project = new TempRoot();
+        (string Tool, string Dir, string Tests, string Solution)[] tools =
+        [
+            ("md", "Md", "Md.Tests", "md.slnx"),
+            ("text-eol", "TextEol", "TextEol.Tests", "TextEol.slnx"),
+            ("ps-utf8-bom", "PsUtf8Bom", "PsUtf8Bom.Tests", "ps-utf8-bom.slnx"),
+            ("console-utf8", "ConsoleUtf8", "ConsoleUtf8.Tests", "console-utf8.slnx"),
+            ("fetch-source", "FetchSource", "FetchSource.Tests", "fetch-source.slnx"),
+        ];
+
+        foreach (var tool in tools)
+        {
+            source.Write($"Tools/{tool.Tool}/run.cmd", "new");
+            source.Write($"Tools/{tool.Tool}/README.md", "new");
+            project.Write($"Tools/{tool.Tool}/run.cmd", "old");
+            project.Write($"Tools/{tool.Tool}/README.md", "old");
+            project.Write($"Tools/{tool.Tool}/{tool.Dir}/Program.cs", "old");
+            project.Write($"Tools/{tool.Tool}/{tool.Dir}/bin/Release/artifact.dll", "old");
+            project.Write($"Tools/{tool.Tool}/{tool.Tests}/Test.cs", "old");
+            project.Write($"Tools/{tool.Tool}/{tool.Solution}", "old");
+            project.Write($"Tools/{tool.Tool}/global.json", "{}");
+        }
+
+        var plan = Planner.Build(source.Path, project.Path, ProjectConfig.Empty);
+        Applier.Apply(source.Path, source.Path, project.Path, plan, ProjectConfig.Empty);
+
+        foreach (var tool in tools)
+        {
+            await Assert.That(plan.MigrationRemovals).Contains($"Tools/{tool.Tool}/{tool.Dir}");
+            await Assert.That(plan.MigrationRemovals).Contains($"Tools/{tool.Tool}/{tool.Tests}");
+            await Assert.That(plan.MigrationRemovals).Contains($"Tools/{tool.Tool}/{tool.Solution}");
+            await Assert.That(plan.MigrationRemovals).Contains($"Tools/{tool.Tool}/global.json");
+            await Assert.That(project.Read($"Tools/{tool.Tool}/run.cmd")).IsEqualTo("new");
+            await Assert.That(project.Read($"Tools/{tool.Tool}/README.md")).IsEqualTo("new");
+            await Assert.That(project.Exists($"Tools/{tool.Tool}/{tool.Dir}")).IsFalse();
+            await Assert.That(project.Exists($"Tools/{tool.Tool}/{tool.Tests}")).IsFalse();
+            await Assert.That(project.Exists($"Tools/{tool.Tool}/{tool.Solution}")).IsFalse();
+            await Assert.That(project.Exists($"Tools/{tool.Tool}/global.json")).IsFalse();
+        }
+    }
+
+    [Test]
     public async Task Second_apply_has_no_changes()
     {
         using var source = new TempRoot();
@@ -202,6 +247,34 @@ public sealed class UpdateTests
 
         await Assert.That(plan.UpdateCount).IsEqualTo(1);
         await Assert.That(project.Read("Tools/foo/run.cmd")).IsEqualTo("new");
+    }
+
+    [Test]
+    public async Task Copied_files_get_current_write_time()
+    {
+        using var source = new TempRoot();
+        using var project = new TempRoot();
+        var sourceUpdate = source.Write("Tools/foo/run.cmd", "new");
+        var targetUpdate = project.Write("Tools/foo/run.cmd", "old");
+        var sourceAdd = source.Write("Tools/foo/lib.txt", "lib");
+        var snapshotTime = new DateTime(2026, 1, 1, 12, 0, 0, DateTimeKind.Utc);
+        File.SetLastWriteTimeUtc(sourceUpdate, snapshotTime);
+        // Старый бинарник инструмента собран позже файлов снимка — как после запуска plan перед apply.
+        File.SetLastWriteTimeUtc(targetUpdate, snapshotTime.AddDays(1));
+        File.SetLastWriteTimeUtc(sourceAdd, snapshotTime);
+
+        var before = DateTime.UtcNow;
+        var plan = Planner.Build(source.Path, project.Path, ProjectConfig.Empty);
+        Applier.Apply(source.Path, source.Path, project.Path, plan, ProjectConfig.Empty);
+        var after = DateTime.UtcNow;
+
+        var added = project.FullPath("Tools/foo/lib.txt");
+        await Assert.That(plan.UpdateCount).IsEqualTo(1);
+        await Assert.That(plan.AddCount).IsEqualTo(1);
+        await Assert.That(File.GetLastWriteTimeUtc(targetUpdate)).IsGreaterThanOrEqualTo(before);
+        await Assert.That(File.GetLastWriteTimeUtc(targetUpdate)).IsLessThanOrEqualTo(after);
+        await Assert.That(File.GetLastWriteTimeUtc(added)).IsGreaterThanOrEqualTo(before);
+        await Assert.That(File.GetLastWriteTimeUtc(added)).IsLessThanOrEqualTo(after);
     }
 
     [Test]
