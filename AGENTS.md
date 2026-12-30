@@ -364,7 +364,7 @@ overbuilding relative to the request. Стиль, `reuse` и `custom-rules` не
 `.comate/skills/<имя>/SKILL.md` (8–10 строк) на канонический `Skills/<имя>/SKILL.md`; копии инструкций в
 указателе нет. Без указателя skill агенту не виден. Сейчас: `issues`, `worktree`,
 `code-navigation`, `build`, `harness-update`, `subagent-review-loop`, `analysis-presentation`,
-`analysis-diagnostics`, `ux-best-practices`, `bb`.
+`analysis-diagnostics`, `ux-best-practices`, `deslop-ui`, `bb`.
 
 **Skill или rule.** Процедура инструмента — skill: тело грузится по триггеру, постоянная плата — только
 `description`. Rule (`.mdr`) — для сквозного запрета, который должен срабатывать без чтения `AGENTS.md`.

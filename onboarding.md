@@ -329,7 +329,7 @@ Tools\issues\run.cmd counter set 0
 | Serena MCP | `curl.exe -s http://localhost:9182/health` | `.comate/mcp.json` + `.vscode/tasks.json`; агент создаёт и проверяет |
 | IssuesMcp (`issues`) | `issues --version` | `dotnet tool install -g IssuesMcp --version 0.1.0`; обёртка — `Tools\issues\run.cmd` с `ISSUES_REPO` |
 | IssueWorktree (`issue-worktree`) | `issue-worktree --version` | `dotnet tool install -g IssueWorktree --version 0.1.0`; обёртка — `Tools\worktree\run.cmd` с `WORKTREE_REPO` |
-| TextKit (`textkit`) | `textkit --version` | `dotnet tool install -g TextKit --version 0.1.0`; обёртки — `Tools\text\run.cmd`, `Tools\md\run.cmd`, `Tools\text-eol\run.cmd` и другие текстовые |
+| TextKit (`textkit`) | `textkit --version` | `dotnet tool install -g TextKit --version 0.1.1`; обёртки — `Tools\text\run.cmd`, `Tools\md\run.cmd`, `Tools\text-eol\run.cmd` и другие текстовые |
 
 ### Звук завершения ответа
 

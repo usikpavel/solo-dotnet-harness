@@ -37,5 +37,6 @@
 харнесса они не входят.
 
 Навыки агента — `Skills/` (`issues`, `worktree`, `code-navigation`, `build`, `harness-update`,
-`subagent-review-loop`, `analysis-diagnostics`, `analysis-presentation`, `ux-best-practices`, `bb`), у каждого указатель
+`subagent-review-loop`, `analysis-diagnostics`, `analysis-presentation`, `ux-best-practices`,
+`deslop-ui`, `bb`), у каждого указатель
 в `.comate/skills/`; инварианты — `AGENTS.md`.

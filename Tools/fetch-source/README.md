@@ -7,7 +7,7 @@ gzip/deflate, определяет кодировку и пишет резуль
 ## Установка и обновление
 
 ```cmd
-dotnet tool install -g TextKit --version 0.1.0
+dotnet tool install -g TextKit --version 0.1.1
 dotnet tool update -g TextKit
 ```
 

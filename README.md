@@ -11,7 +11,7 @@
 [![issues-mcp](https://img.shields.io/badge/issues--mcp-0.1.5-blueviolet)](https://github.com/usikpavel/issues-mcp)
 [![sshjobs](https://img.shields.io/badge/sshjobs-0.1.5-blueviolet)](https://github.com/usikpavel/sshjobs)
 [![issue-worktree](https://img.shields.io/badge/issue--worktree-0.1.3-blueviolet)](https://github.com/usikpavel/issue-worktree)
-[![textkit](https://img.shields.io/badge/textkit-0.1.0-blueviolet)](https://github.com/usikpavel/textkit)
+[![textkit](https://img.shields.io/badge/textkit-0.1.1-blueviolet)](https://github.com/usikpavel/textkit)
 
 [English](README.md) | [Русский](README.ru.md)
 
@@ -247,6 +247,7 @@ Comate scans only that directory.
 | `analysis-diagnostics` | Data diverges: parser, DB or UI; lost rows, duplicates, a wrong field — find the first point of loss. |
 | `analysis-presentation` | A found problem must be explained: one-sentence conclusion, three values, first divergence, annotated fragment, then options. |
 | `ux-best-practices` | A UX review, accessibility (WCAG 2.2 AA), flows, states, UX copy or usability check is requested; findings are separated from risks and hypotheses. |
+| `deslop-ui` | A UI is built, restyled, reviewed or cleaned up — rules that remove AI slop: less text, fewer borders, better layout. |
 
 ## Updating a harness copy
 

@@ -11,7 +11,7 @@
 [![issues-mcp](https://img.shields.io/badge/issues--mcp-0.1.5-blueviolet)](https://github.com/usikpavel/issues-mcp)
 [![sshjobs](https://img.shields.io/badge/sshjobs-0.1.5-blueviolet)](https://github.com/usikpavel/sshjobs)
 [![issue-worktree](https://img.shields.io/badge/issue--worktree-0.1.3-blueviolet)](https://github.com/usikpavel/issue-worktree)
-[![textkit](https://img.shields.io/badge/textkit-0.1.0-blueviolet)](https://github.com/usikpavel/textkit)
+[![textkit](https://img.shields.io/badge/textkit-0.1.1-blueviolet)](https://github.com/usikpavel/textkit)
 
 [English](README.md) | [Русский](README.ru.md)
 
@@ -248,6 +248,7 @@ MCP-сервер `project` с `issues_*` и `project_*` (`status`, `worktree_sta
 | `analysis-diagnostics` | Есть расхождение в данных: парсер, БД или UI; пропавшие строки, дубли, неверное поле — найти первое место потери. |
 | `analysis-presentation` | Нужно объяснить найденную проблему: вывод одной фразой, три значения, первое расхождение, аннотированный фрагмент, только потом варианты. |
 | `ux-best-practices` | Просят проверить UX, доступность (WCAG 2.2 AA), потоки, состояния, UX-тексты или usability; находки отделяются от рисков и гипотез. |
+| `deslop-ui` | Строишь, переделываешь, проверяешь или чистишь интерфейс — правила UI без «AI slop»: меньше текста, границ и лишних элементов, лучше раскладка. |
 
 ## Обновление копии харнесса
 

@@ -14,6 +14,7 @@ own solution and dependency set.
 | Component | Version | License | Distribution | Notes |
 |---|---|---|---|---|
 | NAudio | 2.2.1 | MIT | `Tools/play-done` | Permissive; notice retained |
+| deslop-ui skill | — | MIT | `Skills/deslop-ui` | UI rules from https://github.com/gwevans/skills; copyright notice and license text retained in `Skills/deslop-ui/LICENSE` |
 | SerenaMcpProxy / Serena.DotNet | 0.1.3 / 0.7.2 | MIT | Global tool, not in the repository | The backend is embedded in the package; its dependencies are in the package's own `THIRD-PARTY-NOTICES.md` |
 | IssuesMcp (`issues`) | 0.1.0 | MIT | Global tool, not in the repository | Installed with `dotnet tool install -g IssuesMcp`; `Tools/issues/run.cmd` is a thin wrapper with `ISSUES_REPO` |
 | PlantUML native build | 1.2026.10 | GPL | Downloaded at runtime by `Tools/uml` | Not distributed with this repository; runs locally |
